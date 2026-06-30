@@ -5,8 +5,8 @@ import { useEffect, useRef } from "react";
 export function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const mousePos = useRef({ x: 0, y: 0 });
-  const ringPos = useRef({ x: 0, y: 0 });
+  const mousePos = useRef({ x: -100, y: -100 });
+  const ringPos = useRef({ x: -100, y: -100 });
   const rafRef = useRef<number>(0);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export function CustomCursor() {
       const isInteractive =
         target.closest("a") ||
         target.closest("button") ||
-        target.closest("[data-cursor-hover]");
+        target.closest("[data-hover]");
       dotRef.current?.classList.toggle("hovering", !!isInteractive);
       ringRef.current?.classList.toggle("hovering", !!isInteractive);
     };
@@ -41,7 +41,6 @@ export function CustomCursor() {
     window.addEventListener("mousemove", handleMouseMove);
     window.addEventListener("mouseover", handleMouseOver);
     rafRef.current = requestAnimationFrame(animate);
-
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
@@ -51,8 +50,15 @@ export function CustomCursor() {
 
   return (
     <>
-      <div ref={dotRef} className="cursor-dot hidden md:block" />
-      <div ref={ringRef} className="cursor-ring hidden md:block" />
+      <div ref={dotRef} className="cursor-dot" style={{ display: "none" }} />
+      <div ref={ringRef} className="cursor-ring" style={{ display: "none" }} />
+      <style>{`
+        @media (pointer: fine) {
+          .cursor-dot, .cursor-ring { display: block !important; }
+          body { cursor: none !important; }
+          a, button { cursor: none !important; }
+        }
+      `}</style>
     </>
   );
 }

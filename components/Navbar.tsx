@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site";
+import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
+import { useMagnetic } from "@/components/cursor/CursorProvider";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -12,155 +14,257 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
+function NavLink({ href, label, active }: { href: string; label: string; active: boolean }) {
+  const magnetic = useMagnetic<HTMLAnchorElement>();
+  return (
+    <motion.a
+      href={href}
+      className={`nav-link${active ? " active" : ""}`}
+      ref={magnetic.ref}
+      style={magnetic.style}
+      onMouseEnter={magnetic.onMouseEnter}
+      onMouseMove={magnetic.onMouseMove}
+      onMouseLeave={magnetic.onMouseLeave}
+    >
+      {label}
+    </motion.a>
+  );
+}
+
+function MagneticSocial({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  const magnetic = useMagnetic<HTMLAnchorElement>();
+  return (
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="social-icon-link"
+      aria-label={label}
+      ref={magnetic.ref}
+      style={magnetic.style}
+      onMouseEnter={magnetic.onMouseEnter}
+      onMouseMove={magnetic.onMouseMove}
+      onMouseLeave={magnetic.onMouseLeave}
+    >
+      {children}
+    </motion.a>
+  );
+}
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const hireMagnetic = useMagnetic<HTMLAnchorElement>();
+  const logoMagnetic = useMagnetic<HTMLAnchorElement>();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+    const sectionIds = ["about", "projects", "skills", "experience", "contact"];
+    const observers: IntersectionObserver[] = [];
 
-      const sections = navLinks.map((l) => l.href.slice(1));
-      for (const section of sections.reverse()) {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 120) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setActive(id);
+        },
+        { rootMargin: "-40% 0px -50% 0px", threshold: 0 },
+      );
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    return () => {
+      observers.forEach((o) => o.disconnect());
+      window.removeEventListener("scroll", onScroll);
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  return (
-    <motion.nav
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "py-3 backdrop-blur-xl border-b"
-          : "py-6"
-      }`}
-      style={{
-        backgroundColor: scrolled ? "rgba(8,10,15,0.85)" : "transparent",
-        borderColor: scrolled ? "rgba(255,255,255,0.06)" : "transparent",
-      }}
-    >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <a
-          href="#"
-          className="font-display text-lg font-bold tracking-tight hover:opacity-80 transition-opacity"
-          style={{ color: "var(--text-primary)" }}
-        >
-          <span style={{ color: "var(--accent)" }}>D</span>R
-        </a>
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`nav-link text-sm font-medium transition-colors duration-200 ${
-                activeSection === link.href.slice(1)
-                  ? "text-white active"
-                  : ""
-              }`}
+  return (
+    <>
+      <motion.nav
+        style={{
+          position: "sticky",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 100,
+          padding: "16px 0",
+          transition: "background 400ms var(--ease-cinematic), backdrop-filter 400ms var(--ease-cinematic), border-color 400ms var(--ease-cinematic)",
+          background: scrolled ? "rgba(14, 11, 26, 0.75)" : "transparent",
+          backdropFilter: scrolled ? "blur(24px)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(24px)" : "none",
+          borderBottom: scrolled ? "1px solid var(--border-glass)" : "1px solid transparent",
+        }}
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div
+          className="container"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            paddingTop: 0,
+            paddingBottom: 0,
+          }}
+        >
+          <motion.a
+            href="#hero"
+            style={{ textDecoration: "none", ...logoMagnetic.style }}
+            ref={logoMagnetic.ref}
+            onMouseEnter={logoMagnetic.onMouseEnter}
+            onMouseMove={logoMagnetic.onMouseMove}
+            onMouseLeave={logoMagnetic.onMouseLeave}
+          >
+            <span
               style={{
-                color: activeSection === link.href.slice(1)
-                  ? "var(--text-primary)"
-                  : "var(--text-secondary)",
+                fontFamily: "var(--font-mono)",
+                fontSize: 13,
+                color: "var(--lavender)",
+                letterSpacing: "0.05em",
               }}
             >
-              {link.label}
-            </a>
-          ))}
-        </div>
+              DR
+            </span>
+          </motion.a>
 
-        <a
-          href="#contact"
-          className="hidden md:inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg transition-all duration-200"
-          style={{
-            background: "rgba(79, 255, 176, 0.1)",
-            color: "var(--accent)",
-            border: "1px solid rgba(79, 255, 176, 0.2)",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.background = "rgba(79, 255, 176, 0.15)";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.background = "rgba(79, 255, 176, 0.1)";
-          }}
-        >
-          {siteConfig.ctaLabel}
-        </a>
+          <div style={{ display: "flex", alignItems: "center", gap: 32 }} className="desktop-nav">
+            {navLinks.map((link) => (
+              <NavLink
+                key={link.href}
+                href={link.href}
+                label={link.label}
+                active={active === link.href.slice(1)}
+              />
+            ))}
+          </div>
 
-        {/* Mobile menu button */}
-        <button
-          className="md:hidden flex flex-col gap-1.5 p-2"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span
-            className="block w-5 h-px transition-all duration-300"
-            style={{
-              background: "var(--text-primary)",
-              transform: menuOpen ? "rotate(45deg) translate(3px, 3px)" : "",
-            }}
-          />
-          <span
-            className="block w-5 h-px transition-all duration-300"
-            style={{
-              background: "var(--text-primary)",
-              opacity: menuOpen ? 0 : 1,
-            }}
-          />
-          <span
-            className="block w-5 h-px transition-all duration-300"
-            style={{
-              background: "var(--text-primary)",
-              transform: menuOpen ? "rotate(-45deg) translate(3px, -3px)" : "",
-            }}
-          />
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="md:hidden px-6 pb-6 pt-2 flex flex-col gap-4"
-          style={{ backgroundColor: "var(--bg-dark)" }}
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className="text-sm font-medium"
-              style={{ color: "var(--text-secondary)" }}
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }} className="desktop-nav">
+            <MagneticSocial href={siteConfig.github} label="GitHub">
+              <GithubIcon size={18} />
+            </MagneticSocial>
+            <MagneticSocial href={siteConfig.linkedin} label="LinkedIn">
+              <LinkedinIcon size={18} />
+            </MagneticSocial>
+            <motion.a
+              href="#contact"
+              className="btn-glass btn-glass--primary"
+              style={{ padding: "8px 18px", fontSize: 13, ...hireMagnetic.style }}
+              ref={hireMagnetic.ref}
+              onMouseEnter={hireMagnetic.onMouseEnter}
+              onMouseMove={hireMagnetic.onMouseMove}
+              onMouseLeave={hireMagnetic.onMouseLeave}
             >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            onClick={() => setMenuOpen(false)}
-            className="text-sm font-medium"
-            style={{ color: "var(--accent)" }}
+              Hire me
+            </motion.a>
+          </div>
+
+          <motion.button
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+            className="mobile-menu-btn"
+            style={{
+              background: "none",
+              border: "none",
+              cursor: "none",
+              padding: 8,
+              display: "flex",
+              flexDirection: "column",
+              gap: 5,
+            }}
           >
-            {siteConfig.ctaLabel}
-          </a>
-        </motion.div>
-      )}
-    </motion.nav>
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                style={{
+                  display: "block",
+                  width: 22,
+                  height: 1.5,
+                  background: "var(--text-primary)",
+                  borderRadius: 2,
+                  transition: "transform 0.3s, opacity 0.3s",
+                  transform: menuOpen
+                    ? i === 0
+                      ? "rotate(45deg) translate(4.5px, 4.5px)"
+                      : i === 2
+                        ? "rotate(-45deg) translate(4.5px, -4.5px)"
+                        : "none"
+                    : "none",
+                  opacity: menuOpen && i === 1 ? 0 : 1,
+                }}
+              />
+            ))}
+          </motion.button>
+        </div>
+      </motion.nav>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            className="mobile-menu-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            {navLinks.map((link, i) => (
+              <motion.a
+                key={link.href}
+                href={link.href}
+                className="mobile-menu-link"
+                onClick={() => setMenuOpen(false)}
+                initial={{ opacity: 0, x: 40 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.08 + i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {link.label}
+              </motion.a>
+            ))}
+            <motion.a
+              href="#contact"
+              className="mobile-menu-link"
+              onClick={() => setMenuOpen(false)}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.08 + navLinks.length * 0.06, duration: 0.4 }}
+              style={{ color: "var(--lavender)" }}
+            >
+              Get in touch
+            </motion.a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <style>{`
+        .desktop-nav { display: flex; }
+        .mobile-menu-btn { display: none; }
+        @media (max-width: 768px) {
+          .desktop-nav { display: none !important; }
+          .mobile-menu-btn { display: flex !important; }
+        }
+      `}</style>
+    </>
   );
 }
