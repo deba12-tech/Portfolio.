@@ -103,3 +103,13 @@ The interactive stack uses real component reference photos (illustrative analogi
 - Motherboard: [Computer Motherboard Closeup.jpg](https://commons.wikimedia.org/wiki/File:Computer_Motherboard_Closeup.jpg), Lenharth Systems, CC0.
 - SSD: [Samsung SSD 840 board](https://commons.wikimedia.org/wiki/File:Samsung_SSD_840_120GB_MZ-7TD120--6_BOARD_TOP.JPG), MatteX, CC0.
 - Elisaa, Kodeye and LifeLink: existing actual project screenshots.
+
+
+### Exploded photo-component assembly (v18)
+The six components are visual metaphors, not claims of hardware engineering experience or a literal compatible PC assembly. The original cutout photos are redistributed as individually resized WebP assets under their stated licenses; attributions and source/license links are also included in the website image-credits control.
+- Processor: Fritzchens Fritz / AGreuet, [Ryzen 5 2600](https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_2600_(39851733273)_remix_transparent.png), CC0.
+- Display: Zzubnik / AGreuet, [Computer monitor](https://commons.wikimedia.org/wiki/File:Computer_monitor_remix_transparent.png), public domain. Actual Elisaa screenshot is composited in the screen in CSS.
+- Board: Creative Tools / JotaCartas, [Arduino Uno](https://commons.wikimedia.org/wiki/File:Arduino-uno-perspective-transparent.png), CC BY 2.0.
+- Disk: Evan-Amos / AGreuet, [disassembled hard drive](https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed_remix_transparent.png), CC BY-SA 3.0.
+- Keyboard: Fletcher / AGreuet, [Magic Keyboard](https://commons.wikimedia.org/wiki/File:Apple_Magic_Keyboard_-_US_remix_transparent.png), CC BY 4.0.
+- Mouse: Tiia Monto, [Roccat Kova](https://commons.wikimedia.org/wiki/File:Roccat_Kova.png), CC BY-SA 4.0.
