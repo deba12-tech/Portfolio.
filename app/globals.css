@@ -686,3 +686,9 @@ html[data-palette="light"] .practice-v3{background:#eee7e4}
 .poster-image{padding:0}
 .poster-image>img{position:absolute;left:50%;top:50%;width:auto;height:84%;max-width:82%;max-height:84%;object-fit:contain;transform:translate(-50%,-50%)}
 .poster-image:hover>img{transform:translate(-50%,-50%) scale(1.035)}
+@media(max-width:700px){
+ .about-art{object-position:81% top}
+ .reel-posters{gap:0;overflow:visible}
+ .reel-posters img{width:37%;max-height:95%;margin:0 -3.2%}
+ .reel-posters img:nth-child(2){width:49%;margin:0 -2.5%}
+}

@@ -54,7 +54,7 @@ export default function Home() {
 
     <section id="about" className="immersive-about" aria-label="About Debangan">
       <div className="about-stage">
-        <Image className="about-art" src={media+"creative-scene.webp"} alt="Illustrated cinematic scene of Debangan working at his creative desk" width={1672} height={941} sizes="100vw"/>
+        <Image className="about-art" src={media+"creative-scene.webp"} alt="Illustrated cinematic scene of Debangan working at his creative desk" width={1672} height={941} sizes="(max-width:700px) 210vw, 100vw"/>
         <div className="about-shade" aria-hidden="true"/>
         <div className="about-content">
           <SectionLabel>About Me</SectionLabel>
@@ -133,4 +133,5 @@ export default function Home() {
   </main>
  </ExperienceMotion>;
 }
+
 
