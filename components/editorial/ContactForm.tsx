@@ -86,7 +86,6 @@ export function ContactForm(){
       <button className="contact-submit" type="submit" disabled={status.kind==="sending"}><span>{status.kind==="sending"?"Sending…":"Send message"}</span><span aria-hidden="true">&#x2197;</span></button>
       {status.kind!=="idle"&&<div role={status.kind==="error"?"alert":"status"} className={`contact-form-status status-${status.kind}`}>{status.text}</div>}
       {status.kind==="error"&&<button type="button" className="contact-secure-fallback" onClick={secureSubmit}>Try secure form submission &#x2197;</button>}
-      <p className="contact-privacy">Messages are delivered to my inbox via <a href="https://formsubmit.co/" target="_blank" rel="noreferrer">FormSubmit</a>. I’ll reply at the email address you provide.</p>
     </form>
   </div>;
 }

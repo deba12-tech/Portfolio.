@@ -38,11 +38,9 @@ export default function Home() {
  return <ExperienceMotion>
   <a className="skip" href="#projects">Skip to projects</a><CinematicNav/>
       <div className="hero-opening" aria-hidden="true">
-        <div className="hero-opening-brand">
-          <svg viewBox="0 0 64 64" className="hero-opening-mark" aria-hidden="true"><path d="M32 6 59 32 32 58 5 32Z" stroke="currentColor" strokeWidth="4" fill="none"/><path d="M17 23h7c5 0 8 4 8 9s-3 9-8 9h-7zm19 0h7c5 0 8 3 8 9s-2 6-7 6h-7m8 0 6 6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/></svg>
-          <span className="hero-opening-name">DEBANGAN ROY<span>.</span></span>
-          <span className="hero-opening-line"/>
-        </div>
+        <svg className="hero-hello" viewBox="25 25 560 220" focusable="false">
+          <path className="hero-hello-ink" pathLength="1" d="M38 218 C64 199 101 133 112 76 C118 42 104 36 91 58 C70 91 62 160 65 215 C77 178 99 148 122 145 C145 141 151 154 141 178 C131 202 137 219 154 219 C174 220 191 199 206 177 C225 173 250 151 245 139 C242 128 229 128 216 142 C197 161 191 191 203 208 C213 224 237 226 259 207 C278 188 299 138 314 91 C325 59 322 42 310 43 C292 44 273 95 268 143 C262 189 267 220 283 221 C303 221 320 198 334 179 C353 155 373 104 380 69 C386 42 377 36 365 48 C344 68 331 132 330 177 C330 207 335 222 351 222 C370 224 390 200 404 181 C418 155 440 139 465 143 C492 149 499 174 485 199 C473 221 447 229 425 217 C404 205 402 184 417 162 C431 144 456 140 477 151 C491 162 501 175 519 169 C538 164 554 145 566 133"/>
+        </svg>
       </div>
   <main id="main" className="cinematic-site">
     <section id="hero" className="hero-sequence">
