@@ -1471,3 +1471,5 @@ html[data-palette="light"] #skills::before,html[data-palette="light"] #projects:
 html:has(:target:not(#hero)) .hero-opening{visibility:hidden!important;opacity:0!important}
 
 @media(max-width:700px){#gallery .hand-layout{gap:8px}#gallery .hand-gallery-controls{margin-top:18px}}
+
+@media(min-width:901px){.footer-v3{grid-template-columns:1.6fr 1fr 1fr}}
