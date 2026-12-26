@@ -338,3 +338,7 @@ img { display: block; width: 100%; height: auto; }
 .hospitality-visual:after {display:none;}
 .hospitality-frame {position:relative;z-index:2;width:87%;box-shadow:0 15px 38px #140c08a0;border:1px solid #c9af8450;overflow:hidden;}
 .hospitality-frame img{width:100%;height:auto;display:block;}
+@media(max-width:700px){
+  .hero h1{font-size:clamp(44px,14vw,90px);}
+  .hero-photo{height:clamp(195px,calc(100svh - 410px),440px);}
+}

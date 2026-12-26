@@ -9,3 +9,6 @@
 - Contact: direct mailto and verified social links. No fabricated form success.
 
 - Link audit: GitHub profile and all project repositories returned HTTP 200. Kodeye, Rock Inn Cafe, and Cafe Pal demo URLs returned HTTP 200. Elisaa returned 404; removed the dead link. LinkedIn returned 999 (automated access restricted); preserved existing verified profile URL.
+- Retired legacy components and double-animation provider are removed from this branch, not from the original main branch. The active application keeps the App Router, project configuration, TypeScript and dependencies; the old source remains in Git history.
+- Run `npm ci` then `npm run dev` for development or `npm run build && npm start` for a production preview.
+- QA: production build and typecheck succeeded; browser-based tests at 1440×900, 1280×720, 768×1024, 390×844 and 320×568 detected no horizontal overflow, browser errors, failed local assets or broken internal anchors. Mobile menu, work navigation and all three design-study controls passed. Reduced-motion mode checked on laptop, tablet and small phone. Retired old components to fix pre-existing full-project lint failures; the updated full ESLint run passed. Final mobile hero spacing refined after visual inspection.

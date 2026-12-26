@@ -78,7 +78,7 @@ export default function Home() {
             <figcaption><span>THE PERSON BEHIND THE PIXELS.</span><span>01—01</span></figcaption>
           </figure>
         </div>
-        <div className="hero-bottom hero-enter"><a href="#projects" className="scroll-indicator"><span className="down-icon" aria-hidden="true">↓</span> SCROLL TO EXPLORE</a><p>UI/UX · FRONTEND · AI EXPERIMENTS</p><a href="#contact" className="hero-contact">LET'S TALK <span>↗</span></a></div>
+        <div className="hero-bottom hero-enter"><a href="#projects" className="scroll-indicator"><span className="down-icon" aria-hidden="true">↓</span> SCROLL TO EXPLORE</a><p>UI/UX · FRONTEND · AI EXPERIMENTS</p><a href="#contact" className="hero-contact">LET&apos;S TALK <span>↗</span></a></div>
       </section>
 
       <section id="projects" className="work section light">
@@ -170,7 +170,7 @@ export default function Home() {
 
       <section id="contact" className="contact section dark">
         <Eyebrow number="06" label="Contact" end="OPEN TO INTERNSHIPS / COLLABORATION"/>
-        <div className="contact-layout"><div className="contact-type" data-reveal><p>HAVE SOMETHING IN MIND?</p><h2>Let's<br/><em>make it.</em><svg className="contact-arrow" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M8 56 56 8M15 8h41v41" stroke="currentColor" strokeWidth="6" fill="none"/></svg></h2></div><div className="contact-action"><p>I’m open to interesting projects, internships and conversations about design and development.</p><a className="email-address" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><CopyEmail/><LinkArrow href={siteConfig.github}>GitHub</LinkArrow><LinkArrow href={siteConfig.linkedin}>LinkedIn</LinkArrow></div></div>
+        <div className="contact-layout"><div className="contact-type" data-reveal><p>HAVE SOMETHING IN MIND?</p><h2>Let&apos;s<br/><em>make it.</em><svg className="contact-arrow" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M8 56 56 8M15 8h41v41" stroke="currentColor" strokeWidth="6" fill="none"/></svg></h2></div><div className="contact-action"><p>I’m open to interesting projects, internships and conversations about design and development.</p><a className="email-address" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><CopyEmail/><LinkArrow href={siteConfig.github}>GitHub</LinkArrow><LinkArrow href={siteConfig.linkedin}>LinkedIn</LinkArrow></div></div>
         <footer className="footer"><div><span className="footer-mark">D<span>/</span>R</span><p>DESIGNED WITH PURPOSE.<br/>BUILT WITH CARE.</p></div><p>© {new Date().getFullYear()} DEBANGAN ROY</p><a href="#hero">BACK TO TOP ↑</a></footer>
       </section>
     </main>
