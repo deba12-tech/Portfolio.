@@ -4,7 +4,8 @@ import { HeroWordmark } from "@/components/editorial/HeroArtwork";
 import { CinematicNav } from "@/components/editorial/Cinematic";
 import { DesignHandGallery } from "@/components/editorial/DesignHandGallery";
 import { ParticleClash } from "@/components/editorial/ParticleClash";
-import { CopyEmail } from "@/components/editorial/Interactions";
+import { PortfolioChat } from "@/components/editorial/PortfolioChat";
+import { ContactForm } from "@/components/editorial/ContactForm";
 import { siteConfig } from "@/config/site";
 import { projects } from "@/config/projects";
 
@@ -144,15 +145,18 @@ export default function Home() {
         <p>Open to internships, freelance projects and creative collaborations.</p>
       </div>
       <div className="contact-canvas">
+        <div className="contact-scene" aria-hidden="true">
         <div className="contact-bigword" aria-hidden="true">CREATE<br/>TOGETHER</div>
         <Image unoptimized className="contact-avatar" src={media+"animated-portrait.webp"} alt="" width={1145} height={1374} sizes="(max-width:700px) 80vw, 45vw"/>
         <div className="contact-overlay"/>
-        <div className="contact-panel"><span><i className="available-dot"/> AVAILABLE FOR PROJECTS</span><h3>Have an idea?<br/>Let&apos;s build it.</h3><ArrowLink href={`mailto:${siteConfig.email}`}>Let&apos;s talk</ArrowLink><CopyEmail/></div>
+        </div>
+        <ContactForm/>
       </div>
       <div className="contact-marquee" aria-hidden="true"><span>FRONTEND DEVELOPMENT &#10022; FULL-STACK &#10022; AI TOOLS &#10022; UI/UX &#10022; GRAPHIC DESIGN &#10022; FRONTEND DEVELOPMENT &#10022; FULL-STACK &#10022; AI TOOLS &#10022; UI/UX &#10022; GRAPHIC DESIGN &#10022;</span></div>
       <footer className="cine-footer footer-v3"><div><strong>DEBANGAN<span>.</span></strong><p>Frontend developer &amp; AI builder<br/>Siliguri, India</p></div><div><span>SITEMAP</span><a href="#hero">Home</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience &amp; Education</a><a href="/Debangan-Roy-Resume.pdf" download>Résumé</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div><div><span>SOCIALS</span><a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a><a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href="https://instagram.com/nah.itz_krish" target="_blank" rel="noreferrer">Instagram</a><a href={designPortfolio} target="_blank" rel="noreferrer">Designer portfolio</a></div><p>&copy; {new Date().getFullYear()} Debangan Roy<br/><a href="#hero">Back to top &#8593;</a></p></footer>
     </section>
   </main>
+  <PortfolioChat/>
  </ExperienceMotion>;
 }
 

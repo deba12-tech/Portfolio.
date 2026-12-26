@@ -965,3 +965,84 @@ html{scroll-behavior:auto;scroll-padding-top:85px}
 .cinema-wordmark[data-ripple-active=true] .wordmark-raster{visibility:hidden}
 .cinema-avatar img{filter:none}
 @media(pointer:coarse){.hero-grain{opacity:.10}.cinema-avatar img{filter:none}.contact-avatar{filter:none}.scene-in-view .hero-glow{will-change:auto}}
+
+/* A compact editorial contact form integrated into the cinematic closing shot. */
+.contact-canvas{height:min(74vw,690px);min-height:560px}
+.contact-scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.contact-form-panel{width:min(46%,520px);right:4%;left:auto;top:50%;bottom:auto;transform:translateY(-50%);padding:clamp(18px,2.4vw,31px);background:#1b111cf2;border:1px solid #f02c504f;border-radius:5px;box-shadow:0 16px 46px #10040b70}
+.contact-form-panel h3{font:600 clamp(32px,4.1vw,59px)/.94 var(--display);letter-spacing:-.07em;margin:12px 0 6px}
+.contact-form-panel h3 em{font:italic 600 1.08em/.94 var(--serif);color:#f63859}
+.contact-form-intro{font-size:13px;color:#d8bdc6;margin-bottom:17px}
+.portfolio-contact-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.contact-form-row{min-width:0;display:flex;flex-direction:column;gap:6px}
+.contact-form-row label{font:10px var(--mono);color:#e2c4ce;text-transform:uppercase;letter-spacing:.08em}
+.contact-form-row label span{color:#fd5473}
+.contact-form-row input,.contact-form-row select,.contact-form-row textarea{font:400 13px/1.4 var(--display);color:#fff;background:#251821;border:1px solid #ff9aad38;border-radius:3px;outline:0;min-width:0;width:100%;padding:11px 10px;transition:border-color .16s,background .16s}
+.contact-form-row input,.contact-form-row select{min-height:44px}
+.contact-form-row select{color-scheme:dark;appearance:auto}
+.contact-form-row textarea{resize:vertical;min-height:80px;max-height:140px}
+.contact-form-row input::placeholder,.contact-form-row textarea::placeholder{color:#947c87}
+.contact-form-row input:focus,.contact-form-row select:focus,.contact-form-row textarea:focus{border-color:#ff4666;background:#2e1b27;box-shadow:0 0 0 2px #f12f5520}
+.contact-form-wide,.contact-submit,.contact-form-status,.contact-privacy,.contact-secure-fallback{grid-column:1/-1}
+.contact-submit{min-height:45px;display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border:1px solid #f9274d;background:#e7193f;color:#fff;font:600 13px var(--display);border-radius:3px;transition:background .2s}
+.contact-submit:hover{background:#aa1231}.contact-submit:disabled{opacity:.63;cursor:wait}.contact-submit span:last-child{font-size:18px}
+.contact-form-status{font-size:11px;line-height:1.45;color:#f9c5d1}
+.contact-form-status.status-success{color:#baf3d3}.contact-form-status.status-error,.contact-form-status.status-activation{color:#ffc1a9}
+.contact-privacy{font-size:9.5px;line-height:1.5;color:#a894a0;margin:0}
+.contact-privacy a,.contact-secure-fallback{color:#fda6b5;text-decoration:underline;text-underline-offset:2px}
+.contact-secure-fallback{background:none;border:none;text-align:left;font:10px var(--mono);padding:4px 0}
+.contact-honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:900px), (max-width:1100px) and (orientation:portrait){
+ .contact-canvas{height:auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ .contact-scene{position:relative;height:clamp(320px,63vw,500px);width:100%}
+ .contact-scene .contact-bigword{top:8%;left:5%;font-size:clamp(82px,17vw,190px)}
+ .contact-scene .contact-avatar{left:50%;height:126%;bottom:-46%;transform:translateX(-50%)}
+ .contact-scene .contact-overlay{background:linear-gradient(0deg,#1b111c 0%,#1b111c40 30%,transparent 61%)}
+ .contact-form-panel{position:relative;width:100%;right:auto;left:auto;top:auto;bottom:auto;transform:none;margin:0;padding:22px;background:#1b111c;box-shadow:none;border:0;border-top:1px solid #f02c504f;border-radius:0}
+ .contact-form-panel h3{font-size:48px}
+}
+@media(max-width:500px){
+ .portfolio-contact-form{grid-template-columns:1fr;gap:13px}
+ .contact-form-panel{padding:20px 17px}
+ .contact-form-panel h3{font-size:43px}
+ .contact-form-row input,.contact-form-row select,.contact-form-row textarea{font-size:16px;padding:11px 10px}
+ .contact-form-row textarea{min-height:100px}
+ .contact-submit{min-height:48px}
+ .contact-scene{height:315px}
+ .contact-scene .contact-bigword{font-size:clamp(72px,17vw,100px)}
+}
+
+/* Small, local-first chat companion. No AI script or model download on page load. */
+.portfolio-chat{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px;color:#fff;font-family:var(--display)}
+.chat-launcher{display:flex;align-items:center;justify-content:center;gap:9px;min-width:48px;min-height:48px;padding:0 15px;background:#171016;color:#fff;box-shadow:0 7px 22px #0007;border:1px solid #f73859;border-radius:30px;font:600 12px var(--display);transition:background .18s,border .18s}
+.chat-launcher:hover{background:#b71235}.chat-launcher svg{color:#ff5776}.chat-launcher:hover svg{color:white}.chat-launcher>span[aria-hidden]{font:28px/1 var(--display)}
+.chat-window{width:min(355px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 94px));display:flex;flex-direction:column;border-radius:7px;border:1px solid #ff53785c;background:#171117f7;box-shadow:0 14px 50px #000a;overflow:hidden}
+.chat-header{display:flex;align-items:center;gap:10px;padding:14px;background:linear-gradient(100deg,#4b111f,#1e131d);border-bottom:1px solid #fd51733f;flex-shrink:0}
+.chat-emblem{width:38px;height:38px;border:1px solid #e72d50;display:grid;place-items:center;font:600 13px var(--mono);color:#ffa5b5;position:relative;border-radius:5px}
+.chat-emblem span{position:absolute;top:-5px;right:-2px;font-size:11px;color:#ef3059}
+.chat-header strong{font:600 16px var(--display);letter-spacing:-.04em;display:block;color:white}.chat-header small{font:9px var(--mono);color:#d0a8b5;display:block;margin-top:3px}
+.chat-header button{margin-left:auto;min-width:30px;min-height:34px;background:transparent;border:none;color:white;font-size:24px;line-height:1}
+.chat-mode{padding:9px 14px;border-bottom:1px solid #fff1;font:9px var(--mono);color:#d5bcc5;display:flex;align-items:center;gap:6px}
+.chat-mode i{width:6px;height:6px;border-radius:50%;background:#f53f61}
+.chat-mode button{margin-left:auto;background:none;border:1px solid #f6385970;border-radius:3px;color:#ff9db0;font:9px var(--mono);padding:6px}
+.chat-messages{display:flex;flex-direction:column;gap:12px;flex:1;min-height:150px;max-height:330px;overflow-y:auto;overscroll-behavior:contain;padding:14px 13px;scrollbar-width:thin;scrollbar-color:#89344b transparent}
+.chat-message{max-width:91%;font:12px/1.6 var(--display);white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-radius:7px;}
+.chat-guide{align-self:flex-start;background:#2c202a;border:1px solid #ff7c9a20;color:#f6e8ee}
+.chat-visitor{align-self:flex-end;background:#a91436;color:#fff}
+.chat-message a{display:inline-block;margin-top:7px;color:#ff9db3;font-size:11px;font-weight:600;border-bottom:1px solid #e83f5f;text-decoration:none}
+.chat-lookup{display:block;text-align:left;margin-top:8px;padding:7px 8px;border:1px solid #fa557070;background:#3a1426;color:#ffb6c5;font-size:11px;border-radius:4px}
+.chat-lookup small{display:block;font-size:9px;line-height:1.4;color:#ccacb8;margin-top:4px}
+.chat-thinking{color:#c0a7b3}.chat-thinking span{color:#ff3659}
+.chat-quick{display:flex;flex-wrap:wrap;gap:5px;padding:7px 13px 9px}
+.chat-quick button{padding:6px 9px;border:1px solid #f84d6e55;border-radius:20px;background:transparent;color:#f5c2ce;font-size:10px}
+.chat-quick button:hover{border-color:#f84d6e;color:white;background:#5f1630}
+.chat-input-row{display:flex;align-items:center;gap:8px;padding:0 13px 9px}
+.chat-input-row input{font:13px var(--display);flex:1;min-width:0;padding:11px;border-radius:4px;border:1px solid #ff8fab4d;color:#fff;background:#251b25;outline:none;cursor:text}
+.chat-input-row input:focus{border-color:#f54b6e}
+.chat-input-row button{height:43px;width:43px;border:1px solid #ff466a;border-radius:4px;color:white;background:#e32146;font-size:24px;line-height:1}
+.chat-input-row button:disabled{opacity:.45;cursor:default}
+.chat-note{padding:0 13px 11px;color:#b89ca9;font:9px/1.4 var(--mono);margin:0}
+@media(max-width:700px){.portfolio-chat{right:12px;bottom:max(12px,env(safe-area-inset-bottom));gap:8px}.chat-launcher-label{display:none}.chat-launcher{width:45px;height:45px;min-height:45px;min-width:45px;padding:0}.chat-window{width:min(355px,calc(100vw - 24px));max-height:calc(100dvh - 80px)}.chat-input-row input{font-size:16px}.chat-messages{max-height:min(330px,46dvh)}}
+
+.contact-gmail{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;min-height:37px;background:transparent;border:1px solid #f14a6970;border-radius:3px;color:#ffd5df;padding:8px 13px;font:500 11px var(--display);transition:background .18s}
+.contact-gmail:hover{background:#592037;border-color:#f24c6d}.contact-privacy a{overflow-wrap:anywhere}
