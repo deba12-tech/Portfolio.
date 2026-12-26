@@ -49,3 +49,8 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - Added career/education section with the user's employment and study dates, plus the verified hackathon achievement from their original résumé. Technical skills confirmed in that résumé are integrated into the existing developer-first section.
 - One-page résumé PDF at `public/Debangan-Roy-Resume.pdf`; its editable print-ready source is `docs/resume.html`. The public résumé uses the portfolio's published email and links, without a personal phone number.
 - All changes remain in the local redesign branch; production is unchanged.
+
+## Version 8 — cursor-local ripple, original illustrated portrait restored
+- Removed the photograph overlay and portrait toggle at the owner's request; the hero illustration and original scroll animation are restored.
+- Pointer movement emits expanding circular displacement waves only in the background wordmark. The wordmark is undistorted at rest; wave motion decays naturally, stops outside the hero, and is disabled for reduced motion. No character distortion or reveal.
+- Preserves version 7's technical skills, experience, education, résumé, particle collision and card-hand gallery.

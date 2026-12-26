@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ExperienceMotion } from "@/components/editorial/ExperienceMotion";
-import { HeroPortrait, HeroWordmark } from "@/components/editorial/HeroArtwork";
+import { HeroWordmark } from "@/components/editorial/HeroArtwork";
 import { CinematicNav } from "@/components/editorial/Cinematic";
 import { DesignHandGallery } from "@/components/editorial/DesignHandGallery";
 import { ParticleClash } from "@/components/editorial/ParticleClash";
@@ -45,7 +45,7 @@ export default function Home() {
       <div className="hero-glow" aria-hidden="true"/>
       <h1 className="sr-only">Debangan Roy, Frontend Developer and AI Builder</h1>
       <HeroWordmark/>
-      <HeroPortrait/>
+      <figure className="cinema-avatar"><Image src={media+"animated-portrait.png"} alt="Original hand-drawn animated-style portrait of Debangan Roy in his red kurta" width={1145} height={1374} sizes="(max-width:700px) 80vw, 52vw" preload/></figure>
       <div className="hero-vignette" aria-hidden="true"/>
       <div className="hero-curtain" aria-hidden="true"/>
       <div className="hero-chapter" aria-hidden="true"><span>01 / CREATIVE COLLISION</span><strong>DESIGN × CODE</strong><i>↓</i></div>

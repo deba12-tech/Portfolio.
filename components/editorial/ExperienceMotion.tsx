@@ -35,7 +35,7 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
         heroTimeline
           .fromTo(".cinema-wordmark", { scale: 1, yPercent: 0, opacity: 1 },
             { scale: small ? 1.24 : 1.38, yPercent: -21, opacity: .82, duration: 1 }, 0)
-          .fromTo(".portrait-motion", { scale: 1, yPercent: 0, opacity: 1 },
+          .fromTo(".cinema-avatar img", { scale: 1, yPercent: 0, opacity: 1 },
             { scale: small ? 1.13 : 1.24, yPercent: -4, opacity: 1, duration: 1 }, 0)
           .fromTo(".hero-glow", { scale: 1, opacity: 1 },
             { scale: 1.55, opacity: .85, duration: 1 }, 0)
