@@ -278,7 +278,7 @@ export function HeroWordmark() {
         <text className="name-bottom" x="92" y="895" fontSize="515" textLength="1316" lengthAdjust="spacingAndGlyphs">ROY</text>
       </g>
     </svg>
-    <Image unoptimized width={2250} height={1350} className="wordmark-raster" src="/editorial/hero-wordmark.png" alt="" aria-hidden="true" draggable={false}/>
+    <Image unoptimized loading="eager" width={2250} height={1350} className="wordmark-raster" src="/editorial/hero-wordmark.png" alt="" aria-hidden="true" draggable={false}/>
     <canvas className="wordmark-render wordmark-gpu" ref={gpu}/>
     <canvas className="wordmark-render wordmark-cpu" ref={cpu}/>
   </div>;

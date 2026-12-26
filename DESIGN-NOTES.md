@@ -75,3 +75,8 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - Contact panel uses the visitor's own email app or Gmail compose URL with the exact destination, subject and message prefilled. The visitor must send from their own account. No form relay, third-party form sender, SMTP credential or automatic impersonation is used.
 - Compact responsive Ask Debangan widget: immediate portfolio replies grounded in the public portfolio and résumé, simple arithmetic and common definitions, no server or AI API keys. Browser-native on-device AI only when supported and available (optional visitor-initiated setup; no automatic download). Explicit opt-in public encyclopedia lookup for general factual questions on unsupported browsers; no external AI service. Chat identifies itself as an automated guide, not a live person.
 - Desktop, phone, tablet and small-phone checks validated draft addressing and purpose options without sending an email, and the chat answers/viewport layout.
+
+## Version 13 — actual in-page contact sending (owner preference updated)
+- Reinstated FormSubmit AJAX contact submission to roydebangan724@gmail.com, with required visitor reply email, name, purpose and message. No email client opens on normal successful submission; inline sending, accepted-delivery, error and activation states; provider's spam protections retained.
+- The owner requested FormSubmit after trying direct draft composition. The activation email arrived in the owner's Gmail; the activation page timed out during the attempted confirmation, so final inbox activation/delivery must be verified after the owner confirms. No API keys or mail credentials are embedded.
+- The local-first chat and responsive scroll improvements remain intact.
