@@ -54,3 +54,8 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - Removed the photograph overlay and portrait toggle at the owner's request; the hero illustration and original scroll animation are restored.
 - Pointer movement emits expanding circular displacement waves only in the background wordmark. The wordmark is undistorted at rest; wave motion decays naturally, stops outside the hero, and is disabled for reduced motion. No character distortion or reveal.
 - Preserves version 7's technical skills, experience, education, résumé, particle collision and card-hand gallery.
+
+## Version 9 — smaller water-glass ripple and custom cursor
+- Reduced wave radius, amplitude and lifetime; a smoother displacement texture adds a subtle specular crest to the crimson wordmark. The neutral texture restores the same typography at rest.
+- Added 18px native SVG cursors with a compact crimson ring and a distinct link state. The hotspot is centered; drag controls and text selection retain standard cursors, and touch remains unaffected.
+- Rest of the approved hero, scroll sequences, career and gallery remain unchanged.

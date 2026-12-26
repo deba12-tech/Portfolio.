@@ -890,3 +890,11 @@ html[data-palette="light"] .practice-v3{background:#eee7e4}
 
 .floating-menu{max-height:calc(100svh - 102px);overflow-y:auto;overscroll-behavior:contain}
 @media(max-width:700px){.floating-menu{max-height:calc(100svh - 89px)}.floating-menu a{font-size:19px;padding:12px 0}}
+
+/* Tiny native SVG cursors are crisp, lag-free and leave text selection,
+   keyboard focus, dragging, and touch interaction intact. */
+@media(hover:hover) and (pointer:fine){
+ html,body,.cinematic-site,.floating-nav{cursor:url("/editorial/cursor.svg") 9 9,auto}
+ a[href],button:not(.hand-card-button),[role=button]{cursor:url("/editorial/cursor-link.svg") 9 9,pointer}
+ input,textarea,[contenteditable=true]{cursor:text}
+}
