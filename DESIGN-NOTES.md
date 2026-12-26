@@ -59,3 +59,8 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - Reduced wave radius, amplitude and lifetime; a smoother displacement texture adds a subtle specular crest to the crimson wordmark. The neutral texture restores the same typography at rest.
 - Added 18px native SVG cursors with a compact crimson ring and a distinct link state. The hotspot is centered; drag controls and text selection retain standard cursors, and touch remains unaffected.
 - Rest of the approved hero, scroll sequences, career and gallery remain unchanged.
+
+## Version 10 — smooth ripple rendering
+- Replaced the expensive per-frame SVG displacement-map PNG serialization and filtering with a cached texture of the exact original wordmark and hardware-accelerated WebGL glass-refraction shader.
+- Added a local-damage-tile Canvas 2D fallback when accelerated WebGL is unavailable. Both paths stop rendering when the wave settles or hero leaves view, retain the original sharp SVG at rest, and honor touch and reduced-motion.
+- Browser checks on the connected Windows machine: GPU median frame time 13.6 ms during sustained pointer movement (95th percentile 20.9 ms); forced Canvas 2D fallback also verified. Cursor, portrait, scroll and gallery unchanged.
