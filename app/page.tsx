@@ -47,14 +47,14 @@ export default function Home() {
       <div className="cinema-hero">
       <div className="hero-grain" aria-hidden="true"/>
       <div className="hero-glow" aria-hidden="true"/>
-      <h1 className="sr-only">Debangan Roy, Frontend Developer and AI Builder</h1>
+      <h1 className="sr-only">Debangan Roy, Full Stack Developer, Software Developer, UI/UX Designer, Graphic Designer and AI Builder</h1>
       <HeroWordmark/>
       <figure className="cinema-avatar"><Image unoptimized src={media+"animated-portrait.webp"} alt="Original hand-drawn animated-style portrait of Debangan Roy in his red kurta" width={1145} height={1374} sizes="(max-width:700px) 80vw, 52vw" preload/></figure>
       <div className="hero-vignette" aria-hidden="true"/>
       <div className="hero-curtain" aria-hidden="true"/>
       <div className="hero-chapter" aria-hidden="true"><span>01 / CREATIVE COLLISION</span><strong>DESIGN × CODE</strong><i>↓</i></div>
       <div className="hero-foot">
-        <div><span className="overline">B.TECH CSE STUDENT</span><strong>Frontend Developer <i/> AI Builder <i/> Designer</strong></div>
+        <div><span className="overline">B.TECH CSE STUDENT</span><strong className="hero-roles"><span>Full Stack Developer,</span><span>Software Developer,</span><span>UI/UX Designer,</span><span>Graphic Designer,</span><span>AI Builder</span></strong></div>
         <a href="#fusion" className="hero-scroll"><span>SCROLL TO EXPLORE</span><i aria-hidden="true"/></a>
         <div className="hero-social"><span className="overline">SOCIAL</span><strong><a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a><i/><a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></strong><a className="hero-resume" href="/Debangan-Roy-Resume.pdf" target="_blank" rel="noreferrer">RÉSUMÉ <span aria-hidden="true">&#x2197;</span></a></div>
       </div>

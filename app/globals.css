@@ -1473,3 +1473,14 @@ html:has(:target:not(#hero)) .hero-opening{visibility:hidden!important;opacity:0
 @media(max-width:700px){#gallery .hand-layout{gap:8px}#gallery .hand-gallery-controls{margin-top:18px}}
 
 @media(min-width:901px){.footer-v3{grid-template-columns:1.6fr 1fr 1fr}}
+
+/* High-resolution baked studio materials also serve as a lightweight fallback. */
+.fusion-fallback{background:#151018}
+.fusion-fallback i{width:min(28vw,28vh);top:44.5%;left:23%;transform:translate(-50%,-50%);background:url("/editorial/fusion-orb-red.webp") center/contain no-repeat;box-shadow:none;border-radius:0}
+.fusion-fallback i:nth-child(2){left:77%;right:auto;top:57.5%;background:url("/editorial/fusion-orb-rose.webp") center/contain no-repeat}
+@media(max-width:700px){.fusion-fallback i{width:29vw;left:23%}.fusion-fallback i:nth-child(2){left:77%;right:auto}}
+@media(prefers-reduced-motion:reduce){.fusion-fallback i{left:50%;top:51.5%;width:min(35vw,33vh);background:url("/editorial/fusion-orb-merged.webp") center/contain no-repeat}.fusion-fallback i:nth-child(2){display:none}}
+
+.hero-foot .hero-roles{gap:3px 7px;line-height:1.55;max-width:560px}.hero-roles span{white-space:nowrap}
+@media(max-width:700px){.hero-foot .hero-roles{gap:0 5px;line-height:1.5;font-size:10px}}
+@media(max-width:380px){.hero-foot .hero-roles{font-size:9px}}

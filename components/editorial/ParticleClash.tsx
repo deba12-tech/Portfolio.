@@ -49,111 +49,128 @@ export function setupParticleClash(root: HTMLElement, touch = false) {
   const activeStage = stage;
   const state = { progress: 0 };
   let w = 0, h = 0, pixelRatio = 1;
-  const dust = Array.from({ length: touch ? 65 : 110 }, (_, i) => ({
+  const dust = Array.from({ length: touch ? 42 : 74 }, (_, i) => ({
     x: seeded(i + 1), y: seeded(i + 405), brightness: .15 + seeded(i + 719) * .57,
     size: .35 + seeded(i + 952) * 1.35, drift: seeded(i + 1083) - .5,
   }));
-  const sparks = Array.from({ length: touch ? 85 : 140 }, (_, i) => ({
+  const sparks = Array.from({ length: touch ? 60 : 97 }, (_, i) => ({
     angle: seeded(i + 2100) * TAU, speed: .24 + seeded(i + 2101) * .82,
     size: .5 + seeded(i + 2102) * 2.1, curl: (seeded(i + 2103) - .5) * 1.35,
     light: seeded(i + 2104), delay: seeded(i + 2105) * .16,
   }));
 
-  function paintOrb(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: "red" | "rose", alpha: number, p: number) {
-    if (alpha < .006) return;
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    const halo = ctx.createRadialGradient(x, y, r * .26, x, y, r * 3.1);
-    halo.addColorStop(0, color === "red" ? "rgba(255,42,57,.52)" : "rgba(255,118,151,.42)");
-    halo.addColorStop(.29, color === "red" ? "rgba(239,22,52,.28)" : "rgba(255,66,113,.24)");
-    halo.addColorStop(1, "rgba(232,12,46,0)");
-    ctx.fillStyle = halo;
-    ctx.fillRect(x - r * 3.1, y - r * 3.1, r * 6.2, r * 6.2);
-
-    const fill = ctx.createRadialGradient(x - r * .32, y - r * .38, r * .045, x, y, r);
-    fill.addColorStop(0, color === "red" ? "#ffadad" : "#ffe0eb");
-    fill.addColorStop(.24, color === "red" ? "#fa5266" : "#ff91ae");
-    fill.addColorStop(.64, color === "red" ? "#a80d34" : "#b92757");
-    fill.addColorStop(.86, "#3d0719");
-    fill.addColorStop(.975, "#fa375a");
-    fill.addColorStop(1, "#ffb5bd");
-    ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
-
-    // A fine luminous shell, ribbed spherical meridians and moving flecks.
-    ctx.save(); ctx.beginPath(); ctx.arc(x, y, r - .5, 0, TAU); ctx.clip();
-    for (let i = 0; i < 18; i++) {
-      const q = (i - 8.5) / 8.5;
-      const offset = Math.sin(p * 4 + i * .5) * r * .07;
-      ctx.strokeStyle = "rgba(255,207,218," + (.045 + (1 - Math.abs(q)) * .13) + ")";
-      ctx.lineWidth = .7;
-      ctx.beginPath();
-      ctx.ellipse(x + offset, y, r * Math.max(.05, Math.abs(Math.cos(q * Math.PI * .52))), r * .98,
-        q * .43 + p * .48, 0, TAU);
-      ctx.stroke();
-    }
-    for (let i = 0; i < 115; i++) {
-      const a = TAU * seeded(i + 413) + p * (i % 2 ? .95 : -.55);
-      const d = Math.sqrt(seeded(i + 912)) * r * .96;
-      ctx.fillStyle = "rgba(255,225,233," + (.08 + seeded(i + 1800) * .46) + ")";
-      ctx.beginPath();
-      ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, .28 + seeded(i + 255) * 1.2, 0, TAU);
-      ctx.fill();
-    }
-    ctx.restore();
-    ctx.strokeStyle = "rgba(255,190,203,.87)"; ctx.lineWidth = Math.max(1.1, r * .014);
-    ctx.shadowBlur = r * .12; ctx.shadowColor = "#ff3857";
-    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.restore();
-  }
-
-  // Draw the luminous sphere, meridians, flecks and halo once into a cached
-  // sprite rather than rebuilding hundreds of paths while the visitor scrolls.
-  const makeSprite = (color: "red" | "rose") => {
-    const sprite = document.createElement("canvas");
-    sprite.width = sprite.height = touch ? 320 : 480;
-    const c = sprite.getContext("2d");
-    if (c) paintOrb(c, sprite.width/2, sprite.height/2, sprite.width/6.4, color, 1, 0);
-    return sprite;
+  // Original studio-lit sphere renders are generated at build time, so
+  // every scroll frame only composites a few sharp images instead of drawing
+  // hundreds of wireframe paths. Lighting stays in the same physical direction.
+  type Material = "red" | "rose" | "merged";
+  const sprites:Record<Material,HTMLImageElement> = {
+    red: new Image(), rose: new Image(), merged: new Image(),
   };
-  const sprites = { red: makeSprite("red"), rose: makeSprite("rose") };
-  const orb = (x: number,y: number,r: number,color: "red"|"rose",alpha: number,p: number) => {
+  const sources:Record<Material,string> = {
+    red: "/editorial/fusion-orb-red.webp",
+    rose: "/editorial/fusion-orb-rose.webp",
+    merged: "/editorial/fusion-orb-merged.webp",
+  };
+  const orb = (x:number,y:number,r:number,color:Material,alpha:number,compression=0) => {
     if(alpha < .006 || !ctx) return;
-    ctx.save(); ctx.globalAlpha=alpha; ctx.translate(x,y); ctx.rotate(p*.45);
-    const half=r*3.2;
-    ctx.drawImage(sprites[color],-half,-half,half*2,half*2);
+    const pink=color==="rose", glow=pink?"255,171,192":"238,33,66";
+    ctx.save();ctx.globalAlpha=alpha;
+    const halo=ctx.createRadialGradient(x,y,r*.56,x,y,r*2.15);
+    halo.addColorStop(0,"rgba("+glow+",.18)");
+    halo.addColorStop(.4,"rgba("+glow+",.075)");
+    halo.addColorStop(1,"rgba("+glow+",0)");
+    ctx.fillStyle=halo;ctx.fillRect(x-r*2.15,y-r*2.15,r*4.3,r*4.3);
+    ctx.translate(x,y);
+    // A slight elastic compression at contact, easing back to a true sphere.
+    ctx.scale(1-compression*.09,1+compression*.045);
+    const sprite=sprites[color],rr=r*1.026;
+    if(sprite.complete&&sprite.naturalWidth>0){
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+      ctx.drawImage(sprite,-rr,-rr,2*rr,2*rr);
+    }else{
+      const fallback=ctx.createRadialGradient(-r*.35,-r*.4,r*.02,0,0,r);
+      fallback.addColorStop(0,pink?"#fff0e9":"#ffb7be");
+      fallback.addColorStop(.4,pink?"#d299ac":"#d51c39");
+      fallback.addColorStop(1,pink?"#542934":"#280713");
+      ctx.fillStyle=fallback;ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fill();
+    }
     ctx.restore();
   };
-  const lineCount = touch ? 24 : 32;
-  const segments = touch ? 50 : 74;
+  const shadow = (x:number,y:number,r:number,color:Material,alpha:number) => {
+    if(!ctx||alpha<.006)return;
+    ctx.save();ctx.globalAlpha=alpha*.47;ctx.translate(x,y);ctx.scale(1,.18);
+    const reflection=ctx.createRadialGradient(0,0,0,0,0,r*1.45);
+    reflection.addColorStop(0,color==="rose"?"rgba(244,153,178,.35)":"rgba(223,29,59,.33)");
+    reflection.addColorStop(.44,"rgba(135,22,47,.14)");reflection.addColorStop(1,"transparent");
+    ctx.fillStyle=reflection;ctx.fillRect(-r*1.45,-r*1.45,r*2.9,r*2.9);ctx.restore();
+  };
+  const mergeFrames=Array.from({length:17},()=>new Image());
+  const blendCanvas=document.createElement("canvas");
+  blendCanvas.width=640;blendCanvas.height=448;
+  const blendCtx=blendCanvas.getContext("2d");
+  let mergeLoaded=false;
+  const ensureMergeFrames=()=>{
+    if(mergeLoaded)return;
+    mergeLoaded=true;
+    mergeFrames.forEach((frame,i)=>{
+      frame.onload=()=>scheduleDraw(true);
+      frame.src="/editorial/fusion-merge-"+String(i).padStart(2,"0")+".webp";
+    });
+  };
+  const fusedBody=(x:number,y:number,r:number,t:number)=>{
+    if(!ctx)return;
+    const cursor=clamp(t)*(mergeFrames.length-1),i=Math.floor(cursor),f=cursor-i;
+    const left=mergeFrames[i],right=mergeFrames[Math.min(i+1,mergeFrames.length-1)];
+    const ready=(im:HTMLImageElement)=>im.complete&&im.naturalWidth>0;
+    const width=r*4.08,height=width*.7;
+    if(ready(left)&&ready(right)&&blendCtx){
+      // Add premultiplied neighboring frames rather than fading three
+      // translucent spheres over each other. Edges and lighting remain solid.
+      blendCtx.clearRect(0,0,640,448);
+      blendCtx.globalCompositeOperation="lighter";
+      blendCtx.globalAlpha=1-f;blendCtx.drawImage(left,0,0,640,448);
+      if(f>0){blendCtx.globalAlpha=f;blendCtx.drawImage(right,0,0,640,448)}
+      blendCtx.globalAlpha=1;blendCtx.globalCompositeOperation="source-over";
+      ctx.drawImage(blendCanvas,x-width/2,y-height/2,width,height);
+    }else{
+      const available=mergeFrames.map((frame,j)=>({frame,j})).filter(e=>ready(e.frame)).sort((a,b)=>Math.abs(a.j-cursor)-Math.abs(b.j-cursor))[0];
+      if(available)ctx.drawImage(available.frame,x-width/2,y-height/2,width,height);
+      else orb(x,y,r*1.26,"merged",1);
+    }
+  };
+  const lineCount = touch ? 12 : 18;
+  const segments = touch ? 46 : 64;
   function draw(progress: number) {
     if (!ctx || !w || !h) return;
     const p = clamp(progress), s = Math.min(w, h);
-    const centerX = w * .5, centerY = h * .52;
-    const radius = Math.min(w * .117, h * .116);
-    const approach = smooth(0, .59, p);
-    const merged = smooth(.48, .68, p);
-    const firstX = mix(w * .19, centerX - radius * .09, approach);
-    const secondX = mix(w * .81, centerX + radius * .09, approach);
-    const firstY = mix(h * .43, centerY, approach);
-    const secondY = mix(h * .61, centerY, approach);
-    const impact = smooth(.47, .58, p) * (1 - smooth(.63, .84, p));
-    const finalRadius = radius * (1.16 + .19 * smooth(.59, .79, p) - .09 * smooth(.83, 1, p));
+    const centerX = w * .5, centerY = h * .515;
+    const radius = Math.min(w * (touch ? .148 : .14), h * .142);
+    const approach = smooth(0, .47, p);
+    const collapse = smooth(.47,.66,p);
+    const merged = smooth(.50,.69,p);
+    const firstX = mix(mix(w * .23, centerX - radius * .91, approach),centerX-radius*.07,collapse);
+    const secondX = mix(mix(w * .77, centerX + radius * .91, approach),centerX+radius*.07,collapse);
+    const firstY = mix(h * .445, centerY, approach);
+    const secondY = mix(h * .575, centerY, approach);
+    const impact = smooth(.45, .56, p) * (1 - smooth(.62, .84, p));
+    const finalRadius = radius * (1.18 + .12 * smooth(.54,.76,p) - .04 * smooth(.80,1,p));
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const base = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, w * .72);
-    base.addColorStop(0, "#2b0a18"); base.addColorStop(.42, "#1a0a10"); base.addColorStop(1, "#0c0c0f");
+    base.addColorStop(0, "#26121e"); base.addColorStop(.46, "#170e15"); base.addColorStop(1, "#0c0c10");
     ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
 
     // Warped magnetic-looking field lines are original procedural geometry.
     const grad = ctx.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, "rgba(235,58,92,.05)");
-      grad.addColorStop(.27, "rgba(235,74,102,.24)");
-      grad.addColorStop(.5, "rgba(255,172,187," + (.16 + impact * .28) + ")");
-      grad.addColorStop(.73, "rgba(235,74,102,.24)");
-      grad.addColorStop(1, "rgba(235,58,92,.05)");
+      grad.addColorStop(0, "rgba(235,58,92,.012)");
+      grad.addColorStop(.27, "rgba(235,74,102,.09)");
+      grad.addColorStop(.5, "rgba(255,172,187," + (.11 + impact * .19) + ")");
+      grad.addColorStop(.73, "rgba(235,74,102,.09)");
+      grad.addColorStop(1, "rgba(235,58,92,.012)");
     ctx.strokeStyle = grad;
     for (let row = 0; row < lineCount; row++) {
       const t = (row - (lineCount-1)/2) / ((lineCount-1)/2), y0 = centerY + t * h * .63;
-      ctx.lineWidth = row % 5 === 0 ? 1.2 : .7;
+      ctx.lineWidth = row % 5 === 0 ? .95 : .6;
       ctx.beginPath();
       for (let j = 0; j <= segments; j++) {
         const x = j / segments * w;
@@ -177,25 +194,33 @@ export function setupParticleClash(root: HTMLElement, touch = false) {
     }
 
     const pairAlpha = 1 - merged;
-    orb(firstX, firstY, radius, "red", pairAlpha, p);
-    orb(secondX, secondY, radius, "rose", pairAlpha, p);
-    orb(centerX, centerY, finalRadius, "red", merged, p * 1.5);
+    shadow(firstX,h*.735,radius,"red",pairAlpha);
+    shadow(secondX,h*.735,radius,"rose",pairAlpha);
+    shadow(centerX,h*.735,finalRadius,"merged",merged);
+    if(p<.47){
+      orb(firstX, firstY, radius, "red", 1, 0);
+      orb(secondX, secondY, radius, "rose", 1, 0);
+    }else{
+      // Actual ray-intersected smooth-union geometry in 17 baked 3D frames:
+      // the two spheres form a neck, then contract into a single marbled orb.
+      fusedBody(centerX, centerY, radius, smooth(.47,.69,p));
+    }
 
     // Labels follow the approaching particles, then disappear into the clash.
     const labelAlpha = pairAlpha * (1 - smooth(.42, .54, p));
     if (labelAlpha > .05) {
       ctx.save(); ctx.globalAlpha = labelAlpha;
       ctx.fillStyle = "#ffe4ea"; ctx.font = "500 " + Math.max(10, Math.min(15, w * .019)) + "px 'DM Mono', monospace";
-      ctx.textAlign = "center"; ctx.fillText("D E S I G N", firstX, firstY + radius + 29);
-      ctx.fillText("C O D E", secondX, secondY + radius + 29); ctx.restore();
+      ctx.textAlign = "center"; ctx.fillText("D E S I G N", firstX, firstY + radius + 25);
+      ctx.fillText("C O D E", secondX, secondY + radius + 25); ctx.restore();
     }
 
     // The impact is a gradual luminous shockwave, not a strobe.
     if (p > .49) {
       const elapsed = clamp((p - .49) / .51);
-      const ringAlpha = Math.sin(Math.PI * elapsed) * .65;
+      const ringAlpha = Math.sin(Math.PI * elapsed) * .45;
       ctx.save();
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 3; i++) {
         const u = clamp((elapsed - i * .08) / .78);
         if (u <= 0 || u >= 1) continue;
         ctx.strokeStyle = "rgba(255,144,164," + (1 - u) * ringAlpha * .7 + ")";
@@ -219,8 +244,8 @@ export function setupParticleClash(root: HTMLElement, touch = false) {
       }
       ctx.restore();
       const bloom = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius * 2.8);
-      bloom.addColorStop(0, "rgba(255,209,205," + impact * .68 + ")");
-      bloom.addColorStop(.28, "rgba(255,63,89," + impact * .24 + ")");
+      bloom.addColorStop(0, "rgba(255,209,205," + impact * .47 + ")");
+      bloom.addColorStop(.28, "rgba(255,63,89," + impact * .14 + ")");
       bloom.addColorStop(1, "rgba(255,28,61,0)");
       ctx.fillStyle = bloom; ctx.fillRect(centerX - radius * 2.8, centerY - radius * 2.8, radius * 5.6, radius * 5.6);
     }
@@ -247,20 +272,24 @@ export function setupParticleClash(root: HTMLElement, touch = false) {
   function resize() {
     if (!canvas || !stage) return;
     const width = canvas.clientWidth, height = canvas.clientHeight;
-    const ratio = Math.min(touch ? .76 : 1, 1440 / Math.max(1,width), 900 / Math.max(1,height));
+    const ratio = Math.min(touch ? 1.08 : 1.32, window.devicePixelRatio || 1, 1840 / Math.max(1,width), 1200 / Math.max(1,height));
     if(width===w && height===h && ratio===pixelRatio) return;
     w=width; h=height; pixelRatio=ratio;
     canvas.width = Math.max(1,Math.round(w * pixelRatio)); canvas.height = Math.max(1,Math.round(h * pixelRatio));
     scheduleDraw(true);
   }
 
+  for (const color of Object.keys(sprites) as Material[]) {
+    sprites[color].onload=()=>scheduleDraw(true);
+    sprites[color].src=sources[color];
+  }
   stage.classList.add("has-canvas");
   resize();
   const observer = new ResizeObserver(resize);
   observer.observe(stage);
   const visibility = new IntersectionObserver(([entry]) => {
     visible=entry.isIntersecting;
-    if(visible)scheduleDraw(true);else{cancelAnimationFrame(frame);frame=0;}
+    if(visible){ensureMergeFrames();scheduleDraw(true);}else{cancelAnimationFrame(frame);frame=0;}
   },{rootMargin:"100px 0px"});
   visibility.observe(stage);
   const isSticky=stage.classList.contains("native-scroll-stage");
@@ -276,6 +305,8 @@ export function setupParticleClash(root: HTMLElement, touch = false) {
   });
   return () => {
     observer.disconnect(); visibility.disconnect(); cancelAnimationFrame(frame);
+    for (const sprite of Object.values(sprites)) sprite.onload=null;
+    for (const sprite of mergeFrames) sprite.onload=null;
     tween.scrollTrigger?.kill(); tween.kill();
     stage.classList.remove("has-canvas");
     for (const element of [before, after, meter, instruction]) element?.removeAttribute("style");
