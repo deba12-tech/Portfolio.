@@ -42,3 +42,10 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - Added real per-project technology chips from the verified project config. The biography follows the original developer-first portfolio and is concise.
 - Integrated the user-supplied Card Hand Gallery by @ruixen.ui in components/ui/card-hand-gallery.tsx, using the existing Framer Motion package and local design artwork rather than stock imagery. Added scroll-linked selection while retaining desktop drag/hover, click, keyboard controls, full artwork links, and responsive reduced-motion behavior.
 - Kept the approved animated hero, particle clash, studio scene, gallery theme and contact. Verified desktop/laptop/mobile/320px/reduced-motion, forward and reverse scrolling, actual desktop drag, direct fragment navigation and no horizontal overflow or page errors.
+
+## Version 7 — responsive hero interaction and career details
+- The background SVG wordmark alone uses an animated low-frequency displacement filter. Hero scroll choreography, particle clash and card hand gallery are preserved.
+- The original photograph (`public/editorial/portrait.webp`) is rendered behind a cursor-positioned radial mask. Its silhouette is clipped and aligned to the existing illustration; no generated substitute photograph is used. Tap and an explicit toggle support touch/keyboard users. Reduced-motion mode disables the background distortion.
+- Added career/education section with the user's employment and study dates, plus the verified hackathon achievement from their original résumé. Technical skills confirmed in that résumé are integrated into the existing developer-first section.
+- One-page résumé PDF at `public/Debangan-Roy-Resume.pdf`; its editable print-ready source is `docs/resume.html`. The public résumé uses the portfolio's published email and links, without a personal phone number.
+- All changes remain in the local redesign branch; production is unchanged.
