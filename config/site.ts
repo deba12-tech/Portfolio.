@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Debangan Roy",
-  title: "Designer & Developer",
+  title: "Frontend Developer & AI Builder",
   description:
     "Computer Science student building interfaces, full-stack apps and AI-powered experiments. Based in India. Open to internships and collaborations.",
   email: "roydebangan724@gmail.com", // ← UPDATE THIS: open config/site.ts and replace with your real email

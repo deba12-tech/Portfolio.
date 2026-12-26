@@ -9,12 +9,12 @@ import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Debangan Roy — Designer & Developer",
-  description: "Debangan Roy, creative developer and designer. A collection of interface design, frontend engineering, AI experiments, and independent projects.",
+  title: "Debangan Roy — Frontend Developer & AI Builder",
+  description: "Debangan Roy, B.Tech CSE student building frontend interfaces, full-stack apps, AI tools and browser extensions. Explore technical skills, software projects and visual design.",
   keywords: ["Debangan Roy", "creative developer", "UI UX", "frontend developer", "design", "React", "TypeScript", "AI"],
   authors: [{ name: "Debangan Roy" }],
   openGraph: {
-    title: "Debangan Roy — Designer & Developer",
+    title: "Debangan Roy — Frontend Developer & AI Builder",
     description: "Designing interfaces and building the systems behind them.",
     type: "website",
   },

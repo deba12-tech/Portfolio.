@@ -35,3 +35,10 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - Two labeled crimson/rose orbs approach in a procedural field, collide with expanding shockwaves and sparks, and merge into one luminous orb; all positions follow scroll progress and reverse precisely.
 - A lightweight static fallback respects reduced motion; the original approved hero and existing navigation are preserved.
 - The first selected-work slide now uses a kinetic three-poster montage, animated from the user's real graphic designs.
+
+## Sixth revision — developer-first portfolio and fan-card gallery
+- Removed the showreel label, carousel and its animation code: no reels were supplied.
+- Reorganized the page with technical skills before engineering projects, restoring the 27 technical items in the original source portfolio (video editing remains in the professional bio), grouped by languages, frontend, backend/API, data, tools and browser/product.
+- Added real per-project technology chips from the verified project config. The biography follows the original developer-first portfolio and is concise.
+- Integrated the user-supplied Card Hand Gallery by @ruixen.ui in components/ui/card-hand-gallery.tsx, using the existing Framer Motion package and local design artwork rather than stock imagery. Added scroll-linked selection while retaining desktop drag/hover, click, keyboard controls, full artwork links, and responsive reduced-motion behavior.
+- Kept the approved animated hero, particle clash, studio scene, gallery theme and contact. Verified desktop/laptop/mobile/320px/reduced-motion, forward and reverse scrolling, actual desktop drag, direct fragment navigation and no horizontal overflow or page errors.

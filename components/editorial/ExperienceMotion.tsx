@@ -50,20 +50,6 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
 
       const cleanupClash = setupParticleClash(root);
 
-      // A cinematic entrance to the selected-work reel. The real slides keep their
-      // independent carousel transitions and are not modified by this scroll tween.
-      const reel = q(".cinema-reel");
-      if (reel) {
-        gsap.fromTo(".reel-visual", { scale: .84, y: 80 },
-          { scale: 1, y: 0, ease: "none", scrollTrigger: {
-            id: "reel-camera", trigger: reel, start: "top bottom", end: "top top", scrub: .5,
-          } });
-        gsap.fromTo(".reel-controls-top", { y: 32, opacity: .18 },
-          { y: 0, opacity: 1, ease: "none", scrollTrigger: {
-            trigger: reel, start: "top 80%", end: "top 20%", scrub: .4,
-          } });
-      }
-
       // Follow the camera from a tight close-up to the full illustrated studio.
       // Mobile uses a shorter non-pinned shot so the small viewport remains readable.
       const about = q(".immersive-about");
@@ -94,6 +80,36 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
           .fromTo(".about-scene-index", { opacity: .2 }, { opacity: 1, duration: .55 }, .3);
       }
 
+      // The supplied Card Hand Gallery keeps its own click/drag/hover behavior.
+      // Scrolling through the pinned exhibition selects the next card, while
+      // manual picks stay active until the visitor crosses another scroll step.
+      const gallery = q(".design-hand-section");
+      const handStage = q(".design-hand-stage");
+      const meter = q(".hand-scroll-meter i");
+      if (gallery && handStage) {
+        const count = Number(gallery.dataset.cardCount) || 4;
+        let index = -1;
+        const canPin = window.innerHeight >= 650;
+        const update = (self: ScrollTrigger) => {
+          const nextIndex = Math.min(count - 1, Math.floor(self.progress * count));
+          if (meter) meter.style.transform = "scaleX(" + self.progress + ")";
+          handStage.dataset.scrollCard = String(nextIndex);
+          handStage.dataset.scrollProgress = self.progress.toFixed(3);
+          if (index !== nextIndex) {
+            index = nextIndex;
+            gallery.dispatchEvent(new CustomEvent("card-hand-scroll", { detail: index }));
+          }
+        };
+        ScrollTrigger.create({
+          id: "design-card-hand", trigger: gallery,
+          start: "top top",
+          end: canPin ? () => "+=" + Math.round(window.innerHeight * 1.42) : "bottom 30%",
+          pin: canPin ? handStage : false, pinSpacing: true,
+          anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 2,
+          onUpdate: update, onRefresh: update,
+        });
+      }
+
       // Reverse-safe scroll reveals: content moves as the page moves rather than
       // playing a single one-time animation. Final positions are the original layout.
       root.querySelectorAll<HTMLElement>("[data-cine-reveal]").forEach(el => {
@@ -106,20 +122,13 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
           { clipPath: "inset(0 0 0 0)", scale: 1, y: 0, ease: "none",
             scrollTrigger: { trigger: el, start: "top 97%", end: "top 35%", scrub: .5 } });
       });
-      root.querySelectorAll<HTMLElement>(".poster-project").forEach((el, i) => {
-        const media = el.querySelector<HTMLElement>(".poster-image");
-        if (!media) return;
-        gsap.fromTo(media, { "--poster-shift": i % 2 ? "24px" : "-24px", "--poster-scale": 1.025 },
-          { "--poster-shift": i % 2 ? "-16px" : "16px", "--poster-scale": 1, ease: "none",
-            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: .6 } });
-      });
       root.querySelectorAll<HTMLElement>(".digital-visual>img:first-of-type, .digital-phone-row").forEach(el => {
         gsap.fromTo(el, { y: -32, scale: .95 }, { y: 32, scale: 1.04, ease: "none",
           scrollTrigger: { trigger: el.closest(".digital-visual"), start: "top bottom", end: "bottom top", scrub: .6 } });
       });
 
-      root.querySelectorAll<HTMLElement>(".practice-card").forEach(el => {
-        gsap.fromTo(el, { y: 46, opacity: .2 }, { y: 0, opacity: 1, ease: "none",
+      root.querySelectorAll<HTMLElement>(".technical-card").forEach(el => {
+        gsap.fromTo(el, { y: 40, opacity: .55 }, { y: 0, opacity: 1, ease: "none",
           scrollTrigger: { trigger: el, start: "top 95%", end: "top 65%", scrub: .48 } });
       });
       const contact = q(".contact-canvas");
