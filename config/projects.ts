@@ -40,12 +40,11 @@ export const projects: Project[] = [
     name: "Elisaa",
     slug: "elisaa",
     description:
-      "A polished TypeScript web application with a live production deployment. Clean architecture and modern design patterns.",
+      "A hospitality website concept for Elisaa, with an editorial dining experience, digital menu, media gallery and reservation links.",
     longDescription:
-      "Built with TypeScript and modern frontend tooling, Elisaa demonstrates clean component architecture and production-ready deployment patterns.",
-    tech: ["TypeScript", "Next.js", "Tailwind CSS"],
+      "Elisaa uses Next.js and Framer Motion to present a restaurant through responsive visual storytelling, menus, gallery and reservation links.",
+    tech: ["TypeScript", "Next.js", "Framer Motion", "Tailwind CSS"],
     githubUrl: "https://github.com/deba12-tech/Elisaa",
-    demoUrl: "https://elisaa-tau.vercel.app",
     featured: true,
     category: "Web App",
   },
@@ -56,7 +55,7 @@ export const projects: Project[] = [
       "A modern cafe experience website with a sharp, atmospheric design. Full TypeScript codebase with live production deployment.",
     longDescription:
       "Rock Inn Cafe showcases frontend design craft, atmospheric visuals, and clean TypeScript architecture for a hospitality brand.",
-    tech: ["TypeScript", "Next.js", "Tailwind CSS"],
+    tech: ["TypeScript", "React", "Vite", "Tailwind CSS"],
     githubUrl: "https://github.com/deba12-tech/Rock-Inn-Cafe",
     demoUrl: "https://rock-inn-cafe.vercel.app",
     featured: true,
@@ -66,10 +65,10 @@ export const projects: Project[] = [
     name: "Cafe Pal",
     slug: "cafe-pal",
     description:
-      "A cafe companion app. Clean UI, practical functionality, and a live deployed frontend that shows the full product.",
+      "A cafe website concept with menus, gallery, offers and a booking interface.",
     longDescription:
-      "Cafe Pal is a TypeScript web app for cafe management or discovery, deployed live with a clean, functional interface.",
-    tech: ["TypeScript", "React", "Tailwind CSS"],
+      "Cafe Pal presents an independent café website with a responsive menu, gallery, offers and a booking interface.",
+    tech: ["TypeScript", "React", "Vite", "Tailwind CSS"],
     githubUrl: "https://github.com/deba12-tech/cafe-pal",
     demoUrl: "https://cafe-pal.vercel.app",
     featured: false,

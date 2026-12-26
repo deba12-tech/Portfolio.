@@ -1,30 +1,26 @@
 import type { Metadata } from "next";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-800.css";
+import "@fontsource/inter/latin-900.css";
+import "@fontsource/dm-mono/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "./globals.css";
-import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "Debangan Roy — Developer",
-  description:
-    "Debangan Roy. B.Tech CSE student building full-stack apps, AI-powered tools, and browser extensions. Based in India.",
-  keywords: ["Debangan Roy", "developer", "portfolio", "React", "TypeScript", "Next.js", "AI"],
+  title: "Debangan Roy — Designer & Developer",
+  description: "Debangan Roy, creative developer and designer. A collection of interface design, frontend engineering, AI experiments, and independent projects.",
+  keywords: ["Debangan Roy", "creative developer", "UI UX", "frontend developer", "design", "React", "TypeScript", "AI"],
   authors: [{ name: "Debangan Roy" }],
   openGraph: {
-    title: "Debangan Roy — Developer",
-    description: "Developer who loves turning ideas into real products.",
+    title: "Debangan Roy — Designer & Developer",
+    description: "Designing interfaces and building the systems behind them.",
     type: "website",
   },
+  icons: { icon: "/editorial/mark.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en">
-      <body>
-        <Providers>{children}</Providers>
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en"><body>{children}</body></html>;
 }
