@@ -23,3 +23,9 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - Imported the four graphic-design works from Debangan's supplied Framer portfolio. Images are local web-optimized copies with full-image links; the original portfolio is linked.
 - Rebuilt the showreel around real design and development work, integrated the illustrated studio scene into the biography, and added responsive poster and product galleries, toolkit and illustrated contact section.
 - Original GitHub main and production deployment remain unchanged.
+
+## Fourth revision — scroll cinematography
+- Preserved the approved static hero at scroll zero and rebuilt its movement as an explicit reversible, pinned camera timeline: layered title and character zoom, fading credits, and the showreel chapter transition.
+- Added scroll-linked reel entrance, pinned desktop studio zoom/reveal, reversible gallery/project masks and parallax, practice cards, and a closing scene.
+- Separate unpinned hero/about anchors avoid GSAP position conflicts. Reduced-motion preference gets the full static layout and navigation.
+- Browser tests verified forward and reverse animation, exact restored transforms and opacity, fragment navigation, desktop/mobile/reduced-motion layouts, and no page errors or horizontal overflow.

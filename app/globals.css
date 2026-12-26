@@ -692,3 +692,21 @@ html[data-palette="light"] .practice-v3{background:#eee7e4}
  .reel-posters img{width:37%;max-height:95%;margin:0 -3.2%}
  .reel-posters img:nth-child(2){width:49%;margin:0 -2.5%}
 }
+
+/* Reversible scroll cinema: each layer is composited independently. */
+.cinema-avatar img{transform-origin:50% 75%;will-change:transform}
+.cinema-wordmark,.hero-glow{will-change:transform,opacity}
+.hero-curtain{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(0deg,#10080bf7 0%,#10080b65 26%,transparent 68%)}
+.hero-chapter{position:absolute;z-index:8;left:50%;bottom:6%;transform:translateX(-50%);display:grid;gap:4px;text-align:center;opacity:0;pointer-events:none;white-space:nowrap;color:#fff;font:10px var(--mono);letter-spacing:.21em;text-shadow:0 3px 24px #000}
+.hero-chapter strong{font:700 clamp(18px,2.8vw,38px)/1.1 var(--display);letter-spacing:-.06em}
+.hero-chapter i{font-style:normal;color:#fa4661;line-height:1.2;font-size:18px}
+.about-art,.contact-avatar{will-change:transform}
+.reel-visual{transform-origin:center 65%}
+.poster-image,.digital-visual,.contact-canvas{transform-origin:center center}
+@media(max-width:700px){.hero-chapter{bottom:5%;font-size:9px}.hero-chapter strong{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.hero-chapter,.hero-curtain{display:none}.cinema-avatar img,.cinema-wordmark,.hero-glow,.about-art,.contact-avatar{will-change:auto}}
+.hero-sequence{position:relative;background:#121212}
+.poster-image>img{transform:translate(-50%,-50%) translateY(var(--poster-shift,0px)) scale(var(--poster-scale,1))}
+.poster-image:hover>img{transform:translate(-50%,-50%) translateY(var(--poster-shift,0px)) scale(calc(var(--poster-scale,1) * 1.035))}
+.contact-panel{transform:translateY(calc(-50% + var(--panel-shift,0px)))}
+@media(max-width:700px){.contact-panel{transform:translateY(var(--panel-shift,0px))}}

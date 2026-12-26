@@ -30,7 +30,8 @@ export default function Home() {
  return <ExperienceMotion>
   <a className="skip" href="#projects">Skip to projects</a><CinematicNav/>
   <main id="main" className="cinematic-site">
-    <section id="hero" className="cinema-hero">
+    <section id="hero" className="hero-sequence">
+      <div className="cinema-hero">
       <div className="hero-grain" aria-hidden="true"/>
       <div className="hero-glow" aria-hidden="true"/>
       <h1 className="sr-only">Debangan Roy, Designer and Developer</h1>
@@ -43,10 +44,13 @@ export default function Home() {
       </svg>
       <figure className="cinema-avatar"><Image src={media+"animated-portrait.png"} alt="Original hand-drawn animated-style portrait of Debangan Roy in his red kurta" width={1145} height={1374} sizes="(max-width:700px) 80vw, 52vw" preload/></figure>
       <div className="hero-vignette" aria-hidden="true"/>
+      <div className="hero-curtain" aria-hidden="true"/>
+      <div className="hero-chapter" aria-hidden="true"><span>01 / SELECTED WORK</span><strong>THE SHOWREEL</strong><i>↓</i></div>
       <div className="hero-foot">
         <div><span className="overline">CREATIVE PRACTICE</span><strong>Designer <i/> Developer <i/> AI Experiments</strong></div>
         <a href="#projects" className="hero-scroll"><span>SCROLL TO EXPLORE</span><i aria-hidden="true"/></a>
         <div className="hero-social"><span className="overline">SOCIAL</span><strong><a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a><i/><a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></strong></div>
+      </div>
       </div>
     </section>
 
@@ -133,5 +137,6 @@ export default function Home() {
   </main>
  </ExperienceMotion>;
 }
+
 
 
