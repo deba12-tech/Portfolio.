@@ -29,3 +29,9 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - Added scroll-linked reel entrance, pinned desktop studio zoom/reveal, reversible gallery/project masks and parallax, practice cards, and a closing scene.
 - Separate unpinned hero/about anchors avoid GSAP position conflicts. Reduced-motion preference gets the full static layout and navigation.
 - Browser tests verified forward and reverse animation, exact restored transforms and opacity, fragment navigation, desktop/mobile/reduced-motion layouts, and no page errors or horizontal overflow.
+
+## Fifth revision — creative collision
+- Added an original, silent, scroll-scrubbed Canvas collision scene directly after the hero, inspired by the supplied screen recording.
+- Two labeled crimson/rose orbs approach in a procedural field, collide with expanding shockwaves and sparks, and merge into one luminous orb; all positions follow scroll progress and reverse precisely.
+- A lightweight static fallback respects reduced motion; the original approved hero and existing navigation are preserved.
+- The first selected-work slide now uses a kinetic three-poster montage, animated from the user's real graphic designs.

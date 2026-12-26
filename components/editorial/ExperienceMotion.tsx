@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { setupParticleClash } from "./ParticleClash";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,6 +47,8 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
           .fromTo(".hero-curtain", { opacity: 0 },
             { opacity: .55, duration: .3 }, .7);
       }
+
+      const cleanupClash = setupParticleClash(root);
 
       // A cinematic entrance to the selected-work reel. The real slides keep their
       // independent carousel transitions and are not modified by this scroll tween.
@@ -140,7 +143,7 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
       const refresh = () => { if (alive) ScrollTrigger.refresh(); };
       document.fonts.ready.then(refresh);
       window.addEventListener("load", refresh, { once: true });
-      return () => { alive = false; window.removeEventListener("load", refresh); };
+      return () => { alive = false; window.removeEventListener("load", refresh); cleanupClash(); };
     }, root);
 
     return () => mm.revert();

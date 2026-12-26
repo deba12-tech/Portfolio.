@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ExperienceMotion } from "@/components/editorial/ExperienceMotion";
 import { CinematicNav, CinematicShowreel } from "@/components/editorial/Cinematic";
+import { ParticleClash } from "@/components/editorial/ParticleClash";
 import { CopyEmail } from "@/components/editorial/Interactions";
 import { siteConfig } from "@/config/site";
 import { projects } from "@/config/projects";
@@ -45,14 +46,16 @@ export default function Home() {
       <figure className="cinema-avatar"><Image src={media+"animated-portrait.png"} alt="Original hand-drawn animated-style portrait of Debangan Roy in his red kurta" width={1145} height={1374} sizes="(max-width:700px) 80vw, 52vw" preload/></figure>
       <div className="hero-vignette" aria-hidden="true"/>
       <div className="hero-curtain" aria-hidden="true"/>
-      <div className="hero-chapter" aria-hidden="true"><span>01 / SELECTED WORK</span><strong>THE SHOWREEL</strong><i>↓</i></div>
+      <div className="hero-chapter" aria-hidden="true"><span>01 / CREATIVE COLLISION</span><strong>DESIGN × CODE</strong><i>↓</i></div>
       <div className="hero-foot">
         <div><span className="overline">CREATIVE PRACTICE</span><strong>Designer <i/> Developer <i/> AI Experiments</strong></div>
-        <a href="#projects" className="hero-scroll"><span>SCROLL TO EXPLORE</span><i aria-hidden="true"/></a>
+        <a href="#fusion" className="hero-scroll"><span>SCROLL TO EXPLORE</span><i aria-hidden="true"/></a>
         <div className="hero-social"><span className="overline">SOCIAL</span><strong><a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a><i/><a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></strong></div>
       </div>
       </div>
     </section>
+
+    <ParticleClash/>
 
     <CinematicShowreel/>
 
