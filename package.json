@@ -9,9 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource/anton": "^6.0.0",
     "@fontsource/cormorant-garamond": "^5.2.11",
     "@fontsource/dm-mono": "^5.2.7",
     "@fontsource/inter": "^5.2.8",
+    "@fontsource/poppins": "^6.0.0",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@splinetool/react-spline": "^4.1.0",
