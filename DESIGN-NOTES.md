@@ -95,3 +95,11 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - The continuous plain list became an original exploded architecture illustration with selectable frontend, backend, database, language, workflow, and browser layers. Selecting a group illuminates the relevant illustrated component and describes a real use case with a project link. All 34 technical skills remain visible; touch users also get inline contextual details.
 - Verified all six interactions on desktop, laptop, a phone, tablet and small phone with no horizontal overflow or JavaScript errors.
 - The hero itself remains unchanged; the comic pet is movable via mouse, touch and arrow keys and remembers its position locally. No AI API or external profile-chat requests.
+
+
+### Technical stack photograph sources
+The interactive stack uses real component reference photos (illustrative analogies, not the owner's equipment) and authentic screenshots of Debangan's projects. Images are resized locally to WebP. No AI-generated hardware or simulated 3D frames.
+- CPU: [Cpu 1.jpg](https://commons.wikimedia.org/wiki/File:Cpu_1.jpg), blickpixel/Pixabay, CC0.
+- Motherboard: [Computer Motherboard Closeup.jpg](https://commons.wikimedia.org/wiki/File:Computer_Motherboard_Closeup.jpg), Lenharth Systems, CC0.
+- SSD: [Samsung SSD 840 board](https://commons.wikimedia.org/wiki/File:Samsung_SSD_840_120GB_MZ-7TD120--6_BOARD_TOP.JPG), MatteX, CC0.
+- Elisaa, Kodeye and LifeLink: existing actual project screenshots.
