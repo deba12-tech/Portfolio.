@@ -140,10 +140,37 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
       // Recalculate after images and the bundled fonts finish to keep pinned
       // scenes and fragment navigation aligned through resize and reload.
       let alive = true;
-      const refresh = () => { if (alive) ScrollTrigger.refresh(); };
-      document.fonts.ready.then(refresh);
+      let anchorHandled = false;
+      let userInteracted = false;
+      const initialHash = window.location.hash;
+      const userInput = () => { userInteracted = true; };
+      const events = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+      events.forEach(event => window.addEventListener(event, userInput, { passive: true }));
+      const refresh = () => {
+        if (!alive) return;
+        ScrollTrigger.refresh();
+      };
+      const alignInitialAnchor = () => {
+        if (!alive || anchorHandled || userInteracted || !initialHash || window.location.hash !== initialHash) return;
+        const target = document.getElementById(initialHash.slice(1));
+        if (!target || !root.contains(target)) return;
+        anchorHandled = true;
+        // Native fragment scrolling runs before GSAP adds pin spacers. Re-align
+        // once fonts and the pinned layout are ready, unless the visitor moved.
+        requestAnimationFrame(() => {
+          if (!alive || userInteracted) return;
+          const top = target.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top, behavior: "instant" });
+        });
+      };
+      document.fonts.ready.then(() => { refresh(); alignInitialAnchor(); });
       window.addEventListener("load", refresh, { once: true });
-      return () => { alive = false; window.removeEventListener("load", refresh); cleanupClash(); };
+      return () => {
+        alive = false;
+        window.removeEventListener("load", refresh);
+        events.forEach(event => window.removeEventListener(event, userInput));
+        cleanupClash();
+      };
     }, root);
 
     return () => mm.revert();
