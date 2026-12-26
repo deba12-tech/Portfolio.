@@ -37,6 +37,13 @@ function TechChips({ project }: { project: typeof kodeye }) {
 export default function Home() {
  return <ExperienceMotion>
   <a className="skip" href="#projects">Skip to projects</a><CinematicNav/>
+      <div className="hero-opening" aria-hidden="true">
+        <div className="hero-opening-brand">
+          <svg viewBox="0 0 64 64" className="hero-opening-mark" aria-hidden="true"><path d="M32 6 59 32 32 58 5 32Z" stroke="currentColor" strokeWidth="4" fill="none"/><path d="M17 23h7c5 0 8 4 8 9s-3 9-8 9h-7zm19 0h7c5 0 8 3 8 9s-2 6-7 6h-7m8 0 6 6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/></svg>
+          <span className="hero-opening-name">DEBANGAN ROY<span>.</span></span>
+          <span className="hero-opening-line"/>
+        </div>
+      </div>
   <main id="main" className="cinematic-site">
     <section id="hero" className="hero-sequence">
       <div className="cinema-hero">

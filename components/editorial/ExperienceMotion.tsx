@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
+import Lenis from "@studio-freight/lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupParticleClash } from "./ParticleClash";
 
@@ -27,6 +28,16 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
       const narrow = Boolean(context.conditions.narrow);
       const tabletPortrait = Boolean(context.conditions.tablet && context.conditions.portrait);
       const scrub = touch ? true : .14;
+      const chapterScrub = touch ? true : .65;
+      // A gentler desktop wheel response, without slowing native touch,
+      // keyboard navigation, assistive technologies or nested scroll panels.
+      const lenis = !touch ? new Lenis({
+        smoothWheel: true, syncTouch: false, wheelMultiplier: .72, lerp: .085,
+      }) : null;
+      const tick = (time: number) => lenis?.raf(time * 1000);
+      const sync = () => ScrollTrigger.update();
+      if (lenis) { lenis.on("scroll", sync); gsap.ticker.add(tick); }
+
       const cleanupSticky: (() => void)[] = [];
       const sticky = (section: HTMLElement | null, stage: HTMLElement | null, travel: number) => {
         if (!section || !stage || stage.offsetHeight > window.innerHeight + 12 || compact) return false;
@@ -44,7 +55,7 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
       const visibleObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => entry.target.classList.toggle("scene-in-view", entry.isIntersecting));
       }, {rootMargin:"100px 0px"});
-      root.querySelectorAll<HTMLElement>("#hero,#fusion,#about,#gallery,#contact").forEach(el=>visibleObserver.observe(el));
+      root.querySelectorAll<HTMLElement>("#hero,#fusion,#skills,#projects,#about,#experience,#gallery,#contact").forEach(el=>visibleObserver.observe(el));
       const hero = q(".cinema-hero");
       if (hero) {
         const small = narrow || tabletPortrait;
@@ -75,7 +86,7 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
       }
 
       const fusion = q("#fusion"), fusionStage = q(".fusion-stage");
-      sticky(fusion, fusionStage, touch ? .86 : 1.23);
+      sticky(fusion, fusionStage, touch ? 1.05 : 1.50);
       const cleanupClash = setupParticleClash(root, touch);
 
       // Follow the camera from a tight close-up to the full illustrated studio.
@@ -84,7 +95,7 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
       if (about) {
         const desktop = !narrow && !tabletPortrait;
         const artStage = q(".about-stage")!;
-        const aboutSticky = desktop && sticky(about, artStage, touch ? .48 : .75);
+        const aboutSticky = desktop && sticky(about, artStage, touch ? .66 : 1.04);
         const aboutTimeline = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: aboutSticky ? {
@@ -119,7 +130,7 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
       if (gallery && handStage) {
         const count = Number(gallery.dataset.cardCount) || 4;
         let index = -1;
-        const canPin = sticky(gallery, handStage, touch ? .76 : 1.18);
+        const canPin = sticky(gallery, handStage, Math.max(1.8,count * (touch ? .33 : .43)));
         const update = (self: ScrollTrigger) => {
           const nextIndex = Math.min(count - 1, Math.floor(self.progress * count));
           if (meter) meter.style.transform = "scaleX(" + self.progress + ")";
@@ -139,33 +150,42 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
         });
       }
 
-      // Reverse-safe scroll reveals: content moves as the page moves rather than
-      // playing a single one-time animation. Final positions are the original layout.
-      root.querySelectorAll<HTMLElement>("[data-cine-reveal]").forEach(el => {
-        gsap.fromTo(el, { y: touch ? 18 : 34, opacity: .68 },
-          { y: 0, opacity: 1, ease: "none",
-            scrollTrigger: { trigger: el, start: "top 98%", end: "top 70%", scrub } });
+      // Let the visitor see distinct scenes unfold as they scroll, with
+      // longer travel and visible character without hiding essential content.
+      const reveal = (el: HTMLElement, distance = 60, x = 0, end = "top 60%") => {
+        gsap.fromTo(el, { y: touch ? Math.min(distance,38) : distance, x: touch ? 0 : x, opacity: .52 },
+          { y: 0, x: 0, opacity: 1, ease: "none",
+            scrollTrigger: { trigger: el, start: "top 97%", end, scrub: chapterScrub } });
+      };
+      root.querySelectorAll<HTMLElement>("[data-cine-reveal]").forEach(el => reveal(el, 76, 0, "top 53%"));
+      root.querySelectorAll<HTMLElement>(".technical-intro,.stack-family,.digital-info,.archive-v3 article,.career-cta,.technical-bottom,.hand-gallery-heading,.contact-top>p,.cine-footer>div").forEach((el,i) => {
+        reveal(el, 46, i % 2 ? 18 : -18, "top 62%");
       });
       root.querySelectorAll<HTMLElement>("[data-cine-mask]").forEach(el => {
-        gsap.fromTo(el, { scale: touch ? .985 : .965, y: touch ? 12 : 24 },
-          { scale: 1, y: 0, ease: "none",
-            scrollTrigger: { trigger: el, start: "top 97%", end: "top 60%", scrub } });
+        gsap.fromTo(el, { scale: touch ? .97 : .935, y: touch ? 27 : 56, clipPath: "inset(8% 0% 8% 0%)", opacity: .55 },
+          { scale: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)", opacity: 1, ease: "none",
+            scrollTrigger: { trigger: el, start: "top 98%", end: "top 43%", scrub: chapterScrub } });
+      });
+      const burger = q(".burger-wrap");
+      if (burger) reveal(burger, 53, 0, "top 49%");
+      root.querySelectorAll<HTMLElement>(".burger-layer").forEach((el,i) => {
+        gsap.fromTo(el, { opacity: .28 }, { opacity: 1, ease: "none",
+          scrollTrigger: { trigger: el, start: "top 98%", end: i % 2 ? "top 58%" : "top 62%", scrub: chapterScrub } });
       });
       if (!touch) root.querySelectorAll<HTMLElement>(".digital-visual>img:first-of-type, .digital-phone-row").forEach(el => {
-        gsap.fromTo(el, { y: -14, scale: .98 }, { y: 14, scale: 1.02, ease: "none",
-          scrollTrigger: { trigger: el.closest(".digital-visual"), start: "top bottom", end: "bottom top", scrub } });
+        gsap.fromTo(el, { y: -25, scale: .98 }, { y: 25, scale: 1.035, ease: "none",
+          scrollTrigger: { trigger: el.closest(".digital-visual"), start: "top bottom", end: "bottom top", scrub: chapterScrub } });
       });
-
-      root.querySelectorAll<HTMLElement>(".technical-card").forEach(el => {
-        gsap.fromTo(el, { y: touch ? 12 : 22, opacity: .8 }, { y: 0, opacity: 1, ease: "none",
-          scrollTrigger: { trigger: el, start: "top 97%", end: "top 73%", scrub } });
+      root.querySelectorAll<HTMLElement>(".career-column").forEach(el => {
+        gsap.fromTo(el,{ "--career-progress":"0%" },{ "--career-progress":"100%",ease:"none",
+          scrollTrigger:{trigger:el,start:"top 85%",end:"bottom 64%",scrub:chapterScrub}});
       });
       const contact = q(".contact-canvas");
       if (contact) {
         gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: {
-          id: "final-scene", trigger: contact, start: "top bottom", end: "top 40%", scrub,
+          id: "final-scene", trigger: contact, start: "top bottom", end: "top 28%", scrub: chapterScrub,
         } })
-          .fromTo(contact, { scale: .975 },
+          .fromTo(contact, { scale: .95 },
             { scale: 1, duration: 1 }, 0)
           .fromTo(".contact-avatar", { yPercent: 15, scale: 1.08 },
             { yPercent: 0, scale: 1, duration: 1 }, 0)
@@ -206,6 +226,7 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
         alive = false;
         window.removeEventListener("load", refresh);
         events.forEach(event => window.removeEventListener(event, userInput));
+        if (lenis) { gsap.ticker.remove(tick); lenis.off("scroll", sync); lenis.destroy(); }
         cleanupClash();
         cleanupSticky.forEach(cleanup => cleanup());
         visibleObserver.disconnect();

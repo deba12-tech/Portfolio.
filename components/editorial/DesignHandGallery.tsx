@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { CardHandGallery, type FanCardItem } from "@/components/ui/card-hand-gallery";
 
 const cards: FanCardItem[] = [
+  {id:"raksha-bond", src:"/editorial/design-raksha-bond.webp", title:"Bonds Worth Capturing", description:"Raksha Bandhan poster for SIT Photography Club, with expressive typography and an aperture-inspired rakhi."},
+  {id:"mailee-snack-mood", src:"/editorial/design-mailee-snack-mood.webp", title:"What’s Your Snack Mood?", description:"MAILEE social campaign featuring two contrasting snack cravings and a warm, food-focused composition."},
+  {id:"mailee-perfect-crunch", src:"/editorial/design-mailee-perfect-crunch.webp", title:"The Art of a Perfect Crunch", description:"MAILEE product advertisement pairing bold typography with breaded onion rings and packaging."},
+  {id:"mailee-bijoya", src:"/editorial/design-mailee-bijoya.webp", title:"Shubho Bijoya", description:"Bengali festive campaign for MAILEE, combining traditional textures, product photography and warm typography."},
   {id:"rath-yatra", src:"/editorial/design-rath-yatra.webp", title:"Ratha Yatra", description:"Festival poster for Ratha Yatra, combining traditional imagery and expressive typography."},
   {id:"rakshabandhan", src:"/editorial/design-rakshabandhan.webp", title:"Raksha Bandhan", description:"Social media design for Raksha Bandhan, with a warm red palette and a simple celebratory composition."},
   {id:"farewell", src:"/editorial/design-farewell.webp", title:"Farewell Party", description:"Farewell event poster built around photography, a film-strip collage and warm, nostalgic colors."},
@@ -24,7 +28,7 @@ export function DesignHandGallery() {
     return () => section.removeEventListener("card-hand-scroll",handle);
   }, []);
   const select = (i: number) => setActive((i + cards.length) % cards.length);
-  return <section id="gallery" className="design-hand-section" ref={sectionRef} data-card-count={cards.length} aria-label="Selected visual design gallery">
+  return <section id="gallery" className="design-hand-section" ref={sectionRef} data-card-count={cards.length} data-active-design={cards[active].id} aria-label="Selected visual design gallery">
     <div id="design" className="design-hand-anchor"/>
     <div className="design-hand-stage">
       <div className="hand-gallery-heading">

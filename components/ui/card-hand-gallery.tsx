@@ -117,7 +117,7 @@ export function CardHandGallery({
 
   // Cards shrink rather than overflow once the column gets narrow.
   const width =
-    fanWidth === null ? cardWidth : Math.min(cardWidth, fanWidth * 0.57, Math.max(150, viewportHeight * (viewportHeight < 820 ? 0.27 : 0.305)));
+    fanWidth === null ? cardWidth : Math.min(cardWidth, fanWidth * (!canDrag && fanWidth <= 450 ? 0.52 : 0.57), Math.max(150, viewportHeight * (viewportHeight < 820 ? 0.27 : 0.305)));
 
   // Every travel distance scales off the card, so the fan holds together at
   // any width instead of only at the default.
@@ -139,25 +139,25 @@ export function CardHandGallery({
   const maxOffset = (handCards.length - 1) / 2;
   // 0.45 covers half a hand-sized card plus the extra width a 9° tilt adds.
   const halfAvailable =
-    fanWidth === null ? Number.POSITIVE_INFINITY : fanWidth / 2 - width * 0.45;
+    fanWidth === null ? Number.POSITIVE_INFINITY : fanWidth / 2 - width * 0.62;
   const fanSpacing =
     maxOffset > 0
       ? Math.min(
           width * (handCards.length > 5 ? 0.43 : 0.52),
-          Math.max(width * 0.23, halfAvailable / maxOffset),
+          Math.max(width * 0.09, halfAvailable / maxOffset),
         )
       : 0;
 
   const cardTransition = shouldReduceMotion || !canDrag
-    ? { duration: shouldReduceMotion ? 0.12 : 0.23, ease: "easeOut" as const }
+    ? { duration: shouldReduceMotion ? 0.12 : 0.38, ease: "easeOut" as const }
     : {
-        damping: 30,
-        mass: 0.9,
-        stiffness: 340,
+        damping: 27,
+        mass: 1.08,
+        stiffness: 230,
         type: "spring" as const,
       };
 
-  const textTransition = { duration: shouldReduceMotion ? 0 : 0.20 };
+  const textTransition = { duration: shouldReduceMotion ? 0 : 0.36 };
   const textOffset = shouldReduceMotion ? 0 : 10;
 
   function clearHover(id: string) {

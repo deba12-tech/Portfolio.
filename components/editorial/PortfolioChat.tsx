@@ -124,7 +124,7 @@ export function PortfolioChat(){
         </div>
       </header>
       <div className="profile-index-status"><span><i/> Portfolio guide</span><button type="button" onClick={clear} aria-label="Reset conversation">Reset ↺</button></div>
-      <div className="profile-index-scroll" ref={panel} role="log" aria-live="polite" aria-relevant="additions">
+      <div className="profile-index-scroll" data-lenis-prevent ref={panel} role="log" aria-live="polite" aria-relevant="additions">
         {entries.length===0&&<div className="profile-index-start">
           <h3>What would you like to <em>know?</em></h3>
           <p>Ask about my work, skills, education or creative journey.</p>
