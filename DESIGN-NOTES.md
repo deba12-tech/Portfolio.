@@ -80,3 +80,8 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - Reinstated FormSubmit AJAX contact submission to roydebangan724@gmail.com, with required visitor reply email, name, purpose and message. No email client opens on normal successful submission; inline sending, accepted-delivery, error and activation states; provider's spam protections retained.
 - The owner requested FormSubmit after trying direct draft composition. The activation email arrived in the owner's Gmail; the activation page timed out during the attempted confirmation, so final inbox activation/delivery must be verified after the owner confirms. No API keys or mail credentials are embedded.
 - The local-first chat and responsive scroll improvements remain intact.
+
+## Version 14 — local-only profile index
+- Removed the floating generic chat badge, browser AI enablement and public knowledge lookup. Integrated a compact illustrated profile control into the existing nav.
+- The local public professional knowledge index covers the developer's skills, projects, experience, education, club leadership, design portfolio, hobbies and contact. Text/phrase and typo matching are deterministic; no model, external lookup, API key or visitor-data transmission.
+- Verified 17 representative desktop answers (including typo and unknown/private requests) and core questions on phone, tablet and small phone.

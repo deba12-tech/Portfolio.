@@ -4,7 +4,6 @@ import { HeroWordmark } from "@/components/editorial/HeroArtwork";
 import { CinematicNav } from "@/components/editorial/Cinematic";
 import { DesignHandGallery } from "@/components/editorial/DesignHandGallery";
 import { ParticleClash } from "@/components/editorial/ParticleClash";
-import { PortfolioChat } from "@/components/editorial/PortfolioChat";
 import { ContactForm } from "@/components/editorial/ContactForm";
 import { siteConfig } from "@/config/site";
 import { projects } from "@/config/projects";
@@ -156,7 +155,6 @@ export default function Home() {
       <footer className="cine-footer footer-v3"><div><strong>DEBANGAN<span>.</span></strong><p>Frontend developer &amp; AI builder<br/>Siliguri, India</p></div><div><span>SITEMAP</span><a href="#hero">Home</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience &amp; Education</a><a href="/Debangan-Roy-Resume.pdf" download>Résumé</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div><div><span>SOCIALS</span><a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a><a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href="https://instagram.com/nah.itz_krish" target="_blank" rel="noreferrer">Instagram</a><a href={designPortfolio} target="_blank" rel="noreferrer">Designer portfolio</a></div><p>&copy; {new Date().getFullYear()} Debangan Roy<br/><a href="#hero">Back to top &#8593;</a></p></footer>
     </section>
   </main>
-  <PortfolioChat/>
  </ExperienceMotion>;
 }
 
