@@ -1375,3 +1375,35 @@ html{scroll-behavior:auto;scroll-padding-top:85px}
 .x220-stage[data-assembled=true] .x220-hardware{filter:saturate(.65) brightness(.95) drop-shadow(0 3px 3px #0007)}
 @media(max-width:700px){.x220-callout text{font-size:18px}.x220-callout .x220-object{font-size:14px}.x220-wrap .stack-assembly-caption{padding:10px 8px;font-size:11px}.x220-toggle{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.x220-layer,.x220-hardware,.x220-callout{transition:none}}
+
+/* The literal full stack: a tactile, playful food metaphor. */
+.burger-wrap{background:#211c1a;border:1px solid #a66d633b;border-radius:0;overflow:visible}
+.burger-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:18px 21px 14px;background:#f8e9ca;color:#201712}
+.burger-kicker{font:600 11px var(--display);letter-spacing:.025em;color:#744431}
+.burger-top h3{font:700 clamp(27px,4vw,47px)/1.02 var(--display);letter-spacing:-.065em;margin:5px 0 0}
+.burger-top h3 span{color:#bf2b3c}
+.burger-top h3 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.05em;color:#bf2b3c}
+.burger-toggle{font:700 12px var(--display);color:#75252d;background:none;border:1px solid #c68f7d;border-radius:30px;padding:8px 12px;white-space:nowrap;cursor:pointer}
+.burger-toggle:hover{background:#c13a47;color:#fff6df;border-color:#c13a47}
+.burger-stage{position:relative;background:radial-gradient(ellipse at 50% 50%,#342526,#17181c 68%);overflow:hidden}
+.burger-artwork{width:100%;height:auto;display:block}
+.burger-layer{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .75s cubic-bezier(.22,.76,.25,1);outline:none}
+.burger-ingredient{transform-box:fill-box;transform-origin:center;filter:brightness(.88) saturate(.82) drop-shadow(0 9px 7px #080608a0);transition:filter .22s,transform .25s}
+.burger-layer:hover .burger-ingredient,.burger-layer:focus-visible .burger-ingredient,.burger-layer-active .burger-ingredient{filter:brightness(1.12) saturate(1.06) drop-shadow(0 4px 6px #f9b46e70) drop-shadow(0 8px 7px #080608a0);transform:translateY(-4px) scale(1.035)}
+.burger-callout{cursor:pointer;fill:#f0dcc5;transition:opacity .23s}
+.burger-callout path{stroke:#a78e81;stroke-width:1.2;fill:none;opacity:.7}
+.burger-callout circle{fill:#b09887}
+.burger-label{font:700 15px var(--display)}
+.burger-food{font:400 13px var(--display);fill:#c7ac96}
+.burger-num{font:500 11px var(--mono);fill:#b09380}
+.burger-callout-active .burger-label,.burger-callout-active .burger-num{fill:#ffae6d}
+.burger-callout-active .burger-food{fill:#ffe8c8}
+.burger-callout-active path{stroke:#ffab68;stroke-width:1.7;opacity:1}
+.burger-callout-active circle{fill:#ffab68}
+.burger-stage[data-assembled=true] .burger-layer{transform:translateY(var(--stack-shift))}
+.burger-stage[data-assembled=true] .burger-callout,.burger-stage[data-assembled=true] .burger-guide{opacity:0;pointer-events:none}
+.burger-served{position:absolute;left:0;right:0;top:7%;text-align:center;font:700 clamp(17px,2.4vw,28px) var(--display);color:#ffdeb8;pointer-events:none}
+.burger-foot{padding:11px 13px;color:#ecd4c1;background:#211c1a;font-size:12px}
+.burger-count{white-space:nowrap;color:#f0a36b;margin-left:5px}
+@media(max-width:700px){.burger-top{padding:13px 12px}.burger-kicker{font-size:10px}.burger-toggle{font-size:10px;padding:6px 8px}.burger-label{font-size:18px}.burger-food{font-size:16px}.burger-num{font-size:13px}.burger-foot{font-size:10px;gap:6px}}
+@media(prefers-reduced-motion:reduce){.burger-layer,.burger-ingredient,.burger-callout{transition:none}}
