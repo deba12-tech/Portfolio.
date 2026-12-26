@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 
 type Wave = { x: number; y: number; born: number };
 type Ring = { x: number; y: number; radius: number; gain: number };
@@ -213,6 +214,7 @@ export function HeroWordmark() {
       renderer.resize(Math.max(1,root.clientWidth),Math.max(1,root.clientHeight));
     };
     const prepare=()=>{
+      if(image.complete && image.naturalWidth) root.dataset.wordmarkReady="true";
       if(!alive||renderer||reduced.matches||!fine.matches||!image.complete||!image.naturalWidth)return;
       try{renderer=gpuRenderer(gpuCanvas,image)}catch{renderer=null}
       if(!renderer){try{renderer=cpuRenderer(cpuCanvas,image)}catch{renderer=null}}
@@ -255,6 +257,8 @@ export function HeroWordmark() {
     gpuCanvas.addEventListener("webglcontextlost",lost);
     reduced.addEventListener("change",motionChanged); fine.addEventListener("change",motionChanged);
     scene.addEventListener("pointermove",move,{passive:true});
+    window.addEventListener("wheel",reset,{passive:true});
+    window.addEventListener("touchstart",reset,{passive:true});
     return ()=>{
       alive=false;reset();renderer?.dispose();
       observer.disconnect();dimensions.disconnect();
@@ -262,6 +266,7 @@ export function HeroWordmark() {
       gpuCanvas.removeEventListener("webglcontextlost",lost);
       reduced.removeEventListener("change",motionChanged);fine.removeEventListener("change",motionChanged);
       scene.removeEventListener("pointermove",move);
+      window.removeEventListener("wheel",reset);window.removeEventListener("touchstart",reset);
     };
   },[]);
 
@@ -273,6 +278,7 @@ export function HeroWordmark() {
         <text className="name-bottom" x="92" y="895" fontSize="515" textLength="1316" lengthAdjust="spacingAndGlyphs">ROY</text>
       </g>
     </svg>
+    <Image unoptimized width={2250} height={1350} className="wordmark-raster" src="/editorial/hero-wordmark.png" alt="" aria-hidden="true" draggable={false}/>
     <canvas className="wordmark-render wordmark-gpu" ref={gpu}/>
     <canvas className="wordmark-render wordmark-cpu" ref={cpu}/>
   </div>;

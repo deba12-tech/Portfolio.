@@ -64,3 +64,9 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - Replaced the expensive per-frame SVG displacement-map PNG serialization and filtering with a cached texture of the exact original wordmark and hardware-accelerated WebGL glass-refraction shader.
 - Added a local-damage-tile Canvas 2D fallback when accelerated WebGL is unavailable. Both paths stop rendering when the wave settles or hero leaves view, retain the original sharp SVG at rest, and honor touch and reduced-motion.
 - Browser checks on the connected Windows machine: GPU median frame time 13.6 ms during sustained pointer movement (95th percentile 20.9 ms); forced Canvas 2D fallback also verified. Cursor, portrait, scroll and gallery unchanged.
+
+## Version 11 — seamless responsive scrolling
+- Native sticky scene travel instead of JavaScript pin spacers; direct touch scrolling and shorter scene progression on handheld devices. The complete desktop sequence remains reversible.
+- Cached orb sprites and background texture, reduced canvas resolution/geometry, offscreen draw scheduling; no full-scene clip-path or animated layout work.
+- Static optimized WebP portrait (1.57 MB to 264 KB), poster thumbnails, and direct local image loading eliminate runtime image resizing stalls in the local preview. Cached wordmark and grain avoid high-DPI SVG repaint work.
+- Tablet portrait layout centers the figure, adjusts the studio and gallery, and improves touch controls. Tested 1536x744, 390x844, 820x1180, 1024x768, 320x568, including forward/reverse particle and gallery and return to the hero. Laptop particle p95 fell from 55.7 to 20.7 ms, and the initial project-section image pause was eliminated in the repeated profile.

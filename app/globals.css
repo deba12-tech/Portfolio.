@@ -906,3 +906,62 @@ html[data-palette="light"] .practice-v3{background:#eee7e4}
 .cinema-wordmark[data-ripple-active=true] .wordmark-static{visibility:hidden}
 .cinema-wordmark[data-ripple-active=true][data-ripple-engine=gpu] .wordmark-gpu,
 .cinema-wordmark[data-ripple-active=true][data-ripple-engine=local-canvas] .wordmark-cpu{visibility:visible}
+
+/* Native sticky scenes avoid JS-created pin spacers and keep touch scrolling
+   on the browser's compositor. Stable svh travel avoids address-bar jumps. */
+.native-scroll-sequence::after{content:"";display:block;height:var(--scene-travel,0px);pointer-events:none}
+.native-scroll-stage{position:sticky!important;top:0}
+html{scroll-behavior:auto;scroll-padding-top:85px}
+.floating-nav{backdrop-filter:none;background:linear-gradient(100deg,#370914f4,#151418f5 45%,#3c0b15f4)}
+.cinema-avatar{filter:none}
+.cinema-avatar img{filter:drop-shadow(0 0 20px #0908098c)}
+.cinema-wordmark,.hero-glow,.cinema-avatar img,.about-art,.contact-avatar,.hand-slot{will-change:auto}
+.scene-in-view .cinema-wordmark,.scene-in-view .hero-glow,.scene-in-view .cinema-avatar img,.scene-in-view .about-art,.scene-in-view .contact-avatar,.scene-in-view .hand-slot{will-change:transform}
+.hero-scroll i:before,.contact-marquee span,.available-dot{animation-play-state:paused}
+.scene-in-view .hero-scroll i:before,.scene-in-view .contact-marquee span,.scene-in-view .available-dot{animation-play-state:running}
+@media (pointer:coarse){
+ .cinema-avatar img,.contact-avatar{filter:drop-shadow(0 0 10px #08050975)}
+ .hero-grain{opacity:.07}
+ .floating-nav{box-shadow:0 4px 15px #0002}
+ .hand-controls-nav button{min-width:40px;height:40px}
+ .hero-resume{min-height:36px;align-items:center}
+ .hand-gallery-links a{min-height:38px;display:flex;align-items:center}
+}
+@media(min-width:701px) and (max-width:1100px) and (orientation:portrait){
+ .cinema-wordmark{top:7%;height:84%;width:104%;left:-2%}
+ .cinema-avatar{width:min(94vw,720px);height:auto;aspect-ratio:1145/1374;bottom:6%;max-width:none}
+ .cinema-avatar img{width:100%;height:100%;object-fit:contain;max-width:100%}
+ .about-stage{min-height:740px}.about-art{object-position:68% top}
+ .about-shade{background:linear-gradient(0deg,#140b10 0%,#140b10e8 24%,#140b10b0 48%,transparent 86%)}
+ .about-content{left:7%;top:auto;bottom:8%;width:86%;transform:none}
+ .about-content h2{font-size:clamp(48px,7vw,74px)}
+ .about-content p{max-width:590px;font-size:16px}
+ .design-hand-stage{padding:125px 24px 32px}
+ .hand-layout{display:flex;flex-direction:column;justify-content:center;gap:18px;flex:1;min-height:0}
+ .hand-title{text-align:center;order:2}.hand-fan{order:1;width:min(92%,650px);flex:0 0 auto}
+ .hand-description{text-align:center;order:3;max-width:500px}
+ .hand-name{font-size:38px}.hand-copy{font-size:15px}
+ .hand-gallery-controls{justify-content:center;gap:13px;flex-wrap:wrap}
+}
+@media(max-height:649px) and (max-width:1100px){
+ .cinema-hero{min-height:500px;height:100svh}
+ .fusion-stage{min-height:500px}
+ .design-hand-stage{height:auto;min-height:700px;overflow:visible}
+ .hand-layout{min-height:420px}
+}
+@media(max-width:700px){
+ .hand-controls-nav{justify-content:center;gap:5px}
+ .hand-controls-nav button{min-width:36px;height:38px}
+ .design-hand-stage{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.native-scroll-stage{position:relative!important}.native-scroll-sequence::after{display:none}.scene-in-view .cinema-wordmark,.scene-in-view .hero-glow,.scene-in-view .cinema-avatar img,.scene-in-view .about-art,.scene-in-view .contact-avatar,.scene-in-view .hand-slot{will-change:auto}}
+
+/* Use a cached grain tile and the exact cached wordmark raster during normal
+   scroll, avoiding repeated SVG text/gradient and noise rasterization. */
+.hero-grain{background-image:url("/editorial/grain-tile.png");background-size:128px 128px;mix-blend-mode:normal;opacity:.18}
+.cinema-wordmark .wordmark-raster{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;visibility:hidden;pointer-events:none}
+.cinema-wordmark[data-wordmark-ready=true] .wordmark-raster{visibility:visible}
+.cinema-wordmark[data-wordmark-ready=true] .wordmark-static{visibility:hidden}
+.cinema-wordmark[data-ripple-active=true] .wordmark-raster{visibility:hidden}
+.cinema-avatar img{filter:none}
+@media(pointer:coarse){.hero-grain{opacity:.10}.cinema-avatar img{filter:none}.contact-avatar{filter:none}.scene-in-view .hero-glow{will-change:auto}}

@@ -38,7 +38,7 @@ export function ParticleClash() {
 
 /** A deterministic, silent visual. Every particle position is a function of
  * scroll progress, so reversing the scroll also reverses the collision. */
-export function setupParticleClash(root: HTMLElement) {
+export function setupParticleClash(root: HTMLElement, touch = false) {
   const section = root.querySelector<HTMLElement>(".fusion-sequence");
   const stage = section?.querySelector<HTMLElement>(".fusion-stage");
   const canvas = stage?.querySelector<HTMLCanvasElement>("canvas");
@@ -51,18 +51,18 @@ export function setupParticleClash(root: HTMLElement) {
   const activeStage = stage;
   const state = { progress: 0 };
   let w = 0, h = 0, pixelRatio = 1;
-  const dust = Array.from({ length: 170 }, (_, i) => ({
+  const dust = Array.from({ length: touch ? 65 : 110 }, (_, i) => ({
     x: seeded(i + 1), y: seeded(i + 405), brightness: .15 + seeded(i + 719) * .57,
     size: .35 + seeded(i + 952) * 1.35, drift: seeded(i + 1083) - .5,
   }));
-  const sparks = Array.from({ length: 200 }, (_, i) => ({
+  const sparks = Array.from({ length: touch ? 85 : 140 }, (_, i) => ({
     angle: seeded(i + 2100) * TAU, speed: .24 + seeded(i + 2101) * .82,
     size: .5 + seeded(i + 2102) * 2.1, curl: (seeded(i + 2103) - .5) * 1.35,
     light: seeded(i + 2104), delay: seeded(i + 2105) * .16,
   }));
 
-  function orb(x: number, y: number, r: number, color: "red" | "rose", alpha: number, p: number) {
-    if (!ctx || alpha < .006) return;
+  function paintOrb(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: "red" | "rose", alpha: number, p: number) {
+    if (alpha < .006) return;
     ctx.save();
     ctx.globalAlpha = alpha;
     const halo = ctx.createRadialGradient(x, y, r * .26, x, y, r * 3.1);
@@ -107,6 +107,25 @@ export function setupParticleClash(root: HTMLElement) {
     ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.restore();
   }
 
+  // Draw the luminous sphere, meridians, flecks and halo once into a cached
+  // sprite rather than rebuilding hundreds of paths while the visitor scrolls.
+  const makeSprite = (color: "red" | "rose") => {
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = touch ? 320 : 480;
+    const c = sprite.getContext("2d");
+    if (c) paintOrb(c, sprite.width/2, sprite.height/2, sprite.width/6.4, color, 1, 0);
+    return sprite;
+  };
+  const sprites = { red: makeSprite("red"), rose: makeSprite("rose") };
+  const orb = (x: number,y: number,r: number,color: "red"|"rose",alpha: number,p: number) => {
+    if(alpha < .006 || !ctx) return;
+    ctx.save(); ctx.globalAlpha=alpha; ctx.translate(x,y); ctx.rotate(p*.45);
+    const half=r*3.2;
+    ctx.drawImage(sprites[color],-half,-half,half*2,half*2);
+    ctx.restore();
+  };
+  const lineCount = touch ? 24 : 32;
+  const segments = touch ? 50 : 74;
   function draw(progress: number) {
     if (!ctx || !w || !h) return;
     const p = clamp(progress), s = Math.min(w, h);
@@ -127,24 +146,25 @@ export function setupParticleClash(root: HTMLElement) {
     ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
 
     // Warped magnetic-looking field lines are original procedural geometry.
-    for (let row = 0; row < 38; row++) {
-      const t = (row - 18.5) / 18.5, y0 = centerY + t * h * .63;
-      const grad = ctx.createLinearGradient(0, 0, w, 0);
+    const grad = ctx.createLinearGradient(0, 0, w, 0);
       grad.addColorStop(0, "rgba(235,58,92,.05)");
       grad.addColorStop(.27, "rgba(235,74,102,.24)");
       grad.addColorStop(.5, "rgba(255,172,187," + (.16 + impact * .28) + ")");
       grad.addColorStop(.73, "rgba(235,74,102,.24)");
       grad.addColorStop(1, "rgba(235,58,92,.05)");
-      ctx.strokeStyle = grad; ctx.lineWidth = row % 5 === 0 ? 1.25 : .65;
+    ctx.strokeStyle = grad;
+    for (let row = 0; row < lineCount; row++) {
+      const t = (row - (lineCount-1)/2) / ((lineCount-1)/2), y0 = centerY + t * h * .63;
+      ctx.lineWidth = row % 5 === 0 ? 1.2 : .7;
       ctx.beginPath();
-      for (let j = 0; j <= 110; j++) {
-        const x = j / 110 * w;
+      for (let j = 0; j <= segments; j++) {
+        const x = j / segments * w;
         const ax = (x - firstX) / (w * .2), bx = (x - secondX) / (w * .2);
         const cx = (x - centerX) / (w * .19);
         const warp = (Math.exp(-ax * ax) * (firstY - centerY) * .2 +
           Math.exp(-bx * bx) * (secondY - centerY) * .2) * (1 - merged);
         const compressed = Math.exp(-cx * cx) * Math.sin(t * Math.PI * 1.15) * h * .15 * (merged + impact * .35);
-        const wave = Math.sin(j * .035 + row * .12 + p * 3.6) * s * .025;
+        const wave = Math.sin(j / segments * 3.85 + row / lineCount * 4.56 + p * 3.6) * s * .025;
         const y = y0 + warp - compressed + wave * (1 - Math.abs(t) * .5);
         if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
@@ -215,33 +235,52 @@ export function setupParticleClash(root: HTMLElement) {
     activeStage.dataset.fusionProgress = p.toFixed(3);
   }
 
+  let visible = false, frame = 0, lastDraw = -1;
+  const scheduleDraw = (force = false) => {
+    if (force) lastDraw = -1;
+    if (!visible || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!visible || Math.abs(state.progress-lastDraw)<.0006) return;
+      lastDraw=state.progress;
+      draw(state.progress);
+    });
+  };
   function resize() {
     if (!canvas || !stage) return;
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 1.6);
-    canvas.width = Math.round(w * pixelRatio); canvas.height = Math.round(h * pixelRatio);
-    draw(state.progress);
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    const ratio = Math.min(touch ? .76 : 1, 1440 / Math.max(1,width), 900 / Math.max(1,height));
+    if(width===w && height===h && ratio===pixelRatio) return;
+    w=width; h=height; pixelRatio=ratio;
+    canvas.width = Math.max(1,Math.round(w * pixelRatio)); canvas.height = Math.max(1,Math.round(h * pixelRatio));
+    scheduleDraw(true);
   }
 
   stage.classList.add("has-canvas");
   resize();
   const observer = new ResizeObserver(resize);
   observer.observe(stage);
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible=entry.isIntersecting;
+    if(visible)scheduleDraw(true);else{cancelAnimationFrame(frame);frame=0;}
+  },{rootMargin:"100px 0px"});
+  visibility.observe(stage);
+  const isSticky=stage.classList.contains("native-scroll-stage");
   const tween = gsap.fromTo(state, { progress: 0 }, {
-    progress: 1, ease: "none", onUpdate: () => draw(state.progress),
+    progress: 1, ease: "none", onUpdate: () => scheduleDraw(),
     scrollTrigger: {
-      id: "particle-clash", trigger: section, pin: stage,
-      start: "top top", end: () => "+=" + Math.round(window.innerHeight * (window.innerWidth < 701 ? 1.25 : 1.6)),
-      scrub: .42, pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 8,
-      onRefresh: () => draw(state.progress),
+      id: "particle-clash", trigger: section,
+      start: isSticky ? "top top" : "top 70%",
+      end: isSticky ? () => "+=" + Math.max(1, section.offsetHeight-stage.offsetHeight) : "bottom 25%",
+      scrub: touch ? true : .12, invalidateOnRefresh: true, refreshPriority: 8,
+      onRefresh: () => scheduleDraw(true),
     },
   });
   return () => {
-    observer.disconnect(); tween.scrollTrigger?.kill(); tween.kill();
+    observer.disconnect(); visibility.disconnect(); cancelAnimationFrame(frame);
+    tween.scrollTrigger?.kill(); tween.kill();
     stage.classList.remove("has-canvas");
     for (const element of [before, after, meter, instruction]) element?.removeAttribute("style");
     stage.removeAttribute("data-fusion-phase");stage.removeAttribute("data-fusion-progress");
   };
 }
-
-

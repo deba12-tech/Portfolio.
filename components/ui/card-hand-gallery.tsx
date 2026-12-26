@@ -148,8 +148,8 @@ export function CardHandGallery({
         )
       : 0;
 
-  const cardTransition = shouldReduceMotion
-    ? { duration: 0.16, ease: "easeOut" as const }
+  const cardTransition = shouldReduceMotion || !canDrag
+    ? { duration: shouldReduceMotion ? 0.12 : 0.23, ease: "easeOut" as const }
     : {
         damping: 30,
         mass: 0.9,
@@ -157,7 +157,7 @@ export function CardHandGallery({
         type: "spring" as const,
       };
 
-  const textTransition = { duration: shouldReduceMotion ? 0 : 0.32 };
+  const textTransition = { duration: shouldReduceMotion ? 0 : 0.20 };
   const textOffset = shouldReduceMotion ? 0 : 10;
 
   function clearHover(id: string) {
@@ -267,7 +267,7 @@ export function CardHandGallery({
               key={card.id}
               onHoverEnd={() => clearHover(card.id)}
               onHoverStart={() => {
-                if (!isActive) {
+                if (canDrag && !isActive) {
                   setHoveredId(card.id);
                 }
               }}
@@ -325,13 +325,13 @@ export function CardHandGallery({
                   type="button"
                 >
                   {/* Decorative: the button label and the side text carry the name. */}
-                  <Image
+                  <Image unoptimized
                     alt=""
                     width={500} height={700}
                     sizes="(max-width: 700px) 56vw, 280px"
                     className="hand-card-image"
                     draggable={false}
-                    src={card.src}
+                    src={card.src.replace(".webp","-thumb.webp")}
                     style={{ width }}
                   />
                 </motion.button>

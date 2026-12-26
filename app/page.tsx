@@ -45,7 +45,7 @@ export default function Home() {
       <div className="hero-glow" aria-hidden="true"/>
       <h1 className="sr-only">Debangan Roy, Frontend Developer and AI Builder</h1>
       <HeroWordmark/>
-      <figure className="cinema-avatar"><Image src={media+"animated-portrait.png"} alt="Original hand-drawn animated-style portrait of Debangan Roy in his red kurta" width={1145} height={1374} sizes="(max-width:700px) 80vw, 52vw" preload/></figure>
+      <figure className="cinema-avatar"><Image unoptimized src={media+"animated-portrait.webp"} alt="Original hand-drawn animated-style portrait of Debangan Roy in his red kurta" width={1145} height={1374} sizes="(max-width:700px) 80vw, 52vw" preload/></figure>
       <div className="hero-vignette" aria-hidden="true"/>
       <div className="hero-curtain" aria-hidden="true"/>
       <div className="hero-chapter" aria-hidden="true"><span>01 / CREATIVE COLLISION</span><strong>DESIGN × CODE</strong><i>↓</i></div>
@@ -82,17 +82,17 @@ export default function Home() {
       <div id="digital" className="digital-showcase">
         <article id="kodeye" className="digital-project digital-wide">
           <div className="digital-visual digital-kodeye" data-cine-mask>
-            <div className="digital-number">01</div><Image src={media+"kodeye-dashboard.webp"} alt="Actual Kodeye dashboard" width={1500} height={717} sizes="90vw"/>
-            <Image className="digital-detail" src={media+"kodeye-review.webp"} alt="Actual Kodeye code review screen" width={1500} height={721} sizes="35vw"/>
+            <div className="digital-number">01</div><Image unoptimized src={media+"kodeye-dashboard.webp"} alt="Actual Kodeye dashboard" width={1500} height={717} sizes="90vw"/>
+            <Image unoptimized className="digital-detail" src={media+"kodeye-review.webp"} alt="Actual Kodeye code review screen" width={1500} height={721} sizes="35vw"/>
           </div>
           <div className="digital-info"><div><span>AI TOOL / FULL-STACK DEVELOPMENT</span><h3>Kodeye</h3><p>AI-powered code review with structured findings, PDF reports, database-backed issue tracking and GitHub integration.</p><TechChips project={kodeye}/></div><ProjectLinks project={kodeye}/></div>
         </article>
         <article id="lifelink" className="digital-project">
-          <div className="digital-visual digital-lifelink" data-cine-mask><div className="digital-number">02</div><div className="digital-phone-row"><Image src={media+"lifelink-settings.webp"} alt="LifeLink settings" width={394} height={755} sizes="17vw"/><Image src={media+"lifelink-dashboard.webp"} alt="LifeLink dashboard" width={418} height={730} sizes="25vw"/><Image src={media+"lifelink-popup.webp"} alt="LifeLink popup" width={469} height={644} sizes="17vw"/></div></div>
+          <div className="digital-visual digital-lifelink" data-cine-mask><div className="digital-number">02</div><div className="digital-phone-row"><Image unoptimized src={media+"lifelink-settings.webp"} alt="LifeLink settings" width={394} height={755} sizes="17vw"/><Image unoptimized src={media+"lifelink-dashboard.webp"} alt="LifeLink dashboard" width={418} height={730} sizes="25vw"/><Image unoptimized src={media+"lifelink-popup.webp"} alt="LifeLink popup" width={469} height={644} sizes="17vw"/></div></div>
           <div className="digital-info"><div><span>BROWSER EXTENSION / PRODUCT DESIGN</span><h3>LifeLink</h3><p>A privacy-first Chrome extension with local attention metrics, focus tracking and an Internet Receipt.</p><TechChips project={lifelink}/></div><ProjectLinks project={lifelink}/></div>
         </article>
         <article id="elisaa" className="digital-project">
-          <div className="digital-visual digital-elisaa" data-cine-mask><div className="digital-number">03</div><Image src={media+"elisaa-hero.webp"} alt="Locally rendered Elisaa hospitality website" width={1400} height={875} sizes="45vw"/></div>
+          <div className="digital-visual digital-elisaa" data-cine-mask><div className="digital-number">03</div><Image unoptimized src={media+"elisaa-hero.webp"} alt="Locally rendered Elisaa hospitality website" width={1400} height={875} sizes="45vw"/></div>
           <div className="digital-info"><div><span>HOSPITALITY / WEB DESIGN</span><h3>Elisaa</h3><p>A responsive hospitality website concept with editorial storytelling, menus and reservation links.</p><TechChips project={elisaa}/></div><ProjectLinks project={elisaa}/></div>
         </article>
       </div>
@@ -101,7 +101,7 @@ export default function Home() {
 
     <section id="about" className="immersive-about" aria-label="About Debangan">
       <div className="about-stage">
-        <Image className="about-art" src={media+"creative-scene.webp"} alt="Illustrated cinematic scene of Debangan working at his creative desk" width={1672} height={941} sizes="(max-width:700px) 210vw, 100vw"/>
+        <Image unoptimized className="about-art" src={media+"creative-scene.webp"} alt="Illustrated cinematic scene of Debangan working at his creative desk" width={1672} height={941} sizes="(max-width:700px) 210vw, 100vw"/>
         <div className="about-shade" aria-hidden="true"/>
         <div className="about-content">
           <SectionLabel>About Me</SectionLabel>
@@ -145,7 +145,7 @@ export default function Home() {
       </div>
       <div className="contact-canvas">
         <div className="contact-bigword" aria-hidden="true">CREATE<br/>TOGETHER</div>
-        <Image className="contact-avatar" src={media+"animated-portrait.png"} alt="" width={1145} height={1374} sizes="(max-width:700px) 80vw, 45vw"/>
+        <Image unoptimized className="contact-avatar" src={media+"animated-portrait.webp"} alt="" width={1145} height={1374} sizes="(max-width:700px) 80vw, 45vw"/>
         <div className="contact-overlay"/>
         <div className="contact-panel"><span><i className="available-dot"/> AVAILABLE FOR PROJECTS</span><h3>Have an idea?<br/>Let&apos;s build it.</h3><ArrowLink href={`mailto:${siteConfig.email}`}>Let&apos;s talk</ArrowLink><CopyEmail/></div>
       </div>
