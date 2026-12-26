@@ -17,3 +17,9 @@
 User requested the reference's typography, palette, visual sequence and character-driven cinematic opening. The reference uses Poppins, Cormorant Garamond and DM Mono, with crimson accent oklch(59.71% .23 23.86). Its hero title is embedded in artwork rather than live text; this version uses Anton stretched in an original SVG wordmark. Original generated character and workspace illustration are based on Debangan's supplied photo. No original reference images, fonts copied from its CDN, code, testimonials or work are republished. The new local experience includes floating navigation with theme toggle, full-screen animated showreel, pinned scroll-to-play illustration, gallery and authentic project links, design playground, visual journal and contact.
 
 Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separate headless Chrome test passed at 1440x900, 390x844 and 320x568: both loaded fonts, the illustrated assets, menu, project reel controls, light/dark toggle, design study controls, all internal anchors, and zero horizontal overflow, page errors or failed local responses.
+
+## Third revision
+- Preserved the approved hero and removed the competing scroll tweens that had overwritten its entrance opacity. Reverse scrolling restores the original framing.
+- Imported the four graphic-design works from Debangan's supplied Framer portfolio. Images are local web-optimized copies with full-image links; the original portfolio is linked.
+- Rebuilt the showreel around real design and development work, integrated the illustrated studio scene into the biography, and added responsive poster and product galleries, toolkit and illustrated contact section.
+- Original GitHub main and production deployment remain unchanged.

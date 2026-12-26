@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ExperienceMotion } from "@/components/editorial/ExperienceMotion";
 import { CinematicNav, CinematicShowreel } from "@/components/editorial/Cinematic";
-import { CopyEmail, DesignPlayground } from "@/components/editorial/Interactions";
+import { CopyEmail } from "@/components/editorial/Interactions";
 import { siteConfig } from "@/config/site";
 import { projects } from "@/config/projects";
 
@@ -19,13 +19,13 @@ function ProjectLinks({ project }: { project: typeof kodeye }) {
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return <p className="cine-label"><span aria-hidden="true">&#10022;</span> {children} <span aria-hidden="true">&#10022;</span></p>;
 }
-function JournalArtwork({ variant }: { variant: "line" | "orbit" | "paper" }) {
-  return <svg viewBox="0 0 600 440" role="img" aria-label={`Original generative ${variant} graphic study`}>
-    {variant === "line" && <><rect width="600" height="440" fill="#e5d8c8"/>{Array.from({length: 36},(_,i) => <path key={i} d={`M${-60+i*15} -20 Q${560-i*13} 170 ${30+i*15} 460`} fill="none" stroke="#161415" strokeWidth={i%5===0?2:0.9} opacity={.85}/>)}<circle cx="410" cy="170" r="80" fill="#eb2439" style={{mixBlendMode:"multiply"}}/></>}
-    {variant === "orbit" && <><rect width="600" height="440" fill="#141516"/><circle cx="300" cy="220" r="145" stroke="#e4d9ca" strokeWidth="1" fill="none"/>{Array.from({length:18},(_,i)=><ellipse key={i} cx="300" cy="220" rx="160" ry="48" transform={`rotate(${i*10} 300 220)`} stroke={i%5===0?"#f12e45":"#b8a996"} opacity={.6} strokeWidth="1.4" fill="none"/>)}<circle cx="300" cy="220" r="14" fill="#e6243c"/></>}
-    {variant === "paper" && <><rect width="600" height="440" fill="#191719"/>{Array.from({length:12},(_,i)=><rect key={i} x={78+i*15} y={32+i*10} width={440-i*27} height={374-i*25} transform={`rotate(${-13+i*3.4} 300 220)`} fill={i%2===0?"#e7dfd0":"#2b2020"} stroke="#eee5d7" strokeWidth="1"/>)}<path d="M231 120h142v200H231z" fill="#ec2038" transform="rotate(7 302 220)"/><text x="300" y="238" textAnchor="middle" fontSize="45" fontWeight="bold" fontFamily="Arial" fill="#f3ebe0">Aa</text></>}
-  </svg>;
-}
+const designPortfolio = "https://technical-birthday-547990.framer.app/";
+const designWork = [
+ { name: "Ratha Yatra", slug: "rath-yatra", category: "CULTURAL CAMPAIGN / POSTER", width: 1054, height: 1492 },
+ { name: "Raksha Bandhan", slug: "rakshabandhan", category: "FESTIVE CREATIVE / POSTER", width: 1080, height: 1350 },
+ { name: "Farewell Party", slug: "farewell", category: "EVENT IDENTITY / POSTER", width: 1054, height: 1492 },
+ { name: "Club Convener", slug: "introduction", category: "SOCIAL CAMPAIGN / INTRODUCTION", width: 1080, height: 1350 },
+];
 export default function Home() {
  return <ExperienceMotion>
   <a className="skip" href="#projects">Skip to projects</a><CinematicNav/>
@@ -52,72 +52,85 @@ export default function Home() {
 
     <CinematicShowreel/>
 
-    <section id="cinematic-story" className="scene-sequence" aria-label="Scroll-driven creative process illustration">
-      <div className="scene-stage">
-        <Image className="scene-art" src={media+"creative-scene.webp"} alt="Original illustrated cinematic scene of Debangan working at his creative desk" width={1672} height={941} sizes="100vw"/>
-        <div className="scene-shade" aria-hidden="true"/>
-        <div className="scene-caption">
-          <div className="scene-text scene-text-one"><span className="overline">FROM IMAGINATION</span><strong>Ideas<span>.</span></strong></div>
-          <div className="scene-text scene-text-two"><span className="overline">TO INTERACTION</span><strong>Built<span>.</span></strong></div>
+    <section id="about" className="immersive-about" aria-label="About Debangan">
+      <div className="about-stage">
+        <Image className="about-art" src={media+"creative-scene.webp"} alt="Illustrated cinematic scene of Debangan working at his creative desk" width={1672} height={941} sizes="100vw"/>
+        <div className="about-shade" aria-hidden="true"/>
+        <div className="about-content">
+          <SectionLabel>About Me</SectionLabel>
+          <h2>Made to <em>create.</em><br/>Built to <em>explore.</em></h2>
+          <p>I&apos;m Debangan Roy, a Computer Science student, designer and creative developer. From visual identities and event campaigns to thoughtful interfaces and AI-powered tools, I bring the same curiosity to every frame and every line of code.</p>
+          <div className="about-tags"><span>GRAPHIC DESIGN</span><span>CREATIVE DEVELOPMENT</span><span>UI/UX</span><span>VIDEO EDITING</span></div>
+          <a className="collab-line" href="#contact">Happy to collaborate &#10022;</a>
         </div>
-        <div className="scene-scroll"><span>SCROLL TO PLAY</span><i aria-hidden="true"/></div>
+        <span className="about-scene-index">01 / IN MY ELEMENT</span>
       </div>
     </section>
 
-    <section id="about" className="cine-about cine-section">
-      <SectionLabel>About Me</SectionLabel>
-      <h2 data-cine-reveal>Design is how I <em>think.</em><br/>Code is how I <em>create.</em></h2>
-      <p data-cine-reveal>I&apos;m Debangan Roy, a Computer Science student and independent creative developer. I work at the intersection of frontend engineering, digital product design and AI, building experiences that feel as considered as they function.</p>
-      <div className="about-tags"><span>CREATIVE DEVELOPMENT</span><span>UI/UX DESIGN</span><span>FRONTEND</span><span>AI EXPERIMENTS</span></div>
-      <a className="collab-line" href="#contact"><span>Available to collaborate</span> &#10022;</a>
-    </section>
-
-    <section id="gallery" className="cine-gallery cine-section">
+    <section id="gallery" className="gallery-v3 cine-section">
       <SectionLabel>Gallery</SectionLabel>
-      <div className="gallery-heading" data-cine-reveal><h2>The <em>Project</em><br/>Showcase</h2><p>Real products, carefully built interfaces and independent explorations.</p></div>
+      <div className="gallery-v3-title" data-cine-reveal>
+        <h2>The <em>Gallery</em><br/>Showcase<span>.</span></h2>
+        <p>Two sides of the same creative mind.<br/>Visual stories and digital experiences.</p>
+      </div>
 
-      <article id="kodeye" className="cine-project">
-        <div className="cine-project-heading"><div className="project-id">01 <span>AI Tool / MVP</span></div><h3>Kodeye</h3><ProjectLinks project={kodeye}/></div>
-        <p>AI-assisted code review, structured findings, persistent reports and GitHub issue tracking. Full-stack product development and interface design.</p>
-        <div className="gallery-frame gallery-kodeye" data-cine-mask><div className="frame-caption"><span>AI CODE REVIEW PLATFORM</span><span>01 / PROJECT VIEW</span></div><Image src={media+"kodeye-dashboard.webp"} alt="Actual Kodeye dashboard screenshot" width={1500} height={717} sizes="90vw"/><Image className="detail-overlay" src={media+"kodeye-review.webp"} alt="Actual code review screen" width={1500} height={721} sizes="38vw"/></div>
-        <div className="tech-row">React &#8226; TypeScript &#8226; FastAPI &#8226; SQLite &#8226; GitHub API</div>
-      </article>
-      <article id="lifelink" className="cine-project">
-        <div className="cine-project-heading"><div className="project-id">02 <span>Browser Extension</span></div><h3>LifeLink</h3><ProjectLinks project={lifelink}/></div>
-        <p>A privacy-first browser extension for attention insights, focus metrics and an Internet Receipt. All core tracking stays on the device.</p>
-        <div className="gallery-frame gallery-life" data-cine-mask><div className="frame-caption"><span>LOCAL FIRST / ATTENTION INTELLIGENCE</span><span>02 / PROJECT VIEW</span></div><div className="life-trio"><Image src={media+"lifelink-settings.webp"} alt="LifeLink settings screenshot" width={394} height={755} sizes="22vw"/><Image src={media+"lifelink-dashboard.webp"} alt="LifeLink dashboard screenshot" width={418} height={730} sizes="26vw"/><Image src={media+"lifelink-popup.webp"} alt="LifeLink popup screenshot" width={469} height={644} sizes="22vw"/></div></div>
-        <div className="tech-row">React &#8226; TypeScript &#8226; Vite &#8226; Chrome APIs &#8226; Recharts</div>
-      </article>
-      <article id="elisaa" className="cine-project">
-        <div className="cine-project-heading"><div className="project-id">03 <span>Hospitality / Web Design</span></div><h3>Elisaa</h3><ProjectLinks project={elisaa}/></div>
-        <p>A cinematic restaurant website concept with digital menus, immersive imagery and clear reservation paths.</p>
-        <div className="gallery-frame gallery-elisaa" data-cine-mask><div className="frame-caption"><span>DIGITAL DINING EXPERIENCE</span><span>03 / LOCAL BUILD FRAME</span></div><Image src={media+"elisaa-hero.webp"} alt="Locally rendered Elisaa website hero" width={1400} height={875} sizes="90vw"/></div>
-        <div className="tech-row">Next.js &#8226; TypeScript &#8226; Framer Motion &#8226; Tailwind CSS</div>
-      </article>
-      <div className="archive-cine">
-        <SectionLabel>Further Explorations</SectionLabel>
-        {[rock,cafe].map((project,i)=><article className="archive-cine-row" key={project.slug}><span className="project-id">0{i+4}</span><div><h3>{project.name}</h3><p>{i===0?"Atmospheric diner website concept":"Cafe website with menus, gallery and booking"}</p></div><ProjectLinks project={project}/></article>)}
-        <ArrowLink href={siteConfig.github}>All repositories</ArrowLink>
+      <div className="gallery-category"><span>01 — VISUAL DESIGN</span><span>SELECTED PROJECTS / 2026</span></div>
+      <div id="design" className="design-showcase">
+        {designWork.map((work,i)=><article key={work.slug} className={"poster-project poster-"+i}>
+          <a className="poster-image" href={media+"design-"+work.slug+".webp"} target="_blank" rel="noreferrer" aria-label={"View full "+work.name+" poster"} data-cine-mask>
+            <span className="poster-index">0{i+1}</span>
+            <Image src={media+"design-"+work.slug+".webp"} alt={work.name+" design from Debangan Roy's designer portfolio"} width={work.width} height={work.height} sizes="(max-width:700px) 90vw, (max-width:1100px) 50vw, 40vw"/>
+            <span className="poster-open" aria-hidden="true">&#x2197;</span>
+          </a>
+          <div className="poster-meta"><div><span>{work.category}</span><h3>{work.name}</h3></div><span>0{i+1} / 04</span></div>
+        </article>)}
+      </div>
+      <div className="design-cta"><p>More of my graphic design and visual work.</p><ArrowLink href={designPortfolio}>Explore full designer portfolio</ArrowLink></div>
+
+      <div className="gallery-category development-category"><span>02 — DIGITAL EXPERIENCES</span><span>DESIGN / DEVELOPMENT</span></div>
+      <div id="digital" className="digital-showcase">
+        <article id="kodeye" className="digital-project digital-wide">
+          <div className="digital-visual digital-kodeye" data-cine-mask>
+            <div className="digital-number">01</div><Image src={media+"kodeye-dashboard.webp"} alt="Actual Kodeye dashboard" width={1500} height={717} sizes="90vw"/>
+            <Image className="digital-detail" src={media+"kodeye-review.webp"} alt="Actual Kodeye code review screen" width={1500} height={721} sizes="35vw"/>
+          </div>
+          <div className="digital-info"><div><span>AI TOOL / FULL-STACK DEVELOPMENT</span><h3>Kodeye</h3><p>AI-assisted code review, issue tracking and structured reports.</p></div><ProjectLinks project={kodeye}/></div>
+        </article>
+        <article id="lifelink" className="digital-project">
+          <div className="digital-visual digital-lifelink" data-cine-mask><div className="digital-number">02</div><div className="digital-phone-row"><Image src={media+"lifelink-settings.webp"} alt="LifeLink settings" width={394} height={755} sizes="17vw"/><Image src={media+"lifelink-dashboard.webp"} alt="LifeLink dashboard" width={418} height={730} sizes="25vw"/><Image src={media+"lifelink-popup.webp"} alt="LifeLink popup" width={469} height={644} sizes="17vw"/></div></div>
+          <div className="digital-info"><div><span>BROWSER EXTENSION / PRODUCT DESIGN</span><h3>LifeLink</h3><p>Private, local-first attention insights.</p></div><ProjectLinks project={lifelink}/></div>
+        </article>
+        <article id="elisaa" className="digital-project">
+          <div className="digital-visual digital-elisaa" data-cine-mask><div className="digital-number">03</div><Image src={media+"elisaa-hero.webp"} alt="Locally rendered Elisaa hospitality website" width={1400} height={875} sizes="45vw"/></div>
+          <div className="digital-info"><div><span>HOSPITALITY / WEB DESIGN</span><h3>Elisaa</h3><p>Atmospheric digital dining concept.</p></div><ProjectLinks project={elisaa}/></div>
+        </article>
+      </div>
+      <div className="archive-v3">{[rock,cafe].map((project,i)=><article key={project.slug}><span>0{i+4}</span><h3>{project.name}</h3><span>{i===0?"HOSPITALITY WEBSITE":"CAFE WEBSITE"}</span><ProjectLinks project={project}/></article>)}<ArrowLink href={siteConfig.github}>View all repositories</ArrowLink></div>
+    </section>
+
+    <section id="skills" className="practice-v3 cine-section">
+      <div className="practice-title"><div><SectionLabel>Creative Practice</SectionLabel><h2 data-cine-reveal>Design.<br/><em>Develop.</em><br/>Create<span>.</span></h2></div><p>One multidisciplinary toolkit. Thoughtful work from the first idea to the final interaction.</p></div>
+      <div className="practice-grid">
+        {[["01","Graphic design","Visual identities, campaign posters, typography and social media creatives.","Photoshop / Canva / Figma"],["02","Web development","Responsive web experiences, frontend engineering and full-stack products.","React / Next.js / TypeScript"],["03","Content & motion","Visual storytelling, video editing and thoughtfully paced content.","Premiere Pro / CapCut"],["04","UI/UX & AI","Interface exploration, practical automations and human-centered digital tools.","Figma / Framer / AI tools"]].map(([n,title,desc,tools])=><article key={n} className="practice-card"><span>{n} / PRACTICE</span><div className="practice-icon" aria-hidden="true">{n==="01"?"✳":n==="02"?"↗":n==="03"?"▶":"◎"}</div><h3>{title}</h3><p>{desc}</p><span>{tools}</span></article>)}
       </div>
     </section>
 
-    <section id="skills" className="cine-development cine-section">
-      <SectionLabel>Creative Development</SectionLabel>
-      <div className="development-grid"><div data-cine-reveal><h2>From <em>form</em><br/>to function.</h2><p>I care about the details that sit between a visual concept and a working experience: type, spacing, motion, feedback and the code that makes them real.</p><div className="about-tags"><span>REACT</span><span>TYPESCRIPT</span><span>NEXT.JS</span><span>FASTAPI</span><span>GSAP</span></div></div><DesignPlayground/></div>
-    </section>
-
-    <section id="journal" className="cine-journal cine-section">
-      <SectionLabel>Visual Journal</SectionLabel><h2 data-cine-reveal>Creative <em>experiments.</em></h2><p>Original graphic studies in composition, rhythm and depth.</p>
-      <div className="cine-journal-grid">{(["line","orbit","paper"] as const).map((v,i)=><figure key={v} data-cine-mask><JournalArtwork variant={v}/><figcaption>STUDY 0{i+1} <span>{["Rhythm","Orbit","Composition"][i]}</span></figcaption></figure>)}</div>
-    </section>
-
-    <section id="contact" className="cine-contact cine-section">
-      <SectionLabel>Connect</SectionLabel><h2 data-cine-reveal>Let&apos;s make<br/><em>something.</em></h2>
-      <p>Open to internships, creative collaborations and interesting conversations about design and code.</p>
-      <div className="contact-card"><Image src={media+"animated-portrait.png"} alt="" width={1145} height={1374} sizes="(max-width:700px) 40vw, 18vw"/><div><span className="available-dot"/> AVAILABLE FOR WORK<h3>Have a project<br/>in mind?</h3><ArrowLink href={`mailto:${siteConfig.email}`}>Let&apos;s talk</ArrowLink><CopyEmail/></div></div>
-      <div className="contact-marquee" aria-hidden="true"><span>DESIGN &#10022; CODE &#10022; BUILD &#10022; EXPLORE &#10022; CREATE &#10022; DESIGN &#10022; CODE &#10022; BUILD &#10022; EXPLORE &#10022; CREATE &#10022;</span></div>
-      <div className="cine-footer"><div><strong>DEBANGAN<span>.</span></strong><p>Creative developer &amp; designer<br/>Based in India</p></div><div><span>SITEMAP</span><a href="#hero">Home</a><a href="#about">About</a><a href="#projects">Work</a><a href="#contact">Contact</a></div><div><span>SOCIAL</span><a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a><a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={`mailto:${siteConfig.email}`}>Email</a></div><p>&copy; {new Date().getFullYear()} Debangan Roy</p></div>
+    <section id="contact" className="contact-v3">
+      <div className="contact-top cine-section">
+        <SectionLabel>Let&apos;s Connect</SectionLabel>
+        <h2 data-cine-reveal>Make something<br/><em>worth remembering.</em></h2>
+        <p>Open to internships, freelance projects and creative collaborations.</p>
+      </div>
+      <div className="contact-canvas">
+        <div className="contact-bigword" aria-hidden="true">CREATE<br/>TOGETHER</div>
+        <Image className="contact-avatar" src={media+"animated-portrait.png"} alt="" width={1145} height={1374} sizes="(max-width:700px) 80vw, 45vw"/>
+        <div className="contact-overlay"/>
+        <div className="contact-panel"><span><i className="available-dot"/> AVAILABLE FOR PROJECTS</span><h3>Have an idea?<br/>Let&apos;s build it.</h3><ArrowLink href={`mailto:${siteConfig.email}`}>Let&apos;s talk</ArrowLink><CopyEmail/></div>
+      </div>
+      <div className="contact-marquee" aria-hidden="true"><span>GRAPHIC DESIGN &#10022; WEBSITES &#10022; UI/UX &#10022; CONTENT &#10022; CREATIVE DEVELOPMENT &#10022; GRAPHIC DESIGN &#10022; WEBSITES &#10022; UI/UX &#10022; CONTENT &#10022; CREATIVE DEVELOPMENT &#10022;</span></div>
+      <footer className="cine-footer footer-v3"><div><strong>DEBANGAN<span>.</span></strong><p>Creative developer &amp; designer<br/>Based in India</p></div><div><span>SITEMAP</span><a href="#hero">Home</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div><div><span>SOCIALS</span><a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a><a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href="https://instagram.com/nah.itz_krish" target="_blank" rel="noreferrer">Instagram</a><a href={designPortfolio} target="_blank" rel="noreferrer">Designer portfolio</a></div><p>&copy; {new Date().getFullYear()} Debangan Roy<br/><a href="#hero">Back to top &#8593;</a></p></footer>
     </section>
   </main>
  </ExperienceMotion>;
 }
+
