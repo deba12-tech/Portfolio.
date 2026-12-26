@@ -21,17 +21,15 @@ export function ParticleClash() {
       <div className="fusion-fallback" aria-hidden="true"><i/><i/></div>
       <canvas className="fusion-canvas" aria-hidden="true"/>
       <div className="fusion-heading">
-        <p><span>✦</span> THE CREATIVE COLLISION <span>✦</span></p>
         <h2>Design <em>meets</em> code<span>.</span></h2>
-        <div className="fusion-sub">Two disciplines. One creative force.</div>
+        <div className="fusion-sub">The two sides of my work.</div>
       </div>
       <div className="fusion-bottom">
-        <div className="fusion-phase fusion-phase-before"><span>01 / TWO DISCIPLINES</span><strong>Scroll to bring them together.</strong></div>
-        <div className="fusion-phase fusion-phase-after"><span>02 / ONE CREATIVE FORCE</span><strong>Ideas become experiences.</strong></div>
+        <div className="fusion-phase fusion-phase-before"><strong>Scroll to bring them together.</strong></div>
+        <div className="fusion-phase fusion-phase-after"><strong>One idea, two disciplines.</strong></div>
         <div className="fusion-meter" aria-hidden="true"><i/></div>
-        <span className="fusion-instruction">SCROLL TO FUSE ↓</span>
+        <span className="fusion-instruction">Scroll to continue ↓</span>
       </div>
-      <div className="fusion-coordinate" aria-hidden="true"><span>DR / FIELD STUDY</span><span>DESIGN × DEVELOPMENT</span></div>
     </div>
   </section>;
 }

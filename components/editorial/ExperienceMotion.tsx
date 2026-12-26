@@ -104,10 +104,10 @@ export function ExperienceMotion({ children }: { children: ReactNode }) {
             { y: 0, opacity: 1, duration: .36 }, 0)
           .fromTo(".about-content h2", { y: desktop ? 44 : 24, opacity: .76 },
             { y: 0, opacity: 1, duration: .48 }, .08)
-          .fromTo(".about-content p, .about-content .about-tags, .about-content .collab-line",
+          .fromTo(".about-content p, .about-content .collab-line",
             { y: 25, opacity: .64 },
             { y: 0, opacity: 1, stagger: .08, duration: .32 }, .32)
-          .fromTo(".about-scene-index", { opacity: .2 }, { opacity: 1, duration: .55 }, .3);
+          ;
       }
 
       // The supplied Card Hand Gallery keeps its own click/drag/hover behavior.

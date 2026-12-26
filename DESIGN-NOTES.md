@@ -85,3 +85,13 @@ Revision QA: production Next.js build, TypeScript and ESLint succeeded. A separa
 - Removed the floating generic chat badge, browser AI enablement and public knowledge lookup. Integrated a compact illustrated profile control into the existing nav.
 - The local public professional knowledge index covers the developer's skills, projects, experience, education, club leadership, design portfolio, hobbies and contact. Text/phrase and typo matching are deterministic; no model, external lookup, API key or visitor-data transmission.
 - Verified 17 representative desktop answers (including typo and unknown/private requests) and core questions on phone, tablet and small phone.
+
+## Version 15 — editorial refinement and movable comic mascot
+- The approved hero JSX, artwork, residue/ripple, layout and scroll choreography are unchanged. Restored original navigation after replacing the chat control with an original comic crimson cat and cream speech bubble, draggable to either side (position remembered locally; keyboard arrows also work).
+- Replaced the repeated coded slash labels, decorative numerals and boxed tech chips with a continuous typography-led technical skill index. Development case study spread puts actual Kodeye screenshots beside its story; LifeLink and Elisaa use asymmetrical editorial compositions. Removed boilerplate captions, redundant badges and contact ticker; clarified career dates, design gallery and contact form typography.
+- Profile guide remains a purely local public professional knowledge index, with a human editorial layout and no AI enable toggle or external services. The mascot becomes discreet while scrolling. Verified five responsive screen sizes and drag/persistence (including real touch gestures); hero markup compared byte-for-byte against the approved version.
+
+## Version 16 — bespoke interactive technical stack
+- The continuous plain list became an original exploded architecture illustration with selectable frontend, backend, database, language, workflow, and browser layers. Selecting a group illuminates the relevant illustrated component and describes a real use case with a project link. All 34 technical skills remain visible; touch users also get inline contextual details.
+- Verified all six interactions on desktop, laptop, a phone, tablet and small phone with no horizontal overflow or JavaScript errors.
+- The hero itself remains unchanged; the comic pet is movable via mouse, touch and arrow keys and remembers its position locally. No AI API or external profile-chat requests.

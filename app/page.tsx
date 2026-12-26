@@ -4,6 +4,8 @@ import { HeroWordmark } from "@/components/editorial/HeroArtwork";
 import { CinematicNav } from "@/components/editorial/Cinematic";
 import { DesignHandGallery } from "@/components/editorial/DesignHandGallery";
 import { ParticleClash } from "@/components/editorial/ParticleClash";
+import { PortfolioChat } from "@/components/editorial/PortfolioChat";
+import { TechnicalStack } from "@/components/editorial/TechnicalStack";
 import { ContactForm } from "@/components/editorial/ContactForm";
 import { siteConfig } from "@/config/site";
 import { projects } from "@/config/projects";
@@ -18,9 +20,6 @@ function ArrowLink({ href, children, className = "" }: { href: string; children:
 }
 function ProjectLinks({ project }: { project: typeof kodeye }) {
   return <div className="cine-project-links">{project.demoUrl && <ArrowLink href={project.demoUrl}>Live preview</ArrowLink>}<ArrowLink href={project.githubUrl}>Source code</ArrowLink></div>;
-}
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="cine-label"><span aria-hidden="true">&#10022;</span> {children} <span aria-hidden="true">&#10022;</span></p>;
 }
 const designPortfolio = "https://technical-birthday-547990.framer.app/";
 const skillGroups = [
@@ -61,42 +60,34 @@ export default function Home() {
 
     <section id="skills" className="technical-skills cine-section">
       <div className="technical-header">
-        <div><SectionLabel>My Technical Stack</SectionLabel><h2 data-cine-reveal>Technical<br/><em>skills.</em></h2></div>
-        <div className="technical-intro"><span>DEVELOPER / B.TECH CSE</span><p>I build real products, from responsive React interfaces to Python APIs, AI-powered tools, and browser extensions.</p><a className="cine-link" href="#projects">See what I&apos;ve built <span>↗</span></a></div>
+        <h2 data-cine-reveal>Technical <em>skills.</em></h2>
+        <div className="technical-intro"><p>React and TypeScript for the interface. Python and FastAPI for the backend. The tools I use to take a project from idea to deployment.</p><a className="cine-link" href="#projects">See my projects <span>↗</span></a></div>
       </div>
-      <div className="technical-grid">
-        {skillGroups.map(group=><article key={group.n} className={"technical-card technical-"+group.code}>
-          <div className="tech-card-index"><span>{group.n} / {group.code.toUpperCase()}</span><span aria-hidden="true">✳</span></div>
-          <h3>{group.label}</h3><p>{group.description}</p>
-          <div className="tech-card-tags">{group.skills.map(skill=><span key={skill}>{skill}</span>)}</div>
-        </article>)}
-      </div>
-      <div className="technical-bottom"><span>STACK / CURRENT TOOLKIT</span><span>Always learning. Always building.</span><ArrowLink href={siteConfig.github}>GitHub</ArrowLink></div>
+      <TechnicalStack groups={skillGroups}/>
+      <div className="technical-bottom"><p>My development work is open to explore on GitHub.</p><ArrowLink href={siteConfig.github}>GitHub repositories</ArrowLink></div>
     </section>
 
 
     <section id="projects" className="technical-projects cine-section">
-      <SectionLabel>Development Projects</SectionLabel>
-      <div className="gallery-v3-title" data-cine-reveal><h2>Built <em>with code.</em><br/>Designed to work<span>.</span></h2><p>Real products, purposeful interfaces and the systems behind them.</p></div>
-      <div className="gallery-category"><span>01 / FEATURED BUILDS</span><span>REAL PROJECTS / SOURCE CODE</span></div>
+      <div className="gallery-v3-title" data-cine-reveal><h2>Selected <em>projects.</em></h2><p>AI tools, browser extensions and websites for real businesses.</p></div>
       <div id="digital" className="digital-showcase">
         <article id="kodeye" className="digital-project digital-wide">
           <div className="digital-visual digital-kodeye" data-cine-mask>
-            <div className="digital-number">01</div><Image unoptimized src={media+"kodeye-dashboard.webp"} alt="Actual Kodeye dashboard" width={1500} height={717} sizes="90vw"/>
+            <Image unoptimized src={media+"kodeye-dashboard.webp"} alt="Actual Kodeye dashboard" width={1500} height={717} sizes="90vw"/>
             <Image unoptimized className="digital-detail" src={media+"kodeye-review.webp"} alt="Actual Kodeye code review screen" width={1500} height={721} sizes="35vw"/>
           </div>
-          <div className="digital-info"><div><span>AI TOOL / FULL-STACK DEVELOPMENT</span><h3>Kodeye</h3><p>AI-powered code review with structured findings, PDF reports, database-backed issue tracking and GitHub integration.</p><TechChips project={kodeye}/></div><ProjectLinks project={kodeye}/></div>
+          <div className="digital-info"><div><span>AI-powered developer tool</span><h3>Kodeye</h3><p>AI-powered code review with structured findings, PDF reports, database-backed issue tracking and GitHub integration.</p><TechChips project={kodeye}/></div><ProjectLinks project={kodeye}/></div>
         </article>
         <article id="lifelink" className="digital-project">
-          <div className="digital-visual digital-lifelink" data-cine-mask><div className="digital-number">02</div><div className="digital-phone-row"><Image unoptimized src={media+"lifelink-settings.webp"} alt="LifeLink settings" width={394} height={755} sizes="17vw"/><Image unoptimized src={media+"lifelink-dashboard.webp"} alt="LifeLink dashboard" width={418} height={730} sizes="25vw"/><Image unoptimized src={media+"lifelink-popup.webp"} alt="LifeLink popup" width={469} height={644} sizes="17vw"/></div></div>
-          <div className="digital-info"><div><span>BROWSER EXTENSION / PRODUCT DESIGN</span><h3>LifeLink</h3><p>A privacy-first Chrome extension with local attention metrics, focus tracking and an Internet Receipt.</p><TechChips project={lifelink}/></div><ProjectLinks project={lifelink}/></div>
+          <div className="digital-visual digital-lifelink" data-cine-mask><div className="digital-phone-row"><Image unoptimized src={media+"lifelink-settings.webp"} alt="LifeLink settings" width={394} height={755} sizes="17vw"/><Image unoptimized src={media+"lifelink-dashboard.webp"} alt="LifeLink dashboard" width={418} height={730} sizes="25vw"/><Image unoptimized src={media+"lifelink-popup.webp"} alt="LifeLink popup" width={469} height={644} sizes="17vw"/></div></div>
+          <div className="digital-info"><div><span>Privacy-first browser extension</span><h3>LifeLink</h3><p>A privacy-first Chrome extension with local attention metrics, focus tracking and an Internet Receipt.</p><TechChips project={lifelink}/></div><ProjectLinks project={lifelink}/></div>
         </article>
         <article id="elisaa" className="digital-project">
-          <div className="digital-visual digital-elisaa" data-cine-mask><div className="digital-number">03</div><Image unoptimized src={media+"elisaa-hero.webp"} alt="Locally rendered Elisaa hospitality website" width={1400} height={875} sizes="45vw"/></div>
-          <div className="digital-info"><div><span>HOSPITALITY / WEB DESIGN</span><h3>Elisaa</h3><p>A responsive hospitality website concept with editorial storytelling, menus and reservation links.</p><TechChips project={elisaa}/></div><ProjectLinks project={elisaa}/></div>
+          <div className="digital-visual digital-elisaa" data-cine-mask><Image unoptimized src={media+"elisaa-hero.webp"} alt="Locally rendered Elisaa hospitality website" width={1400} height={875} sizes="45vw"/></div>
+          <div className="digital-info"><div><span>Hospitality website</span><h3>Elisaa</h3><p>A responsive hospitality website concept with editorial storytelling, menus and reservation links.</p><TechChips project={elisaa}/></div><ProjectLinks project={elisaa}/></div>
         </article>
       </div>
-      <div className="archive-v3">{[rock,cafe].map((project,i)=><article key={project.slug}><span>0{i+4}</span><div><h3>{project.name}</h3><TechChips project={project}/></div><span>{i===0?"HOSPITALITY WEBSITE":"CAFE WEBSITE"}</span><ProjectLinks project={project}/></article>)}<ArrowLink href={siteConfig.github}>View all repositories</ArrowLink></div>
+      <div className="archive-v3"><h3 className="archive-heading">More web work</h3>{[rock,cafe].map(project=><article key={project.slug} id={project.slug}><div><h3>{project.name}</h3><p>{project.description}</p><TechChips project={project}/></div><ProjectLinks project={project}/></article>)}<ArrowLink href={siteConfig.github}>View all repositories</ArrowLink></div>
     </section>
 
     <section id="about" className="immersive-about" aria-label="About Debangan">
@@ -104,13 +95,11 @@ export default function Home() {
         <Image unoptimized className="about-art" src={media+"creative-scene.webp"} alt="Illustrated cinematic scene of Debangan working at his creative desk" width={1672} height={941} sizes="(max-width:700px) 210vw, 100vw"/>
         <div className="about-shade" aria-hidden="true"/>
         <div className="about-content">
-          <SectionLabel>About Me</SectionLabel>
-          <h2>I build things.<br/>Then make them <em>look right.</em></h2>
-          <p>I&apos;m Debangan Roy, a B.Tech Computer Science and Engineering student at Siliguri Institute of Technology. I build full-stack apps, AI-powered tools and browser extensions. TypeScript and React are my home base, with Python and FastAPI on the backend. My design and video editing work shape how I approach interfaces, pacing and attention.</p>
-          <div className="about-tags"><span>FRONTEND FIRST</span><span>FULL-STACK</span><span>AI BUILDER</span><span>VISUAL THINKER</span></div>
-          <a className="collab-line" href="#contact">Happy to collaborate &#10022;</a>
+          <p className="cine-label">About me</p>
+          <h2>I like building<br/><em>things that work.</em></h2>
+          <p>I&apos;m Debangan Roy, a Computer Science and Engineering student at Siliguri Institute of Technology. I spend most of my time building software, and I&apos;m equally interested in how it looks and feels. My work spans full-stack apps, AI tools and browser extensions; design and video editing are a big part of how I approach them.</p>
+          <a className="collab-line" href="#contact">Let&apos;s work together &#x2197;</a>
         </div>
-        <span className="about-scene-index">01 / IN MY ELEMENT</span>
       </div>
     </section>
 
@@ -118,19 +107,19 @@ export default function Home() {
 
     <section id="experience" className="career-section cine-section">
       <div className="career-head">
-        <div><SectionLabel>Experience &amp; Education</SectionLabel><h2 data-cine-reveal>My <em>journey.</em></h2></div>
-        <div className="career-cta"><p>The work I&apos;ve done, the skills I&apos;m building, and what comes next.</p><a className="career-download" href="/Debangan-Roy-Resume.pdf" download="Debangan-Roy-Resume.pdf">Download résumé <span aria-hidden="true">&#8595;</span></a><a className="career-view" href="/Debangan-Roy-Resume.pdf" target="_blank" rel="noreferrer">View PDF &#x2197;</a></div>
+        <h2 data-cine-reveal>Experience <em>&amp; education.</em></h2>
+        <div className="career-cta"><p>My professional background and academic journey, available as a one-page résumé.</p><a className="career-download" href="/Debangan-Roy-Resume.pdf" download="Debangan-Roy-Resume.pdf">Download résumé <span aria-hidden="true">&#8595;</span></a><a className="career-view" href="/Debangan-Roy-Resume.pdf" target="_blank" rel="noreferrer">View PDF &#x2197;</a></div>
       </div>
       <div className="career-grid">
         <div className="career-column">
-          <h3><span>01</span> Work experience</h3>
-          <article className="career-entry" data-cine-reveal><span className="career-date">OCT 2026 — DEC 2026</span><h4>Designer &amp; Social Media Manager</h4><p className="career-company">Sambhala Food Products Pvt. Ltd.</p><p>Designed brand creatives and digital campaigns, creating social media content and supporting the brand&apos;s digital marketing.</p><div className="career-tags"><span>GRAPHIC DESIGN</span><span>SOCIAL MEDIA</span><span>DIGITAL MARKETING</span></div></article>
-          <article className="career-entry" data-cine-reveal><span className="career-date">2025 / COLLEGE ROUND</span><h4>Smart India Hackathon</h4><p className="career-company">Runner-up · CivicConnect</p><p>Worked on the backend of a civic issue reporting platform, including AI-assisted duplicate detection, as part of a six-person team.</p></article>
+          <h3>Work experience</h3>
+          <article className="career-entry" data-cine-reveal><span className="career-date">Oct 2026 – Dec 2026</span><h4>Designer &amp; Social Media Manager</h4><p className="career-company">Sambhala Food Products Pvt. Ltd.</p><p>Designed brand creatives and digital campaigns, creating social media content and supporting the brand&apos;s digital marketing.</p></article>
+          <article className="career-entry" data-cine-reveal><span className="career-date">College round, 2025</span><h4>Smart India Hackathon</h4><p className="career-company">Runner-up · CivicConnect</p><p>Worked on the backend of a civic issue reporting platform, including AI-assisted duplicate detection, as part of a six-person team.</p></article>
         </div>
         <div className="career-column">
-          <h3><span>02</span> Education</h3>
-          <article className="career-entry" data-cine-reveal><span className="career-date">2024 — 2028 (EXPECTED)</span><h4>B.Tech in Computer Science &amp; Engineering</h4><p className="career-company">Siliguri Institute of Technology</p><p>Currently pursuing a degree in computer science and engineering.</p></article>
-          <article className="career-entry" data-cine-reveal><span className="career-date">2024 / COMPLETED</span><h4>Higher Secondary · Class XII</h4><p className="career-company">AIHO High School</p><p>Physics, Chemistry, Mathematics &amp; Biology (PCMB).</p><strong className="career-score">76<span>%</span></strong></article>
+          <h3>Education</h3>
+          <article className="career-entry" data-cine-reveal><span className="career-date">2024–2028 (expected)</span><h4>B.Tech in Computer Science &amp; Engineering</h4><p className="career-company">Siliguri Institute of Technology</p><p>Currently pursuing my undergraduate degree.</p></article>
+          <article className="career-entry" data-cine-reveal><span className="career-date">Completed in 2024</span><h4>Higher Secondary · Class XII</h4><p className="career-company">AIHO High School</p><p>Physics, Chemistry, Mathematics &amp; Biology (PCMB).</p><strong className="career-score">76<span>%</span></strong></article>
         </div>
       </div>
     </section>
@@ -139,8 +128,7 @@ export default function Home() {
 
     <section id="contact" className="contact-v3">
       <div className="contact-top cine-section">
-        <SectionLabel>Let&apos;s Connect</SectionLabel>
-        <h2 data-cine-reveal>Make something<br/><em>worth remembering.</em></h2>
+        <h2 data-cine-reveal>Get in <em>touch.</em></h2>
         <p>Open to internships, freelance projects and creative collaborations.</p>
       </div>
       <div className="contact-canvas">
@@ -151,10 +139,10 @@ export default function Home() {
         </div>
         <ContactForm/>
       </div>
-      <div className="contact-marquee" aria-hidden="true"><span>FRONTEND DEVELOPMENT &#10022; FULL-STACK &#10022; AI TOOLS &#10022; UI/UX &#10022; GRAPHIC DESIGN &#10022; FRONTEND DEVELOPMENT &#10022; FULL-STACK &#10022; AI TOOLS &#10022; UI/UX &#10022; GRAPHIC DESIGN &#10022;</span></div>
-      <footer className="cine-footer footer-v3"><div><strong>DEBANGAN<span>.</span></strong><p>Frontend developer &amp; AI builder<br/>Siliguri, India</p></div><div><span>SITEMAP</span><a href="#hero">Home</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience &amp; Education</a><a href="/Debangan-Roy-Resume.pdf" download>Résumé</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div><div><span>SOCIALS</span><a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a><a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href="https://instagram.com/nah.itz_krish" target="_blank" rel="noreferrer">Instagram</a><a href={designPortfolio} target="_blank" rel="noreferrer">Designer portfolio</a></div><p>&copy; {new Date().getFullYear()} Debangan Roy<br/><a href="#hero">Back to top &#8593;</a></p></footer>
+      <footer className="cine-footer footer-v3"><div><strong>DEBANGAN<span>.</span></strong><p>Frontend developer &amp; AI builder<br/>Siliguri, India</p></div><div><span>Explore</span><a href="#hero">Home</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience &amp; Education</a><a href="/Debangan-Roy-Resume.pdf" download>Résumé</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div><div><span>Elsewhere</span><a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a><a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href="https://instagram.com/nah.itz_krish" target="_blank" rel="noreferrer">Instagram</a><a href={designPortfolio} target="_blank" rel="noreferrer">Designer portfolio</a></div><p>&copy; {new Date().getFullYear()} Debangan Roy<br/><a href="#hero">Back to top &#8593;</a></p></footer>
     </section>
   </main>
+  <PortfolioChat/>
  </ExperienceMotion>;
 }
 

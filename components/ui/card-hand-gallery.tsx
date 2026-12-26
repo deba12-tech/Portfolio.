@@ -126,7 +126,7 @@ export function CardHandGallery({
   // without hanging out of the box — previews clip anything that does.
   const baseBottom = height * 0.09;
   const hoverLift = height * 0.34;
-  const activeLift = height * 0.51;
+  const activeLift = height * (canDrag ? 0.49 : 0.44);
   const selectDistance = -height * 0.5;
 
   const handCards = cards.filter((card) => card.id !== activeId);
@@ -194,8 +194,7 @@ export function CardHandGallery({
             transition={textTransition}
           >
             <p className="hand-count">
-              {String(activeIndex + 1).padStart(2, "0")} /{" "}
-              {String(cards.length).padStart(2, "0")}
+              {activeIndex + 1} of {cards.length}
             </p>
             <h3 className="hand-name">
               {activeCard.title}

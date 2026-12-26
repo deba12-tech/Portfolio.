@@ -57,7 +57,7 @@ export function ContactForm(){
   }
 
   return <div className="contact-panel contact-form-panel">
-    <span><i className="available-dot"/> AVAILABLE FOR PROJECTS</span>
+    <span><i className="available-dot"/> Open to new projects</span>
     <h3>Let&apos;s <em>talk.</em></h3>
     <p className="contact-form-intro">Tell me what you have in mind.</p>
     <form ref={ref} className="portfolio-contact-form" action={`https://formsubmit.co/${recipient}`} method="POST" onSubmit={submit}>

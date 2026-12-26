@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { CardHandGallery, type FanCardItem } from "@/components/ui/card-hand-gallery";
 
 const cards: FanCardItem[] = [
-  {id:"rath-yatra", src:"/editorial/design-rath-yatra.webp", title:"Ratha Yatra", description:"A cultural festival poster exploring layered imagery, heritage and editorial typography."},
-  {id:"rakshabandhan", src:"/editorial/design-rakshabandhan.webp", title:"Raksha Bandhan", description:"A festive social creative built around warm crimson, clean typography and meaningful visual details."},
-  {id:"farewell", src:"/editorial/design-farewell.webp", title:"Farewell Party", description:"A cinematic event poster with a photographic collage and cream, red and dark tones."},
-  {id:"introduction", src:"/editorial/design-introduction.webp", title:"Club Convener", description:"A social introduction design with expressive portrait framing and strong visual hierarchy."},
+  {id:"rath-yatra", src:"/editorial/design-rath-yatra.webp", title:"Ratha Yatra", description:"Festival poster for Ratha Yatra, combining traditional imagery and expressive typography."},
+  {id:"rakshabandhan", src:"/editorial/design-rakshabandhan.webp", title:"Raksha Bandhan", description:"Social media design for Raksha Bandhan, with a warm red palette and a simple celebratory composition."},
+  {id:"farewell", src:"/editorial/design-farewell.webp", title:"Farewell Party", description:"Farewell event poster built around photography, a film-strip collage and warm, nostalgic colors."},
+  {id:"introduction", src:"/editorial/design-introduction.webp", title:"Club Convener", description:"A club convener introduction poster featuring a portrait and bold blue typography."},
 ];
 
 export function DesignHandGallery() {
@@ -28,9 +28,8 @@ export function DesignHandGallery() {
     <div id="design" className="design-hand-anchor"/>
     <div className="design-hand-stage">
       <div className="hand-gallery-heading">
-        <p className="cine-label"><span>✦</span> SELECTED VISUAL DESIGN <span>✦</span></p>
-        <h2>Creative <em>Gallery</em><span>.</span></h2>
-        <p>Original design work. Scroll through the cards or select one to explore.</p>
+        <h2>Design <em>work.</em></h2>
+        <p>A few of my posters and social media designs. Scroll or select a card to view it.</p>
       </div>
       <CardHandGallery cards={cards} activeId={cards[active].id} cardWidth={270} onSelect={card => select(cards.findIndex(c=>c.id===card.id))}/>
       <div className="hand-gallery-controls">
