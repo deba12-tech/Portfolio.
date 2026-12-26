@@ -1,0 +1,1826 @@
+⨯ ./app/page.tsx:3:1
+Module not found: Can't resolve '@/components/editorial/Cinematic'
+  [90m1 |[0m [36mimport[0m [33mImage[0m [36mfrom[0m [32m"next/image"[0m;
+  [90m2 |[0m [36mimport[0m { [33mExperienceMotion[0m } [36mfrom[0m [32m"@/components/editorial/ExperienceMotion"[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m { [33mCinematicNav[0m, [33mCinematicShowreel[0m } [36mfrom[0m [32m"@/components/editorial/Cinematic"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m { [33mCopyEmail[0m, [33mDesignPlayground[0m } [36mfrom[0m [32m"@/components/editorial/Interactions"[0m;
+  [90m5 |[0m [36mimport[0m { siteConfig } [36mfrom[0m [32m"@/config/site"[0m;
+  [90m6 |[0m [36mimport[0m { projects } [36mfrom[0m [32m"@/config/projects"[0m;
+
+Import map: aliased to relative './components/editorial/Cinematic' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/page.tsx:3:1
+Module not found: Can't resolve '@/components/editorial/Cinematic'
+  [90m1 |[0m [36mimport[0m [33mImage[0m [36mfrom[0m [32m"next/image"[0m;
+  [90m2 |[0m [36mimport[0m { [33mExperienceMotion[0m } [36mfrom[0m [32m"@/components/editorial/ExperienceMotion"[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m { [33mCinematicNav[0m, [33mCinematicShowreel[0m } [36mfrom[0m [32m"@/components/editorial/Cinematic"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m { [33mCopyEmail[0m, [33mDesignPlayground[0m } [36mfrom[0m [32m"@/components/editorial/Interactions"[0m;
+  [90m5 |[0m [36mimport[0m { siteConfig } [36mfrom[0m [32m"@/config/site"[0m;
+  [90m6 |[0m [36mimport[0m { projects } [36mfrom[0m [32m"@/config/projects"[0m;
+
+Import map: aliased to relative './components/editorial/Cinematic' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/page.tsx:3:1
+Module not found: Can't resolve '@/components/editorial/Cinematic'
+  [90m1 |[0m [36mimport[0m [33mImage[0m [36mfrom[0m [32m"next/image"[0m;
+  [90m2 |[0m [36mimport[0m { [33mExperienceMotion[0m } [36mfrom[0m [32m"@/components/editorial/ExperienceMotion"[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m { [33mCinematicNav[0m, [33mCinematicShowreel[0m } [36mfrom[0m [32m"@/components/editorial/Cinematic"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m { [33mCopyEmail[0m, [33mDesignPlayground[0m } [36mfrom[0m [32m"@/components/editorial/Interactions"[0m;
+  [90m5 |[0m [36mimport[0m { siteConfig } [36mfrom[0m [32m"@/config/site"[0m;
+  [90m6 |[0m [36mimport[0m { projects } [36mfrom[0m [32m"@/config/projects"[0m;
+
+Import map: aliased to relative './components/editorial/Cinematic' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⚠ Found a change in next.config.ts. Restarting the server to apply the changes...
+⚠ Fast Refresh had to perform a full reload when ./components/editorial/ParticleClash.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload when ./components/editorial/ParticleClash.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload when ./components/editorial/ParticleClash.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload when ./components/editorial/Cinematic.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[browser] Image with src "/editorial/creative-scene.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/editorial/creative-scene.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/editorial/creative-scene.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (components/ui/card-hand-gallery.tsx:61:46)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="page.tsx">
+        <SegmentTrieNode>
+        <Home>
+          <ExperienceMotion>
+            <div ref={{current:null}}>
+              <a>
+              <CinematicNav>
+              <main id="main" className="cinematic-...">
+                <section>
+                <ParticleClash>
+                <section>
+                <section>
+                <section>
+                <DesignHandGallery>
+                  <section id="gallery" className="design-han..." ref={{current:null}} data-card-count={4} ...>
+                    <div>
+                    <div className="design-han...">
+                      <div>
+                      <CardHandGallery cards={[...]} activeId="rath-yatra" cardWidth={270} onSelect={function onSelect}>
+                        <div className="hand-layout">
+                          <div className="hand-title">
+                            <motion.div animate={{opacity:1,y:0}} initial={{opacity:0,y:0}} transition={{duration:0}}>
+                              <div
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
+                          <div>
+                          <div aria-live="polite" className="hand-descr...">
+                            <motion.p animate={{opacity:1,y:0}} className="hand-copy" initial={{opacity:0,y:0}} ...>
+                              <p
+                                className="hand-copy"
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
++                               A cultural festival poster exploring layered imagery, heritage and editorial typography.
+                      ...
+                ...
+      ...
+ 
+[browser] Image with src "/editorial/creative-scene.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="page.tsx">
+        <SegmentTrieNode>
+        <Home>
+          <ExperienceMotion>
+            <div ref={{current:null}}>
+              <a>
+              <CinematicNav>
+              <main id="main" className="cinematic-...">
+                <section>
+                <ParticleClash>
+                <section>
+                <section>
+                <section>
+                <section>
+                <DesignHandGallery>
+                  <section id="gallery" className="design-han..." ref={{current:null}} data-card-count={4} ...>
+                    <div>
+                    <div className="design-han...">
+                      <div>
+                      <CardHandGallery cards={[...]} activeId="rath-yatra" cardWidth={270} onSelect={function onSelect}>
+                        <div className="hand-layout">
+                          <div className="hand-title">
+                            <motion.div animate={{opacity:1,y:0}} initial={{opacity:0,y:0}} transition={{duration:0}}>
+                              <div
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
+                          <div>
+                          <div aria-live="polite" className="hand-descr...">
+                            <motion.p animate={{opacity:1,y:0}} className="hand-copy" initial={{opacity:0,y:0}} ...>
+                              <p
+                                className="hand-copy"
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
++                               A cultural festival poster exploring layered imagery, heritage and editorial typography.
+                      ...
+                ...
+      ...
+ 
+[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (components/ui/card-hand-gallery.tsx:61:46)
+⚠ Fast Refresh had to perform a full reload when ./components/editorial/HeroArtwork.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload when ./components/editorial/HeroArtwork.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (components/ui/card-hand-gallery.tsx:61:46)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="page.tsx">
+        <SegmentTrieNode>
+        <Home>
+          <ExperienceMotion>
+            <div ref={{current:null}}>
+              <a>
+              <CinematicNav>
+              <main id="main" className="cinematic-...">
+                <section>
+                <ParticleClash>
+                <section>
+                <section>
+                <section>
+                <section>
+                <DesignHandGallery>
+                  <section id="gallery" className="design-han..." ref={{current:null}} data-card-count={4} ...>
+                    <div>
+                    <div className="design-han...">
+                      <div>
+                      <CardHandGallery cards={[...]} activeId="rath-yatra" cardWidth={270} onSelect={function onSelect}>
+                        <div className="hand-layout">
+                          <div className="hand-title">
+                            <motion.div animate={{opacity:1,y:0}} initial={{opacity:0,y:0}} transition={{duration:0}}>
+                              <div
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
+                          <div>
+                          <div aria-live="polite" className="hand-descr...">
+                            <motion.p animate={{opacity:1,y:0}} className="hand-copy" initial={{opacity:0,y:0}} ...>
+                              <p
+                                className="hand-copy"
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
++                               A cultural festival poster exploring layered imagery, heritage and editorial typography.
+                      ...
+                ...
+      ...
+ 
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="page.tsx">
+        <SegmentTrieNode>
+        <Home>
+          <ExperienceMotion>
+            <div ref={{current:null}}>
+              <a>
+              <CinematicNav>
+              <main id="main" className="cinematic-...">
+                <section>
+                <ParticleClash>
+                <section>
+                <section>
+                <section>
+                <section>
+                <DesignHandGallery>
+                  <section id="gallery" className="design-han..." ref={{current:null}} data-card-count={4} ...>
+                    <div>
+                    <div className="design-han...">
+                      <div>
+                      <CardHandGallery cards={[...]} activeId="rath-yatra" cardWidth={270} onSelect={function onSelect}>
+                        <div className="hand-layout">
+                          <div className="hand-title">
+                            <motion.div animate={{opacity:1,y:0}} initial={{opacity:0,y:0}} transition={{duration:0}}>
+                              <div
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
+                          <div>
+                          <div aria-live="polite" className="hand-descr...">
+                            <motion.p animate={{opacity:1,y:0}} className="hand-copy" initial={{opacity:0,y:0}} ...>
+                              <p
+                                className="hand-copy"
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
++                               A cultural festival poster exploring layered imagery, heritage and editorial typography.
+                      ...
+                ...
+      ...
+ 
+[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (components/ui/card-hand-gallery.tsx:61:46)
+[browser] Image with src "/editorial/animated-portrait.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="page.tsx">
+        <SegmentTrieNode>
+        <Home>
+          <ExperienceMotion>
+            <div ref={{current:null}}>
+              <a>
+              <CinematicNav>
+              <main id="main" className="cinematic-...">
+                <section>
+                <ParticleClash>
+                <section>
+                <section>
+                <section>
+                <section>
+                <DesignHandGallery>
+                  <section id="gallery" className="design-han..." ref={{current:null}} data-card-count={4} ...>
+                    <div>
+                    <div className="design-han...">
+                      <div>
+                      <CardHandGallery cards={[...]} activeId="rath-yatra" cardWidth={270} onSelect={function onSelect}>
+                        <div className="hand-layout">
+                          <div className="hand-title">
+                            <motion.div animate={{opacity:1,y:0}} initial={{opacity:0,y:0}} transition={{duration:0}}>
+                              <div
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
+                          <div>
+                          <div aria-live="polite" className="hand-descr...">
+                            <motion.p animate={{opacity:1,y:0}} className="hand-copy" initial={{opacity:0,y:0}} ...>
+                              <p
+                                className="hand-copy"
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
++                               A cultural festival poster exploring layered imagery, heritage and editorial typography.
+                      ...
+                ...
+      ...
+ 
+[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (components/ui/card-hand-gallery.tsx:61:46)
+[browser] Image with src "/editorial/creative-scene.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/editorial/animated-portrait.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+⚠ Fast Refresh had to perform a full reload when ./components/editorial/ParticleClash.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[browser] Image with src "/editorial/hero-wordmark.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/editorial/hero-wordmark.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/editorial/hero-wordmark.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/editorial/hero-wordmark.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/editorial/hero-wordmark.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/editorial/animated-portrait.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/editorial/animated-portrait.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/editorial/animated-portrait.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+⚠ Fast Refresh had to perform a full reload when ./components/editorial/ParticleClash.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[browser] Image with src "/editorial/animated-portrait.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+⨯ ./components/editorial/TechnicalStack.tsx:53:30
+Expected '</', got 'no substitution template literal'
+  [90m51 |[0m ...         [36mreturn[0m <g key={code} className={[32m"x220-layer"[0m+(active===code?[32m" x220-active"[0m:[32m""[0m)...
+  [90m52 |[0m ...           <g className=[32m"x220-hardware"[0m>
+[31m[1m>[0m [90m53 |[0m ...             <g transform={\[32m`matrix(\${k} \${factor} \${-k} \${factor} \${translateX} \...[0m
+  [90m   |[0m                                [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m54 |[0m ...[32m               <use href="#x220-photo"/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m55 |[0m ...[32m               {code==="interface"&&<image href="/editorial/elisaa-hero.webp" x="1289" ...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m56 |[0m ...[32m             </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m57 |[0m ...[32m           </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m58 |[0m ...[32m         </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m59 |[0m ...[32m       })}[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^[0m
+[31m[1m>[0m [90m60 |[0m ...[32m       {order.map(code=>{[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m61 |[0m ...[32m         const p=parts[code], [tx,ty]=p.target, lx=p.labelX, ly=p.labelY, right=p.side=...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m62 |[0m ...[32m         return <g key={code} className={"x220-callout"+(active===code?" x220-callout-a...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m63 |[0m ...[32m           <path d={\`M\${tx} \${ty} L\${elbow} \${ly+13} H\${right?lx-6:lx+6}\`}/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m64 |[0m ...[32m           <circle cx={tx} cy={ty} r="3.3"/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m65 |[0m ...[32m           <text x={lx} y={ly-3} textAnchor={right?"end":"start"}>{p.label}</text>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m66 |[0m ...[32m           <text className="x220-object" x={lx} y={ly+32} textAnchor={right?"end":"star...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m67 |[0m ...[32m         </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m68 |[0m ...[32m       })}[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^[0m
+[31m[1m>[0m [90m69 |[0m ...[32m     </svg>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m70 |[0m ...[32m   </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^[0m
+[31m[1m>[0m [90m71 |[0m ...[32m   <div className="assembly-foot">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m72 |[0m ...[32m     <span>ThinkPad X220 · {String(index+1).padStart(2,"0")} of {groups.length}</span>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m73 |[0m ...[32m     <details className="assembly-credits"><summary>Image credits</summary><div><p><a h...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m74 |[0m ...[32m   </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^[0m
+[31m[1m>[0m [90m75 |[0m ...[32m </div>;[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^[0m
+[31m[1m>[0m [90m76 |[0m ...
+  [90m   |[0m    [31m[1m^[0m
+[31m[1m>[0m [90m77 |[0m ...
+  [90m   |[0m [31m[1m^[0m
+[31m[1m>[0m [90m78 |[0m ...[32mxport function TechnicalStack({groups}:{groups:SkillGroup[]}){[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m79 |[0m ...[32m const [selected,setSelected]=useState("interface");[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m80 |[0m ...[32m const active=groups.find(group=>group.code===selected)??groups[0];[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m81 |[0m ...[32m const useCase=useCases[active.code];[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m82 |[0m ...[32m return <div className="stack-board">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m83 |[0m ...[32m   <div className="stack-art">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m84 |[0m ...[32m     <StackAssembly active={active.code} groups={groups} onSelect={setSelected}/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m85 |[0m ...[32m     <div className="stack-art-detail" aria-live="polite">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m86 |[0m ...[32m       <div><p className="stack-art-category">{active.label}</p><h3>{useCase.title}<spa...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m87 |[0m ...[32m       <a href={useCase.href} className="stack-art-link">{useCase.project} <span aria-h...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m88 |[0m ...[32m     </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m89 |[0m ...[32m   </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^[0m
+[31m[1m>[0m [90m90 |[0m ...[32m   <div className="stack-families" aria-label="Explore my skill groups">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m91 |[0m ...[32m     {groups.map(group=><button type="button" className={`[0mstack-family ${group.code===a...
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m92 |[0m ...[32m       <div className="stack-family-head"><h3>{group.label}</h3><span className="stack-...[0m
+  [90m93 |[0m ...[32m       <div className="stack-family-skills">{group.skills.map(skill=><span key={skill}>...[0m
+  [90m94 |[0m ...[32m       {group.code===active.code&&<span className="stack-family-note">{useCases[group.c...[0m
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/editorial/TechnicalStack.tsx
+    ./app/page.tsx
+
+
+⨯ ./components/editorial/TechnicalStack.tsx:53:30
+Expected '</', got 'no substitution template literal'
+  [90m51 |[0m ...         [36mreturn[0m <g key={code} className={[32m"x220-layer"[0m+(active===code?[32m" x220-active"[0m:[32m""[0m)...
+  [90m52 |[0m ...           <g className=[32m"x220-hardware"[0m>
+[31m[1m>[0m [90m53 |[0m ...             <g transform={\[32m`matrix(\${k} \${factor} \${-k} \${factor} \${translateX} \...[0m
+  [90m   |[0m                                [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m54 |[0m ...[32m               <use href="#x220-photo"/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m55 |[0m ...[32m               {code==="interface"&&<image href="/editorial/elisaa-hero.webp" x="1289" ...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m56 |[0m ...[32m             </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m57 |[0m ...[32m           </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m58 |[0m ...[32m         </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m59 |[0m ...[32m       })}[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^[0m
+[31m[1m>[0m [90m60 |[0m ...[32m       {order.map(code=>{[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m61 |[0m ...[32m         const p=parts[code], [tx,ty]=p.target, lx=p.labelX, ly=p.labelY, right=p.side=...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m62 |[0m ...[32m         return <g key={code} className={"x220-callout"+(active===code?" x220-callout-a...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m63 |[0m ...[32m           <path d={\`M\${tx} \${ty} L\${elbow} \${ly+13} H\${right?lx-6:lx+6}\`}/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m64 |[0m ...[32m           <circle cx={tx} cy={ty} r="3.3"/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m65 |[0m ...[32m           <text x={lx} y={ly-3} textAnchor={right?"end":"start"}>{p.label}</text>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m66 |[0m ...[32m           <text className="x220-object" x={lx} y={ly+32} textAnchor={right?"end":"star...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m67 |[0m ...[32m         </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m68 |[0m ...[32m       })}[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^[0m
+[31m[1m>[0m [90m69 |[0m ...[32m     </svg>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m70 |[0m ...[32m   </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^[0m
+[31m[1m>[0m [90m71 |[0m ...[32m   <div className="assembly-foot">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m72 |[0m ...[32m     <span>ThinkPad X220 · {String(index+1).padStart(2,"0")} of {groups.length}</span>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m73 |[0m ...[32m     <details className="assembly-credits"><summary>Image credits</summary><div><p><a h...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m74 |[0m ...[32m   </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^[0m
+[31m[1m>[0m [90m75 |[0m ...[32m </div>;[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^[0m
+[31m[1m>[0m [90m76 |[0m ...
+  [90m   |[0m    [31m[1m^[0m
+[31m[1m>[0m [90m77 |[0m ...
+  [90m   |[0m [31m[1m^[0m
+[31m[1m>[0m [90m78 |[0m ...[32mxport function TechnicalStack({groups}:{groups:SkillGroup[]}){[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m79 |[0m ...[32m const [selected,setSelected]=useState("interface");[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m80 |[0m ...[32m const active=groups.find(group=>group.code===selected)??groups[0];[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m81 |[0m ...[32m const useCase=useCases[active.code];[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m82 |[0m ...[32m return <div className="stack-board">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m83 |[0m ...[32m   <div className="stack-art">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m84 |[0m ...[32m     <StackAssembly active={active.code} groups={groups} onSelect={setSelected}/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m85 |[0m ...[32m     <div className="stack-art-detail" aria-live="polite">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m86 |[0m ...[32m       <div><p className="stack-art-category">{active.label}</p><h3>{useCase.title}<spa...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m87 |[0m ...[32m       <a href={useCase.href} className="stack-art-link">{useCase.project} <span aria-h...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m88 |[0m ...[32m     </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m89 |[0m ...[32m   </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^[0m
+[31m[1m>[0m [90m90 |[0m ...[32m   <div className="stack-families" aria-label="Explore my skill groups">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m91 |[0m ...[32m     {groups.map(group=><button type="button" className={`[0mstack-family ${group.code===a...
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m92 |[0m ...[32m       <div className="stack-family-head"><h3>{group.label}</h3><span className="stack-...[0m
+  [90m93 |[0m ...[32m       <div className="stack-family-skills">{group.skills.map(skill=><span key={skill}>...[0m
+  [90m94 |[0m ...[32m       {group.code===active.code&&<span className="stack-family-note">{useCases[group.c...[0m
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/editorial/TechnicalStack.tsx
+    ./app/page.tsx
+
+
+⨯ ./components/editorial/TechnicalStack.tsx:53:30
+Expected '</', got 'no substitution template literal'
+  [90m51 |[0m ...         [36mreturn[0m <g key={code} className={[32m"x220-layer"[0m+(active===code?[32m" x220-active"[0m:[32m""[0m)...
+  [90m52 |[0m ...           <g className=[32m"x220-hardware"[0m>
+[31m[1m>[0m [90m53 |[0m ...             <g transform={\[32m`matrix(\${k} \${factor} \${-k} \${factor} \${translateX} \...[0m
+  [90m   |[0m                                [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m54 |[0m ...[32m               <use href="#x220-photo"/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m55 |[0m ...[32m               {code==="interface"&&<image href="/editorial/elisaa-hero.webp" x="1289" ...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m56 |[0m ...[32m             </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m57 |[0m ...[32m           </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m58 |[0m ...[32m         </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m59 |[0m ...[32m       })}[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^[0m
+[31m[1m>[0m [90m60 |[0m ...[32m       {order.map(code=>{[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m61 |[0m ...[32m         const p=parts[code], [tx,ty]=p.target, lx=p.labelX, ly=p.labelY, right=p.side=...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m62 |[0m ...[32m         return <g key={code} className={"x220-callout"+(active===code?" x220-callout-a...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m63 |[0m ...[32m           <path d={\`M\${tx} \${ty} L\${elbow} \${ly+13} H\${right?lx-6:lx+6}\`}/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m64 |[0m ...[32m           <circle cx={tx} cy={ty} r="3.3"/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m65 |[0m ...[32m           <text x={lx} y={ly-3} textAnchor={right?"end":"start"}>{p.label}</text>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m66 |[0m ...[32m           <text className="x220-object" x={lx} y={ly+32} textAnchor={right?"end":"star...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m67 |[0m ...[32m         </g>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m68 |[0m ...[32m       })}[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^[0m
+[31m[1m>[0m [90m69 |[0m ...[32m     </svg>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m70 |[0m ...[32m   </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^[0m
+[31m[1m>[0m [90m71 |[0m ...[32m   <div className="assembly-foot">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m72 |[0m ...[32m     <span>ThinkPad X220 · {String(index+1).padStart(2,"0")} of {groups.length}</span>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m73 |[0m ...[32m     <details className="assembly-credits"><summary>Image credits</summary><div><p><a h...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m74 |[0m ...[32m   </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^[0m
+[31m[1m>[0m [90m75 |[0m ...[32m </div>;[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^[0m
+[31m[1m>[0m [90m76 |[0m ...
+  [90m   |[0m    [31m[1m^[0m
+[31m[1m>[0m [90m77 |[0m ...
+  [90m   |[0m [31m[1m^[0m
+[31m[1m>[0m [90m78 |[0m ...[32mxport function TechnicalStack({groups}:{groups:SkillGroup[]}){[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m79 |[0m ...[32m const [selected,setSelected]=useState("interface");[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m80 |[0m ...[32m const active=groups.find(group=>group.code===selected)??groups[0];[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m81 |[0m ...[32m const useCase=useCases[active.code];[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m82 |[0m ...[32m return <div className="stack-board">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m83 |[0m ...[32m   <div className="stack-art">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m84 |[0m ...[32m     <StackAssembly active={active.code} groups={groups} onSelect={setSelected}/>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m85 |[0m ...[32m     <div className="stack-art-detail" aria-live="polite">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m86 |[0m ...[32m       <div><p className="stack-art-category">{active.label}</p><h3>{useCase.title}<spa...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m87 |[0m ...[32m       <a href={useCase.href} className="stack-art-link">{useCase.project} <span aria-h...[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m88 |[0m ...[32m     </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m89 |[0m ...[32m   </div>[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^[0m
+[31m[1m>[0m [90m90 |[0m ...[32m   <div className="stack-families" aria-label="Explore my skill groups">[0m
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m91 |[0m ...[32m     {groups.map(group=><button type="button" className={`[0mstack-family ${group.code===a...
+  [90m   |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m92 |[0m ...[32m       <div className="stack-family-head"><h3>{group.label}</h3><span className="stack-...[0m
+  [90m93 |[0m ...[32m       <div className="stack-family-skills">{group.skills.map(skill=><span key={skill}>...[0m
+  [90m94 |[0m ...[32m       {group.code===active.code&&<span className="stack-family-note">{useCases[group.c...[0m
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/editorial/TechnicalStack.tsx
+    ./app/page.tsx
+
+
+[browser] Uncaught Error: ./components/editorial/TechnicalStack.tsx:53:30
+Expected '</', got 'no substitution template literal'
+  51 | ...         return <g key={code} className={"x220-layer"+(active===code?" x220-active":"")...
+  52 | ...           <g className="x220-hardware">
+> 53 | ...             <g transform={\`matrix(\${k} \${factor} \${-k} \${factor} \${translateX} \...
+     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 54 | ...               <use href="#x220-photo"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 55 | ...               {code==="interface"&&<image href="/editorial/elisaa-hero.webp" x="1289" ...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 56 | ...             </g>
+     |    ^^^^^^^^^^^^^^^^^^
+> 57 | ...           </g>
+     |    ^^^^^^^^^^^^^^^^
+> 58 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 59 | ...       })}
+     |    ^^^^^^^^^^^
+> 60 | ...       {order.map(code=>{
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 61 | ...         const p=parts[code], [tx,ty]=p.target, lx=p.labelX, ly=p.labelY, right=p.side=...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 62 | ...         return <g key={code} className={"x220-callout"+(active===code?" x220-callout-a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 63 | ...           <path d={\`M\${tx} \${ty} L\${elbow} \${ly+13} H\${right?lx-6:lx+6}\`}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 64 | ...           <circle cx={tx} cy={ty} r="3.3"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 65 | ...           <text x={lx} y={ly-3} textAnchor={right?"end":"start"}>{p.label}</text>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 66 | ...           <text className="x220-object" x={lx} y={ly+32} textAnchor={right?"end":"star...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 67 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 68 | ...       })}
+     |    ^^^^^^^^^^^
+> 69 | ...     </svg>
+     |    ^^^^^^^^^^^^
+> 70 | ...   </div>
+     |    ^^^^^^^^^^
+> 71 | ...   <div className="assembly-foot">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 72 | ...     <span>ThinkPad X220 · {String(index+1).padStart(2,"0")} of {groups.length}</span>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 73 | ...     <details className="assembly-credits"><summary>Image credits</summary><div><p><a h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 74 | ...   </div>
+     |    ^^^^^^^^^^
+> 75 | ... </div>;
+     |    ^^^^^^^^^
+> 76 | ...
+     |    ^
+> 77 | ...
+     | ^
+> 78 | ...xport function TechnicalStack({groups}:{groups:SkillGroup[]}){
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 79 | ... const [selected,setSelected]=useState("interface");
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 80 | ... const active=groups.find(group=>group.code===selected)??groups[0];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 81 | ... const useCase=useCases[active.code];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 | ... return <div className="stack-board">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 83 | ...   <div className="stack-art">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 84 | ...     <StackAssembly active={active.code} groups={groups} onSelect={setSelected}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 85 | ...     <div className="stack-art-detail" aria-live="polite">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 86 | ...       <div><p className="stack-art-category">{active.label}</p><h3>{useCase.title}<spa...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 87 | ...       <a href={useCase.href} className="stack-art-link">{useCase.project} <span aria-h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 88 | ...     </div>
+     |    ^^^^^^^^^^^^
+> 89 | ...   </div>
+     |    ^^^^^^^^^^
+> 90 | ...   <div className="stack-families" aria-label="Explore my skill groups">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 91 | ...     {groups.map(group=><button type="button" className={`stack-family ${group.code===a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  92 | ...       <div className="stack-family-head"><h3>{group.label}</h3><span className="stack-...
+  93 | ...       <div className="stack-family-skills">{group.skills.map(skill=><span key={skill}>...
+  94 | ...       {group.code===active.code&&<span className="stack-family-note">{useCases[group.c...
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/editorial/TechnicalStack.tsx
+    ./app/page.tsx
+
+
+    at <unknown> (Error: ./components/editorial/TechnicalStack.tsx:53:30)
+    at <unknown> (Error: (./components/editorial/TechnicalStack.tsx:53:30)
+[browser] ./components/editorial/TechnicalStack.tsx:53:30
+Expected '</', got 'no substitution template literal'
+  51 | ...         return <g key={code} className={"x220-layer"+(active===code?" x220-active":"")...
+  52 | ...           <g className="x220-hardware">
+> 53 | ...             <g transform={\`matrix(\${k} \${factor} \${-k} \${factor} \${translateX} \...
+     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 54 | ...               <use href="#x220-photo"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 55 | ...               {code==="interface"&&<image href="/editorial/elisaa-hero.webp" x="1289" ...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 56 | ...             </g>
+     |    ^^^^^^^^^^^^^^^^^^
+> 57 | ...           </g>
+     |    ^^^^^^^^^^^^^^^^
+> 58 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 59 | ...       })}
+     |    ^^^^^^^^^^^
+> 60 | ...       {order.map(code=>{
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 61 | ...         const p=parts[code], [tx,ty]=p.target, lx=p.labelX, ly=p.labelY, right=p.side=...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 62 | ...         return <g key={code} className={"x220-callout"+(active===code?" x220-callout-a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 63 | ...           <path d={\`M\${tx} \${ty} L\${elbow} \${ly+13} H\${right?lx-6:lx+6}\`}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 64 | ...           <circle cx={tx} cy={ty} r="3.3"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 65 | ...           <text x={lx} y={ly-3} textAnchor={right?"end":"start"}>{p.label}</text>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 66 | ...           <text className="x220-object" x={lx} y={ly+32} textAnchor={right?"end":"star...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 67 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 68 | ...       })}
+     |    ^^^^^^^^^^^
+> 69 | ...     </svg>
+     |    ^^^^^^^^^^^^
+> 70 | ...   </div>
+     |    ^^^^^^^^^^
+> 71 | ...   <div className="assembly-foot">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 72 | ...     <span>ThinkPad X220 · {String(index+1).padStart(2,"0")} of {groups.length}</span>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 73 | ...     <details className="assembly-credits"><summary>Image credits</summary><div><p><a h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 74 | ...   </div>
+     |    ^^^^^^^^^^
+> 75 | ... </div>;
+     |    ^^^^^^^^^
+> 76 | ...
+     |    ^
+> 77 | ...
+     | ^
+> 78 | ...xport function TechnicalStack({groups}:{groups:SkillGroup[]}){
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 79 | ... const [selected,setSelected]=useState("interface");
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 80 | ... const active=groups.find(group=>group.code===selected)??groups[0];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 81 | ... const useCase=useCases[active.code];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 | ... return <div className="stack-board">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 83 | ...   <div className="stack-art">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 84 | ...     <StackAssembly active={active.code} groups={groups} onSelect={setSelected}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 85 | ...     <div className="stack-art-detail" aria-live="polite">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 86 | ...       <div><p className="stack-art-category">{active.label}</p><h3>{useCase.title}<spa...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 87 | ...       <a href={useCase.href} className="stack-art-link">{useCase.project} <span aria-h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 88 | ...     </div>
+     |    ^^^^^^^^^^^^
+> 89 | ...   </div>
+     |    ^^^^^^^^^^
+> 90 | ...   <div className="stack-families" aria-label="Explore my skill groups">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 91 | ...     {groups.map(group=><button type="button" className={`stack-family ${group.code===a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  92 | ...       <div className="stack-family-head"><h3>{group.label}</h3><span className="stack-...
+  93 | ...       <div className="stack-family-skills">{group.skills.map(skill=><span key={skill}>...
+  94 | ...       {group.code===active.code&&<span className="stack-family-note">{useCases[group.c...
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/editorial/TechnicalStack.tsx
+    ./app/page.tsx 
+[browser] ./components/editorial/TechnicalStack.tsx:53:30
+Expected '</', got 'no substitution template literal'
+  51 | ...         return <g key={code} className={"x220-layer"+(active===code?" x220-active":"")...
+  52 | ...           <g className="x220-hardware">
+> 53 | ...             <g transform={\`matrix(\${k} \${factor} \${-k} \${factor} \${translateX} \...
+     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 54 | ...               <use href="#x220-photo"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 55 | ...               {code==="interface"&&<image href="/editorial/elisaa-hero.webp" x="1289" ...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 56 | ...             </g>
+     |    ^^^^^^^^^^^^^^^^^^
+> 57 | ...           </g>
+     |    ^^^^^^^^^^^^^^^^
+> 58 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 59 | ...       })}
+     |    ^^^^^^^^^^^
+> 60 | ...       {order.map(code=>{
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 61 | ...         const p=parts[code], [tx,ty]=p.target, lx=p.labelX, ly=p.labelY, right=p.side=...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 62 | ...         return <g key={code} className={"x220-callout"+(active===code?" x220-callout-a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 63 | ...           <path d={\`M\${tx} \${ty} L\${elbow} \${ly+13} H\${right?lx-6:lx+6}\`}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 64 | ...           <circle cx={tx} cy={ty} r="3.3"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 65 | ...           <text x={lx} y={ly-3} textAnchor={right?"end":"start"}>{p.label}</text>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 66 | ...           <text className="x220-object" x={lx} y={ly+32} textAnchor={right?"end":"star...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 67 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 68 | ...       })}
+     |    ^^^^^^^^^^^
+> 69 | ...     </svg>
+     |    ^^^^^^^^^^^^
+> 70 | ...   </div>
+     |    ^^^^^^^^^^
+> 71 | ...   <div className="assembly-foot">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 72 | ...     <span>ThinkPad X220 · {String(index+1).padStart(2,"0")} of {groups.length}</span>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 73 | ...     <details className="assembly-credits"><summary>Image credits</summary><div><p><a h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 74 | ...   </div>
+     |    ^^^^^^^^^^
+> 75 | ... </div>;
+     |    ^^^^^^^^^
+> 76 | ...
+     |    ^
+> 77 | ...
+     | ^
+> 78 | ...xport function TechnicalStack({groups}:{groups:SkillGroup[]}){
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 79 | ... const [selected,setSelected]=useState("interface");
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 80 | ... const active=groups.find(group=>group.code===selected)??groups[0];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 81 | ... const useCase=useCases[active.code];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 | ... return <div className="stack-board">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 83 | ...   <div className="stack-art">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 84 | ...     <StackAssembly active={active.code} groups={groups} onSelect={setSelected}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 85 | ...     <div className="stack-art-detail" aria-live="polite">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 86 | ...       <div><p className="stack-art-category">{active.label}</p><h3>{useCase.title}<spa...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 87 | ...       <a href={useCase.href} className="stack-art-link">{useCase.project} <span aria-h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 88 | ...     </div>
+     |    ^^^^^^^^^^^^
+> 89 | ...   </div>
+     |    ^^^^^^^^^^
+> 90 | ...   <div className="stack-families" aria-label="Explore my skill groups">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 91 | ...     {groups.map(group=><button type="button" className={`stack-family ${group.code===a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  92 | ...       <div className="stack-family-head"><h3>{group.label}</h3><span className="stack-...
+  93 | ...       <div className="stack-family-skills">{group.skills.map(skill=><span key={skill}>...
+  94 | ...       {group.code===active.code&&<span className="stack-family-note">{useCases[group.c...
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/editorial/TechnicalStack.tsx
+    ./app/page.tsx 
+[browser] ./components/editorial/TechnicalStack.tsx:53:30
+Expected '</', got 'no substitution template literal'
+  51 | ...         return <g key={code} className={"x220-layer"+(active===code?" x220-active":"")...
+  52 | ...           <g className="x220-hardware">
+> 53 | ...             <g transform={\`matrix(\${k} \${factor} \${-k} \${factor} \${translateX} \...
+     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 54 | ...               <use href="#x220-photo"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 55 | ...               {code==="interface"&&<image href="/editorial/elisaa-hero.webp" x="1289" ...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 56 | ...             </g>
+     |    ^^^^^^^^^^^^^^^^^^
+> 57 | ...           </g>
+     |    ^^^^^^^^^^^^^^^^
+> 58 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 59 | ...       })}
+     |    ^^^^^^^^^^^
+> 60 | ...       {order.map(code=>{
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 61 | ...         const p=parts[code], [tx,ty]=p.target, lx=p.labelX, ly=p.labelY, right=p.side=...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 62 | ...         return <g key={code} className={"x220-callout"+(active===code?" x220-callout-a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 63 | ...           <path d={\`M\${tx} \${ty} L\${elbow} \${ly+13} H\${right?lx-6:lx+6}\`}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 64 | ...           <circle cx={tx} cy={ty} r="3.3"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 65 | ...           <text x={lx} y={ly-3} textAnchor={right?"end":"start"}>{p.label}</text>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 66 | ...           <text className="x220-object" x={lx} y={ly+32} textAnchor={right?"end":"star...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 67 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 68 | ...       })}
+     |    ^^^^^^^^^^^
+> 69 | ...     </svg>
+     |    ^^^^^^^^^^^^
+> 70 | ...   </div>
+     |    ^^^^^^^^^^
+> 71 | ...   <div className="assembly-foot">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 72 | ...     <span>ThinkPad X220 · {String(index+1).padStart(2,"0")} of {groups.length}</span>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 73 | ...     <details className="assembly-credits"><summary>Image credits</summary><div><p><a h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 74 | ...   </div>
+     |    ^^^^^^^^^^
+> 75 | ... </div>;
+     |    ^^^^^^^^^
+> 76 | ...
+     |    ^
+> 77 | ...
+     | ^
+> 78 | ...xport function TechnicalStack({groups}:{groups:SkillGroup[]}){
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 79 | ... const [selected,setSelected]=useState("interface");
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 80 | ... const active=groups.find(group=>group.code===selected)??groups[0];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 81 | ... const useCase=useCases[active.code];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 | ... return <div className="stack-board">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 83 | ...   <div className="stack-art">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 84 | ...     <StackAssembly active={active.code} groups={groups} onSelect={setSelected}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 85 | ...     <div className="stack-art-detail" aria-live="polite">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 86 | ...       <div><p className="stack-art-category">{active.label}</p><h3>{useCase.title}<spa...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 87 | ...       <a href={useCase.href} className="stack-art-link">{useCase.project} <span aria-h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 88 | ...     </div>
+     |    ^^^^^^^^^^^^
+> 89 | ...   </div>
+     |    ^^^^^^^^^^
+> 90 | ...   <div className="stack-families" aria-label="Explore my skill groups">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 91 | ...     {groups.map(group=><button type="button" className={`stack-family ${group.code===a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  92 | ...       <div className="stack-family-head"><h3>{group.label}</h3><span className="stack-...
+  93 | ...       <div className="stack-family-skills">{group.skills.map(skill=><span key={skill}>...
+  94 | ...       {group.code===active.code&&<span className="stack-family-note">{useCases[group.c...
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/editorial/TechnicalStack.tsx
+    ./app/page.tsx 
+[browser] ./components/editorial/TechnicalStack.tsx:53:30
+Expected '</', got 'no substitution template literal'
+  51 | ...         return <g key={code} className={"x220-layer"+(active===code?" x220-active":"")...
+  52 | ...           <g className="x220-hardware">
+> 53 | ...             <g transform={\`matrix(\${k} \${factor} \${-k} \${factor} \${translateX} \...
+     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 54 | ...               <use href="#x220-photo"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 55 | ...               {code==="interface"&&<image href="/editorial/elisaa-hero.webp" x="1289" ...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 56 | ...             </g>
+     |    ^^^^^^^^^^^^^^^^^^
+> 57 | ...           </g>
+     |    ^^^^^^^^^^^^^^^^
+> 58 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 59 | ...       })}
+     |    ^^^^^^^^^^^
+> 60 | ...       {order.map(code=>{
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 61 | ...         const p=parts[code], [tx,ty]=p.target, lx=p.labelX, ly=p.labelY, right=p.side=...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 62 | ...         return <g key={code} className={"x220-callout"+(active===code?" x220-callout-a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 63 | ...           <path d={\`M\${tx} \${ty} L\${elbow} \${ly+13} H\${right?lx-6:lx+6}\`}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 64 | ...           <circle cx={tx} cy={ty} r="3.3"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 65 | ...           <text x={lx} y={ly-3} textAnchor={right?"end":"start"}>{p.label}</text>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 66 | ...           <text className="x220-object" x={lx} y={ly+32} textAnchor={right?"end":"star...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 67 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 68 | ...       })}
+     |    ^^^^^^^^^^^
+> 69 | ...     </svg>
+     |    ^^^^^^^^^^^^
+> 70 | ...   </div>
+     |    ^^^^^^^^^^
+> 71 | ...   <div className="assembly-foot">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 72 | ...     <span>ThinkPad X220 · {String(index+1).padStart(2,"0")} of {groups.length}</span>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 73 | ...     <details className="assembly-credits"><summary>Image credits</summary><div><p><a h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 74 | ...   </div>
+     |    ^^^^^^^^^^
+> 75 | ... </div>;
+     |    ^^^^^^^^^
+> 76 | ...
+     |    ^
+> 77 | ...
+     | ^
+> 78 | ...xport function TechnicalStack({groups}:{groups:SkillGroup[]}){
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 79 | ... const [selected,setSelected]=useState("interface");
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 80 | ... const active=groups.find(group=>group.code===selected)??groups[0];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 81 | ... const useCase=useCases[active.code];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 | ... return <div className="stack-board">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 83 | ...   <div className="stack-art">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 84 | ...     <StackAssembly active={active.code} groups={groups} onSelect={setSelected}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 85 | ...     <div className="stack-art-detail" aria-live="polite">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 86 | ...       <div><p className="stack-art-category">{active.label}</p><h3>{useCase.title}<spa...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 87 | ...       <a href={useCase.href} className="stack-art-link">{useCase.project} <span aria-h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 88 | ...     </div>
+     |    ^^^^^^^^^^^^
+> 89 | ...   </div>
+     |    ^^^^^^^^^^
+> 90 | ...   <div className="stack-families" aria-label="Explore my skill groups">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 91 | ...     {groups.map(group=><button type="button" className={`stack-family ${group.code===a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  92 | ...       <div className="stack-family-head"><h3>{group.label}</h3><span className="stack-...
+  93 | ...       <div className="stack-family-skills">{group.skills.map(skill=><span key={skill}>...
+  94 | ...       {group.code===active.code&&<span className="stack-family-note">{useCases[group.c...
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/editorial/TechnicalStack.tsx
+    ./app/page.tsx 
+[browser] ./components/editorial/TechnicalStack.tsx:53:30
+Expected '</', got 'no substitution template literal'
+  51 | ...         return <g key={code} className={"x220-layer"+(active===code?" x220-active":"")...
+  52 | ...           <g className="x220-hardware">
+> 53 | ...             <g transform={\`matrix(\${k} \${factor} \${-k} \${factor} \${translateX} \...
+     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 54 | ...               <use href="#x220-photo"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 55 | ...               {code==="interface"&&<image href="/editorial/elisaa-hero.webp" x="1289" ...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 56 | ...             </g>
+     |    ^^^^^^^^^^^^^^^^^^
+> 57 | ...           </g>
+     |    ^^^^^^^^^^^^^^^^
+> 58 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 59 | ...       })}
+     |    ^^^^^^^^^^^
+> 60 | ...       {order.map(code=>{
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 61 | ...         const p=parts[code], [tx,ty]=p.target, lx=p.labelX, ly=p.labelY, right=p.side=...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 62 | ...         return <g key={code} className={"x220-callout"+(active===code?" x220-callout-a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 63 | ...           <path d={\`M\${tx} \${ty} L\${elbow} \${ly+13} H\${right?lx-6:lx+6}\`}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 64 | ...           <circle cx={tx} cy={ty} r="3.3"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 65 | ...           <text x={lx} y={ly-3} textAnchor={right?"end":"start"}>{p.label}</text>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 66 | ...           <text className="x220-object" x={lx} y={ly+32} textAnchor={right?"end":"star...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 67 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 68 | ...       })}
+     |    ^^^^^^^^^^^
+> 69 | ...     </svg>
+     |    ^^^^^^^^^^^^
+> 70 | ...   </div>
+     |    ^^^^^^^^^^
+> 71 | ...   <div className="assembly-foot">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 72 | ...     <span>ThinkPad X220 · {String(index+1).padStart(2,"0")} of {groups.length}</span>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 73 | ...     <details className="assembly-credits"><summary>Image credits</summary><div><p><a h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 74 | ...   </div>
+     |    ^^^^^^^^^^
+> 75 | ... </div>;
+     |    ^^^^^^^^^
+> 76 | ...
+     |    ^
+> 77 | ...
+     | ^
+> 78 | ...xport function TechnicalStack({groups}:{groups:SkillGroup[]}){
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 79 | ... const [selected,setSelected]=useState("interface");
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 80 | ... const active=groups.find(group=>group.code===selected)??groups[0];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 81 | ... const useCase=useCases[active.code];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 | ... return <div className="stack-board">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 83 | ...   <div className="stack-art">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 84 | ...     <StackAssembly active={active.code} groups={groups} onSelect={setSelected}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 85 | ...     <div className="stack-art-detail" aria-live="polite">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 86 | ...       <div><p className="stack-art-category">{active.label}</p><h3>{useCase.title}<spa...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 87 | ...       <a href={useCase.href} className="stack-art-link">{useCase.project} <span aria-h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 88 | ...     </div>
+     |    ^^^^^^^^^^^^
+> 89 | ...   </div>
+     |    ^^^^^^^^^^
+> 90 | ...   <div className="stack-families" aria-label="Explore my skill groups">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 91 | ...     {groups.map(group=><button type="button" className={`stack-family ${group.code===a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  92 | ...       <div className="stack-family-head"><h3>{group.label}</h3><span className="stack-...
+  93 | ...       <div className="stack-family-skills">{group.skills.map(skill=><span key={skill}>...
+  94 | ...       {group.code===active.code&&<span className="stack-family-note">{useCases[group.c...
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/editorial/TechnicalStack.tsx
+    ./app/page.tsx 
+[browser] ./components/editorial/TechnicalStack.tsx:53:30
+Expected '</', got 'no substitution template literal'
+  51 | ...         return <g key={code} className={"x220-layer"+(active===code?" x220-active":"")...
+  52 | ...           <g className="x220-hardware">
+> 53 | ...             <g transform={\`matrix(\${k} \${factor} \${-k} \${factor} \${translateX} \...
+     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 54 | ...               <use href="#x220-photo"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 55 | ...               {code==="interface"&&<image href="/editorial/elisaa-hero.webp" x="1289" ...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 56 | ...             </g>
+     |    ^^^^^^^^^^^^^^^^^^
+> 57 | ...           </g>
+     |    ^^^^^^^^^^^^^^^^
+> 58 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 59 | ...       })}
+     |    ^^^^^^^^^^^
+> 60 | ...       {order.map(code=>{
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 61 | ...         const p=parts[code], [tx,ty]=p.target, lx=p.labelX, ly=p.labelY, right=p.side=...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 62 | ...         return <g key={code} className={"x220-callout"+(active===code?" x220-callout-a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 63 | ...           <path d={\`M\${tx} \${ty} L\${elbow} \${ly+13} H\${right?lx-6:lx+6}\`}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 64 | ...           <circle cx={tx} cy={ty} r="3.3"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 65 | ...           <text x={lx} y={ly-3} textAnchor={right?"end":"start"}>{p.label}</text>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 66 | ...           <text className="x220-object" x={lx} y={ly+32} textAnchor={right?"end":"star...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 67 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 68 | ...       })}
+     |    ^^^^^^^^^^^
+> 69 | ...     </svg>
+     |    ^^^^^^^^^^^^
+> 70 | ...   </div>
+     |    ^^^^^^^^^^
+> 71 | ...   <div className="assembly-foot">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 72 | ...     <span>ThinkPad X220 · {String(index+1).padStart(2,"0")} of {groups.length}</span>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 73 | ...     <details className="assembly-credits"><summary>Image credits</summary><div><p><a h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 74 | ...   </div>
+     |    ^^^^^^^^^^
+> 75 | ... </div>;
+     |    ^^^^^^^^^
+> 76 | ...
+     |    ^
+> 77 | ...
+     | ^
+> 78 | ...xport function TechnicalStack({groups}:{groups:SkillGroup[]}){
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 79 | ... const [selected,setSelected]=useState("interface");
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 80 | ... const active=groups.find(group=>group.code===selected)??groups[0];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 81 | ... const useCase=useCases[active.code];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 | ... return <div className="stack-board">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 83 | ...   <div className="stack-art">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 84 | ...     <StackAssembly active={active.code} groups={groups} onSelect={setSelected}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 85 | ...     <div className="stack-art-detail" aria-live="polite">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 86 | ...       <div><p className="stack-art-category">{active.label}</p><h3>{useCase.title}<spa...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 87 | ...       <a href={useCase.href} className="stack-art-link">{useCase.project} <span aria-h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 88 | ...     </div>
+     |    ^^^^^^^^^^^^
+> 89 | ...   </div>
+     |    ^^^^^^^^^^
+> 90 | ...   <div className="stack-families" aria-label="Explore my skill groups">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 91 | ...     {groups.map(group=><button type="button" className={`stack-family ${group.code===a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  92 | ...       <div className="stack-family-head"><h3>{group.label}</h3><span className="stack-...
+  93 | ...       <div className="stack-family-skills">{group.skills.map(skill=><span key={skill}>...
+  94 | ...       {group.code===active.code&&<span className="stack-family-note">{useCases[group.c...
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/editorial/TechnicalStack.tsx
+    ./app/page.tsx 
+[browser] ./components/editorial/TechnicalStack.tsx:53:30
+Expected '</', got 'no substitution template literal'
+  51 | ...         return <g key={code} className={"x220-layer"+(active===code?" x220-active":"")...
+  52 | ...           <g className="x220-hardware">
+> 53 | ...             <g transform={\`matrix(\${k} \${factor} \${-k} \${factor} \${translateX} \...
+     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 54 | ...               <use href="#x220-photo"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 55 | ...               {code==="interface"&&<image href="/editorial/elisaa-hero.webp" x="1289" ...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 56 | ...             </g>
+     |    ^^^^^^^^^^^^^^^^^^
+> 57 | ...           </g>
+     |    ^^^^^^^^^^^^^^^^
+> 58 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 59 | ...       })}
+     |    ^^^^^^^^^^^
+> 60 | ...       {order.map(code=>{
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 61 | ...         const p=parts[code], [tx,ty]=p.target, lx=p.labelX, ly=p.labelY, right=p.side=...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 62 | ...         return <g key={code} className={"x220-callout"+(active===code?" x220-callout-a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 63 | ...           <path d={\`M\${tx} \${ty} L\${elbow} \${ly+13} H\${right?lx-6:lx+6}\`}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 64 | ...           <circle cx={tx} cy={ty} r="3.3"/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 65 | ...           <text x={lx} y={ly-3} textAnchor={right?"end":"start"}>{p.label}</text>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 66 | ...           <text className="x220-object" x={lx} y={ly+32} textAnchor={right?"end":"star...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 67 | ...         </g>
+     |    ^^^^^^^^^^^^^^
+> 68 | ...       })}
+     |    ^^^^^^^^^^^
+> 69 | ...     </svg>
+     |    ^^^^^^^^^^^^
+> 70 | ...   </div>
+     |    ^^^^^^^^^^
+> 71 | ...   <div className="assembly-foot">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 72 | ...     <span>ThinkPad X220 · {String(index+1).padStart(2,"0")} of {groups.length}</span>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 73 | ...     <details className="assembly-credits"><summary>Image credits</summary><div><p><a h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 74 | ...   </div>
+     |    ^^^^^^^^^^
+> 75 | ... </div>;
+     |    ^^^^^^^^^
+> 76 | ...
+     |    ^
+> 77 | ...
+     | ^
+> 78 | ...xport function TechnicalStack({groups}:{groups:SkillGroup[]}){
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 79 | ... const [selected,setSelected]=useState("interface");
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 80 | ... const active=groups.find(group=>group.code===selected)??groups[0];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 81 | ... const useCase=useCases[active.code];
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 | ... return <div className="stack-board">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 83 | ...   <div className="stack-art">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 84 | ...     <StackAssembly active={active.code} groups={groups} onSelect={setSelected}/>
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 85 | ...     <div className="stack-art-detail" aria-live="polite">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 86 | ...       <div><p className="stack-art-category">{active.label}</p><h3>{useCase.title}<spa...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 87 | ...       <a href={useCase.href} className="stack-art-link">{useCase.project} <span aria-h...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 88 | ...     </div>
+     |    ^^^^^^^^^^^^
+> 89 | ...   </div>
+     |    ^^^^^^^^^^
+> 90 | ...   <div className="stack-families" aria-label="Explore my skill groups">
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 91 | ...     {groups.map(group=><button type="button" className={`stack-family ${group.code===a...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  92 | ...       <div className="stack-family-head"><h3>{group.label}</h3><span className="stack-...
+  93 | ...       <div className="stack-family-skills">{group.skills.map(skill=><span key={skill}>...
+  94 | ...       {group.code===active.code&&<span className="stack-family-note">{useCases[group.c...
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/editorial/TechnicalStack.tsx
+    ./app/page.tsx 
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="page.tsx">
+        <SegmentTrieNode>
+        <Home>
+          <ExperienceMotion>
+            <div ref={{current:null}}>
+              <a>
+              <CinematicNav>
+              <main id="main" className="cinematic-...">
+                <section>
+                <ParticleClash>
+                <section>
+                <section>
+                <section>
+                <section>
+                <DesignHandGallery>
+                  <section id="gallery" className="design-han..." ref={{current:null}} data-card-count={8} ...>
+                    <div>
+                    <div className="design-han...">
+                      <div>
+                      <CardHandGallery cards={[...]} activeId="raksha-bond" cardWidth={270} onSelect={function onSelect}>
+                        <div className="hand-layout">
+                          <div className="hand-title">
+                            <motion.div animate={{opacity:1,y:0}} initial={{opacity:0,y:0}} transition={{duration:0}}>
+                              <div
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
+                          <div>
+                          <div aria-live="polite" className="hand-descr...">
+                            <motion.p animate={{opacity:1,y:0}} className="hand-copy" initial={{opacity:0,y:0}} ...>
+                              <p
+                                className="hand-copy"
+                                style={{
++                                 opacity: 0
+-                                 opacity: "0"
++                                 transform: "none"
+-                                 transform: "translateY(10px)"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
++                               Raksha Bandhan poster for SIT Photography Club, with expressive typography and an apert...
+                      ...
+                ...
+              ...
+      ...
+ 
+[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (components/ui/card-hand-gallery.tsx:61:46)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} unauthorized={undefined} ...>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+            <SegmentViewNode type="page" pagePath="page.tsx">
+              <SegmentTrieNode>
+              <Home>
+                <ExperienceMotion>
+                  <div ref={{current:null}}>
+                    <a>
+                    <CinematicNav>
+                    <main id="main" className="cinematic-...">
+                      <section>
+                      <ParticleClash>
+                      <section>
+                      <section>
+                      <section>
+                      <section>
+                      ...
+                        <CardHandGallery cards={[...]} activeId="raksha-bond" cardWidth={270} ...>
+                          <div className="hand-layout">
+                            <div className="hand-title">
+                              <motion.div animate={{opacity:1,y:0}} initial={{opacity:0,y:0}} transition={{duration:0}}>
+                                <div
+                                  style={{
++                                   opacity: 0
+-                                   opacity: "0"
++                                   transform: "none"
+-                                   transform: "translateY(10px)"
+                                  }}
+                                  ref={function useMotionRef.useCallback}
+                                >
+                            <div>
+                            <div aria-live="polite" className="hand-descr...">
+                              <motion.p animate={{opacity:1,y:0}} className="hand-copy" initial={{opacity:0,y:0}} ...>
+                                <p
+                                  className="hand-copy"
+                                  style={{
++                                   opacity: 0
+-                                   opacity: "0"
++                                   transform: "none"
+-                                   transform: "translateY(10px)"
+                                  }}
+                                  ref={function useMotionRef.useCallback}
+                                >
++                                 Raksha Bandhan poster for SIT Photography Club, with expressive typography and an ape...
+                      <section id="contact" className="contact-v3">
+                        <div>
+                        <div className="contact-ca...">
+                          <div>
+                          <ContactForm>
+                            <div className="contact-pa...">
+                              <span>
+                              <h3>
+                              <p>
+                              <form ref={{current:null}} className="portfolio-..." action="https://fo..." method="POST" ...>
+                                <input
+                                  type="hidden"
+                                  name="_subject"
+                                  value="New portfolio inquiry"
+-                                 style={{caret-color:"transparent"}}
+                                >
+                                <input
+                                  type="hidden"
+                                  name="_template"
+                                  value="table"
+-                                 style={{caret-color:"transparent"}}
+                                >
+                                <div className="contact-ho..." aria-hidden="true">
+                                  <label>
+                                    <input
+                                      name="_honey"
+                                      tabIndex={-1}
+                                      autoComplete="off"
+-                                     style={{caret-color:"transparent"}}
+                                    >
+                                <div className="contact-fo...">
+                                  <label>
+                                  <input
+                                    required={true}
+                                    id="contact-name"
+                                    name="name"
+                                    type="text"
+                                    placeholder="e.g. Alex"
+                                    autoComplete="name"
+                                    maxLength={100}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                <div className="contact-fo...">
+                                  <label>
+                                  <input
+                                    required={true}
+                                    id="contact-email"
+                                    name="email"
+                                    type="email"
+                                    placeholder="you@example.com"
+                                    autoComplete="email"
+                                    maxLength={254}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                <div>
+                                <div className="contact-fo...">
+                                  <label>
+                                  <textarea
+                                    id="contact-message"
+                                    required={true}
+                                    name="message"
+                                    placeholder="Tell me about the idea, role or project…"
+                                    rows={3}
+                                    maxLength={3000}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                ...
+                        ...
+                    ...
+            ...
+          ...
+ 
+[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (components/ui/card-hand-gallery.tsx:61:46)
+⨯ ./app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\royde\Portfolio-Preview-20261226\port-de\app\globals.css:1472:94: Unknown word \n
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/node_modules/postcss/lib/parser.js:602:22)]
+    [at Parser.other (turbopack:///[project]/node_modules/postcss/lib/parser.js:444:12)]
+    [at Parser.parse (turbopack:///[project]/node_modules/postcss/lib/parser.js:479:16)]
+    [at parser (turbopack:///[project]/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:29)]
+    [at run (turbopack:///[turbopack-node]/child_process/evaluate.ts:112:11)]
+
+Import trace:
+  Client Component Browser:
+    ./app/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component]
+
+
+⨯ ./app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\royde\Portfolio-Preview-20261226\port-de\app\globals.css:1472:94: Unknown word \n
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/node_modules/postcss/lib/parser.js:602:22)]
+    [at Parser.other (turbopack:///[project]/node_modules/postcss/lib/parser.js:444:12)]
+    [at Parser.parse (turbopack:///[project]/node_modules/postcss/lib/parser.js:479:16)]
+    [at parser (turbopack:///[project]/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:29)]
+    [at run (turbopack:///[turbopack-node]/child_process/evaluate.ts:112:11)]
+
+Import trace:
+  Client Component Browser:
+    ./app/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component]
+
+
+⨯ ./app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\royde\Portfolio-Preview-20261226\port-de\app\globals.css:1472:94: Unknown word \n
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/node_modules/postcss/lib/parser.js:602:22)]
+    [at Parser.other (turbopack:///[project]/node_modules/postcss/lib/parser.js:444:12)]
+    [at Parser.parse (turbopack:///[project]/node_modules/postcss/lib/parser.js:479:16)]
+    [at parser (turbopack:///[project]/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:29)]
+    [at run (turbopack:///[turbopack-node]/child_process/evaluate.ts:112:11)]
+
+Import trace:
+  Client Component Browser:
+    ./app/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component]
+
+
+[browser] Uncaught Error: ./app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\royde\Portfolio-Preview-20261226\port-de\app\globals.css:1472:94: Unknown word \n
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/node_modules/postcss/lib/parser.js:602:22)]
+    [at Parser.other (turbopack:///[project]/node_modules/postcss/lib/parser.js:444:12)]
+    [at Parser.parse (turbopack:///[project]/node_modules/postcss/lib/parser.js:479:16)]
+    [at parser (turbopack:///[project]/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:29)]
+    [at run (turbopack:///[turbopack-node]/child_process/evaluate.ts:112:11)]
+
+Import trace:
+  Client Component Browser:
+    ./app/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component]
+
+
+[browser] Image with src "/editorial/animated-portrait.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} unauthorized={undefined} ...>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+            <SegmentViewNode type="page" pagePath="page.tsx">
+              <SegmentTrieNode>
+              <Home>
+                <ExperienceMotion>
+                  <div ref={{current:null}}>
+                    <a>
+                    <CinematicNav>
+                    <div>
+                    <main id="main" className="cinematic-...">
+                      <section>
+                      <ParticleClash>
+                      <section>
+                      <section>
+                      <section>
+                      <section>
+                      <DesignHandGallery>
+                      <section id="contact" className="contact-v3">
+                        <div>
+                        <div className="contact-ca...">
+                          <div>
+                          <ContactForm>
+                            <div className="contact-pa...">
+                              <span>
+                              <h3>
+                              <p>
+                              <form ref={{current:null}} className="portfolio-..." action="https://fo..." method="POST" ...>
+                                <input
+                                  type="hidden"
+                                  name="_subject"
+                                  value="New portfolio inquiry"
+-                                 style={{caret-color:"transparent"}}
+                                >
+                                <input
+                                  type="hidden"
+                                  name="_template"
+                                  value="table"
+-                                 style={{caret-color:"transparent"}}
+                                >
+                                <div className="contact-ho..." aria-hidden="true">
+                                  <label>
+                                    <input
+                                      name="_honey"
+                                      tabIndex={-1}
+                                      autoComplete="off"
+-                                     style={{caret-color:"transparent"}}
+                                    >
+                                <div className="contact-fo...">
+                                  <label>
+                                  <input
+                                    required={true}
+                                    id="contact-name"
+                                    name="name"
+                                    type="text"
+                                    placeholder="e.g. Alex"
+                                    autoComplete="name"
+                                    maxLength={100}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                <div className="contact-fo...">
+                                  <label>
+                                  <input
+                                    required={true}
+                                    id="contact-email"
+                                    name="email"
+                                    type="email"
+                                    placeholder="you@example.com"
+                                    autoComplete="email"
+                                    maxLength={254}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                <div>
+                                <div className="contact-fo...">
+                                  <label>
+                                  <textarea
+                                    id="contact-message"
+                                    required={true}
+                                    name="message"
+                                    placeholder="Tell me about the idea, role or project…"
+                                    rows={3}
+                                    maxLength={3000}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                ...
+                        ...
+                    ...
+            ...
+          ...
+ 
+⚠ Fast Refresh had to perform a full reload when ./components/editorial/ParticleClash.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[browser] Image with src "/editorial/animated-portrait.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/editorial/animated-portrait.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+⚠ Fast Refresh had to perform a full reload when ./components/editorial/ParticleClash.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
