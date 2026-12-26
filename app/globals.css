@@ -1352,3 +1352,26 @@ html{scroll-behavior:auto;scroll-padding-top:85px}
 @media(max-width:700px){.stack-assembly{aspect-ratio:1.02}.assembly-label{font-size:10px}.assembly-label small{font-size:9px}.assembly-credits>div{right:0}.stack-art-detail h3{font-size:28px}.stack-art-detail{min-height:0}}
 @media(max-width:360px){.assembly-label{font-size:9px}.assembly-label small{font-size:8px}.assembly-mouse .assembly-label{max-width:75px}.assembly-board .assembly-label{max-width:77px}.assembly-disk .assembly-label{max-width:77px}.assembly-keyboard .assembly-label{max-width:100px}.assembly-foot{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.assembly-image{transition:none}}
+
+/* Product teardown: one real X220, projected onto a shared isometric axis. */
+.x220-wrap .stack-assembly-caption{font-size:13px;gap:8px;padding:11px 13px;background:linear-gradient(90deg,#351b23,#191619);border-bottom:1px solid #b6435c48}
+.x220-toggle{font:600 11px var(--display);background:none;border:0;color:#ffbac8;cursor:pointer;white-space:nowrap}
+.x220-stage{background:linear-gradient(150deg,#28171e,#151517 80%);position:relative;isolation:isolate;overflow:hidden;border:1px solid #b6435c38;border-top:0}
+.x220-diagram{display:block;width:100%;height:auto}
+.x220-layer{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .22s;outline:none}
+.x220-hardware{transform-box:fill-box;transform-origin:center;filter:saturate(.45) brightness(.88) drop-shadow(0 11px 6px #070506bb);transition:transform .28s,filter .28s}
+.x220-active .x220-hardware,.x220-layer:hover .x220-hardware,.x220-layer:focus-visible .x220-hardware{transform:translateY(-6px) scale(1.035);filter:saturate(.85) brightness(1.16) drop-shadow(0 5px 7px #ff335b99) drop-shadow(0 11px 6px #000)}
+.x220-callout{cursor:pointer;transition:opacity .3s;fill:#cfc3c8}
+.x220-callout path{fill:none;stroke:#a57583;stroke-width:1;opacity:.75}
+.x220-callout circle{fill:#b68c94}
+.x220-callout text{font:600 15px var(--display)}
+.x220-callout .x220-object{font:400 12px var(--display);fill:#b2a2a9}
+.x220-callout-active text{fill:#ff5475}
+.x220-callout-active .x220-object{fill:#ffe0e7}
+.x220-callout-active path{stroke:#ff5475;stroke-width:1.65;opacity:1}
+.x220-callout-active circle{fill:#ff5475;filter:drop-shadow(0 0 4px #ff5475)}
+.x220-stage[data-assembled=true] .x220-layer{transform:translate(var(--assemble-x),var(--assemble-y))}
+.x220-stage[data-assembled=true] .x220-callout,.x220-stage[data-assembled=true] .x220-axis{opacity:0;pointer-events:none}
+.x220-stage[data-assembled=true] .x220-hardware{filter:saturate(.65) brightness(.95) drop-shadow(0 3px 3px #0007)}
+@media(max-width:700px){.x220-callout text{font-size:18px}.x220-callout .x220-object{font-size:14px}.x220-wrap .stack-assembly-caption{padding:10px 8px;font-size:11px}.x220-toggle{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.x220-layer,.x220-hardware,.x220-callout{transition:none}}
