@@ -9,17 +9,13 @@ import { TechnicalStack } from "@/components/editorial/TechnicalStack";
 import { ContactForm } from "@/components/editorial/ContactForm";
 import { siteConfig } from "@/config/site";
 import { projects } from "@/config/projects";
+import { InteractiveFolderGallery } from "@/components/ui/interactive-folder-gallery";
 
 const media = "/editorial/";
-const find = (slug: string) => projects.find(project => project.slug === slug)!;
-const kodeye = find("kodeye"), lifelink = find("lifelink"), elisaa = find("elisaa"), rock = find("rock-inn-cafe"), cafe = find("cafe-pal");
 
 function ArrowLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   const external = href.startsWith("https://");
   return <a className={`cine-link ${className}`} href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>{children}<span aria-hidden="true">&#x2197;</span></a>;
-}
-function ProjectLinks({ project }: { project: typeof kodeye }) {
-  return <div className="cine-project-links">{project.demoUrl && <ArrowLink href={project.demoUrl}>Live preview</ArrowLink>}<ArrowLink href={project.githubUrl}>Source code</ArrowLink></div>;
 }
 const designPortfolio = "https://technical-birthday-547990.framer.app/";
 const skillGroups = [
@@ -31,9 +27,6 @@ const skillGroups = [
  {n:"06",label:"Browser & product",code:"product",skills:["Chrome Extensions","Manifest V3","PDF Generation"],description:"Browser-native experiences and practical product features."},
 ];
 
-function TechChips({ project }: { project: typeof kodeye }) {
-  return <div className="project-tech-chips" aria-label="Technologies used">{project.tech.map(tech=><span key={tech}>{tech}</span>)}</div>;
-}
 export default function Home() {
  return <ExperienceMotion>
   <a className="skip" href="#projects">Skip to projects</a><CinematicNav/>
@@ -74,25 +67,9 @@ export default function Home() {
 
 
     <section id="projects" className="technical-projects cine-section">
-      <div className="gallery-v3-title" data-cine-reveal><h2>Selected <em>projects.</em></h2><p>AI tools, browser extensions and websites for real businesses.</p></div>
-      <div id="digital" className="digital-showcase">
-        <article id="kodeye" className="digital-project digital-wide">
-          <div className="digital-visual digital-kodeye" data-cine-mask>
-            <Image unoptimized src={media+"kodeye-dashboard.webp"} alt="Actual Kodeye dashboard" width={1500} height={717} sizes="90vw"/>
-            <Image unoptimized className="digital-detail" src={media+"kodeye-review.webp"} alt="Actual Kodeye code review screen" width={1500} height={721} sizes="35vw"/>
-          </div>
-          <div className="digital-info"><div><span>AI-powered developer tool</span><h3>Kodeye</h3><p>AI-powered code review with structured findings, PDF reports, database-backed issue tracking and GitHub integration.</p><TechChips project={kodeye}/></div><ProjectLinks project={kodeye}/></div>
-        </article>
-        <article id="lifelink" className="digital-project">
-          <div className="digital-visual digital-lifelink" data-cine-mask><div className="digital-phone-row"><Image unoptimized src={media+"lifelink-settings.webp"} alt="LifeLink settings" width={394} height={755} sizes="17vw"/><Image unoptimized src={media+"lifelink-dashboard.webp"} alt="LifeLink dashboard" width={418} height={730} sizes="25vw"/><Image unoptimized src={media+"lifelink-popup.webp"} alt="LifeLink popup" width={469} height={644} sizes="17vw"/></div></div>
-          <div className="digital-info"><div><span>Privacy-first browser extension</span><h3>LifeLink</h3><p>A privacy-first Chrome extension with local attention metrics, focus tracking and an Internet Receipt.</p><TechChips project={lifelink}/></div><ProjectLinks project={lifelink}/></div>
-        </article>
-        <article id="elisaa" className="digital-project">
-          <div className="digital-visual digital-elisaa" data-cine-mask><Image unoptimized src={media+"elisaa-hero.webp"} alt="Locally rendered Elisaa hospitality website" width={1400} height={875} sizes="45vw"/></div>
-          <div className="digital-info"><div><span>Hospitality website</span><h3>Elisaa</h3><p>A responsive hospitality website concept with editorial storytelling, menus and reservation links.</p><TechChips project={elisaa}/></div><ProjectLinks project={elisaa}/></div>
-        </article>
-      </div>
-      <div className="archive-v3"><h3 className="archive-heading">More web work</h3>{[rock,cafe].map(project=><article key={project.slug} id={project.slug}><div><h3>{project.name}</h3><p>{project.description}</p><TechChips project={project}/></div><ProjectLinks project={project}/></article>)}<ArrowLink href={siteConfig.github}>View all repositories</ArrowLink></div>
+      <div className="gallery-v3-title" data-cine-reveal><h2>Selected <em>projects.</em></h2><p>Five builds across data science, clinical privacy, civic tech, creative web and Android.</p></div>
+      <InteractiveFolderGallery projects={projects}/>
+      <div className="technical-bottom"><p>Explore each build and its source code.</p><ArrowLink href={siteConfig.github}>View all repositories</ArrowLink></div>
     </section>
 
     <section id="about" className="immersive-about" aria-label="About Debangan">

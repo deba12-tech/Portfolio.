@@ -4,12 +4,12 @@ import { useState } from "react";
 
 type SkillGroup = {n:string;label:string;code:string;skills:string[];description:string};
 const useCases:Record<string,{title:string;copy:string;project:string;href:string}>={
-  syntax:{title:"The foundations",copy:"TypeScript and JavaScript for the web. Python for backend logic and automation.",project:"See Kodeye",href:"#kodeye"},
-  interface:{title:"The interface",copy:"I turn a design into a responsive, interactive interface with React and Next.js.",project:"See Elisaa",href:"#elisaa"},
-  server:{title:"Behind the interface",copy:"API routes, authentication, validation and structured backend logic.",project:"See Kodeye",href:"#kodeye"},
-  database:{title:"What the product remembers",copy:"Data models, local storage, relational databases and persistence.",project:"See Kodeye",href:"#kodeye"},
+  syntax:{title:"The foundations",copy:"TypeScript and JavaScript for the web. Python for backend logic and automation.",project:"See CohortGuard",href:"#cohortguard"},
+  interface:{title:"The interface",copy:"I turn a design into a responsive, interactive interface with React and Next.js.",project:"See CommitRewind",href:"#commitrewind"},
+  server:{title:"Behind the interface",copy:"API routes, authentication, validation and structured backend logic.",project:"See CohortGuard",href:"#cohortguard"},
+  database:{title:"What the product remembers",copy:"Data models, local storage, relational databases and persistence.",project:"See CohortGuard",href:"#cohortguard"},
   workflow:{title:"From local to live",copy:"Design, version control, API testing and deployment.",project:"See my projects",href:"#projects"},
-  product:{title:"Beyond a regular website",copy:"Browser-native experiences, attention tracking and PDF export.",project:"See LifeLink",href:"#lifelink"},
+  product:{title:"Beyond a regular website",copy:"Browser-native experiences, document preparation and reuse.",project:"See AnumatiOne",href:"#anumatione"},
 };
 
 type Ingredient = {title:string;food:string;meaning:string;polygon:string;center:[number,number];size:number;stageY:number;assembledY:number;side:"left"|"right";target:number};
